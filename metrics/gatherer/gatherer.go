@@ -9,8 +9,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/luxfi/geth/metrics"
-	"github.com/luxfi/metric"
+	"lux.network/geth/metrics"
+	"lux.network/metric"
 )
 
 // Gatherer implements [metric.Gatherer] interface by

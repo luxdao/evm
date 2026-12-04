@@ -10,8 +10,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/geth/common"
+	"lux.network/crypto"
+	"lux.network/geth/common"
 )
 
 type Key struct {

@@ -30,9 +30,9 @@ package eth
 import (
 	"time"
 
-	"github.com/luxfi/evm/plugin/evm/customrawdb"
-	"github.com/luxfi/geth/common/bitutil"
-	"github.com/luxfi/geth/core/rawdb"
+	"lux.network/evm/plugin/evm/customrawdb"
+	"lux.network/geth/common/bitutil"
+	"lux.network/geth/core/rawdb"
 )
 
 const (

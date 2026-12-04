@@ -35,13 +35,13 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/accounts/abi"
-	"github.com/luxfi/evm/rpc"
-	ethereum "github.com/luxfi/geth"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/event"
+	"lux.network/crypto"
+	"lux.network/evm/accounts/abi"
+	"lux.network/evm/rpc"
+	ethereum "lux.network/geth"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/event"
 )
 
 const basefeeWiggleMultiplier = 2

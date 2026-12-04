@@ -9,11 +9,11 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/luxfi/evm/core"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/plugin/evm/customtypes"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/evm/core"
+	"lux.network/evm/params"
+	"lux.network/evm/plugin/evm/customtypes"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
 	"github.com/stretchr/testify/require"
 )
 

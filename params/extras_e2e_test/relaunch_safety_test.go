@@ -35,7 +35,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/evm/params/extras"
+	"lux.network/evm/params/extras"
 )
 
 // cChainGenesisTime is the C-Chain (chainId 96369 mainnet / 96368 testnet)
@@ -47,8 +47,8 @@ import (
 //
 // Source of truth:
 //
-//	luxfi/genesis configs/mainnet/cchain.json  -> "timestamp": "0x672485c2"
-//	luxfi/genesis configs/testnet/cchain.json  -> "timestamp": "0x67259912"
+//	lux.network/genesis configs/mainnet/cchain.json  -> "timestamp": "0x672485c2"
+//	lux.network/genesis configs/testnet/cchain.json  -> "timestamp": "0x67259912"
 const (
 	mainnetCChainGenesisTime uint64 = 0x672485c2 // 1730446786 = 2024-11-01 07:39:46 UTC
 	testnetCChainGenesisTime uint64 = 0x67259912 // 1730517266 = 2024-11-02 03:14:26 UTC

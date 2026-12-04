@@ -28,7 +28,7 @@
 // Package bind generates Ethereum contract Go bindings.
 //
 // Detailed usage document and tutorial available on the go-ethereum Wiki page:
-// https://github.com/luxfi/geth/wiki/Native-DApps:-Go-bindings-to-Ethereum-contracts
+// https://github.com/luxdao/geth/wiki/Native-DApps:-Go-bindings-to-Ethereum-contracts
 package bind
 
 import (
@@ -40,8 +40,8 @@ import (
 	"text/template"
 	"unicode"
 
-	"github.com/luxfi/evm/accounts/abi"
-	log "github.com/luxfi/log"
+	"lux.network/evm/accounts/abi"
+	log "lux.network/log"
 )
 
 // Lang is a target programming language selector to generate bindings for.

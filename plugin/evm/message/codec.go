@@ -7,9 +7,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/constants"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/util/wrappers"
+	"lux.network/constants"
+	"lux.network/geth/common"
+	"lux.network/util/wrappers"
 )
 
 // Wire format
@@ -21,7 +21,7 @@ import (
 // Version is currently 0. Slices and byte blobs are length-prefixed with
 // a u32. Fixed-size byte arrays (common.Hash) are emitted as raw bytes.
 // bool is a single byte (0/1). Integer fields are little-endian, matching
-// the luxfi/utils wrappers.Packer primitives used across the stack (the
+// the lux.network/utils wrappers.Packer primitives used across the stack (the
 // LP-023 codec migration flipped these from big-endian to little-endian at
 // utils v1.2.0). The golden-vector tests pin this byte-for-byte.
 const (

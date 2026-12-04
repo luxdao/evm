@@ -10,9 +10,9 @@ package feemanager
 import (
 	"math/big"
 
-	"github.com/luxfi/evm/commontype"
-	"github.com/luxfi/evm/precompile/contract"
-	"github.com/luxfi/geth/common"
+	"lux.network/evm/commontype"
+	"lux.network/evm/precompile/contract"
+	"lux.network/geth/common"
 )
 
 // FeeConfigChangedEventGasCost is the gas cost of a FeeConfigChanged event.

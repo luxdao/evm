@@ -6,7 +6,7 @@
 #   ./scripts/build.sh /custom/path        # → /custom/path
 #   INSTALL=1 ./scripts/build.sh           # also installs to $PLUGIN_DIR/<vmid>
 #
-# The VM ID for the install path is derived at runtime from luxfi/constants.EVMID
+# The VM ID for the install path is derived at runtime from lux.network/constants.EVMID
 # via cmd/vmid — no base58 strings are hardcoded in shell.
 
 set -o errexit
@@ -21,7 +21,7 @@ BINARY_PATH="${1:-$EVM_PATH/build/evm}"
 echo "Building EVM @ GitCommit: $EVM_COMMIT at $BINARY_PATH"
 mkdir -p "$(dirname "$BINARY_PATH")"
 go build \
-    -ldflags "-X github.com/luxfi/evm/plugin/evm.GitCommit=$EVM_COMMIT $STATIC_LD_FLAGS" \
+    -ldflags "-X lux.network/evm/plugin/evm.GitCommit=$EVM_COMMIT $STATIC_LD_FLAGS" \
     -o "$BINARY_PATH" \
     "$EVM_PATH"/plugin/*.go
 

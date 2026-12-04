@@ -39,7 +39,7 @@ import (
 	"sync"
 	"time"
 
-	log "github.com/luxfi/log"
+	log "lux.network/log"
 	"golang.org/x/time/rate"
 )
 

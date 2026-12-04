@@ -9,18 +9,18 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/luxfi/metric"
+	"lux.network/metric"
 
-	"github.com/luxfi/ids"
-	log "github.com/luxfi/log"
-	"github.com/luxfi/p2p/gossip"
+	"lux.network/ids"
+	log "lux.network/log"
+	"lux.network/p2p/gossip"
 
-	"github.com/luxfi/evm/core"
-	"github.com/luxfi/evm/core/txpool"
-	"github.com/luxfi/evm/eth"
-	"github.com/luxfi/evm/plugin/evm/config"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/evm/core"
+	"lux.network/evm/core/txpool"
+	"lux.network/evm/eth"
+	"lux.network/evm/plugin/evm/config"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
 )
 
 const pendingTxsBuffer = 10

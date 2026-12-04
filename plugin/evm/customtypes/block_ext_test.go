@@ -9,12 +9,12 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 	"github.com/stretchr/testify/assert"
 
 	// package so assume the presence of identifiers. A dot-import reduces PR
 	// noise during the refactoring.
-	. "github.com/luxfi/geth/core/types"
+	. "lux.network/geth/core/types"
 )
 
 func TestCopyHeader(t *testing.T) {

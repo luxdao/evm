@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/luxfi/evm/cmd/simulator/config"
-	"github.com/luxfi/evm/cmd/simulator/load"
+	"lux.network/evm/cmd/simulator/config"
+	"lux.network/evm/cmd/simulator/load"
 	"github.com/spf13/pflag"
 )
 
@@ -39,7 +39,7 @@ func main() {
 	// For simulator, we'll set the log level globally
 	logLevelStr := v.GetString(config.LogLevelKey)
 
-	// The luxfi/log package doesn't have the same API as geth's log
+	// The lux.network/log package doesn't have the same API as geth's log
 	// For now, we'll just print a message since the logging happens elsewhere
 	_ = logLevelStr
 

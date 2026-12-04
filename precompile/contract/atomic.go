@@ -4,16 +4,16 @@
 package contract
 
 import (
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/vm/chains/atomic"
+	"lux.network/geth/common"
+	"lux.network/ids"
+	"lux.network/vm/chains/atomic"
 )
 
 // AtomicState is the OPTIONAL host capability the EVM's AccessibleState
 // implements so a stateful precompile can move value across primary-network
 // chains via atomic shared memory (the platformvm / dexvm import-export
 // primitive). It is the internal twin of
-// github.com/luxfi/precompile/contract.AtomicState; the registry bridge forwards
+// lux.network/precompile/contract.AtomicState; the registry bridge forwards
 // between the two structurally-identical surfaces.
 //
 // It is deliberately separate from AccessibleState (which has many mock

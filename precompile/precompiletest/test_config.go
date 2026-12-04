@@ -6,8 +6,8 @@ package precompiletest
 import (
 	"testing"
 
-	"github.com/luxfi/evm/commontype"
-	"github.com/luxfi/evm/precompile/precompileconfig"
+	"lux.network/evm/commontype"
+	"lux.network/evm/precompile/precompileconfig"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/mock/gomock"
 )

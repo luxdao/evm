@@ -7,10 +7,10 @@ import (
 	"context"
 	"errors"
 
-	"github.com/luxfi/evm/network"
-	"github.com/luxfi/ids"
+	"lux.network/evm/network"
+	"lux.network/ids"
 
-	"github.com/luxfi/consensus/version"
+	"lux.network/consensus/version"
 )
 
 var _ network.SyncedNetworkClient = (*mockNetwork)(nil)

@@ -6,7 +6,7 @@ package evm
 import (
 	"context"
 
-	"github.com/luxfi/vm/chain"
+	"lux.network/vm/chain"
 )
 
 // HealthCheck returns the health status of this chain.

@@ -2,7 +2,7 @@
 // See the file LICENSE for licensing terms.
 
 // Excluded under -tags cevm: imports precompile/registry, which transitively
-// pulls luxfi/precompile/dex -> luxfi/dex/pkg/dex whose cgo file #includes the
+// pulls lux.network/precompile/dex -> lux.network/dex/pkg/dex whose cgo file #includes the
 // (absent) dex_gpu.h header — breaking the CGO_ENABLED=1 build the cevm shadow
 // verifier needs. Precompile test, not a block-execution test; still runs in
 // every non-cevm build. Orthogonal blocker, not a cevm regression.
@@ -13,7 +13,7 @@ package core
 import (
 	"testing"
 
-	"github.com/luxfi/geth/core/vm"
+	"lux.network/geth/core/vm"
 )
 
 // precompile_env_call_test.go pins the PRODUCER side of the ERC-20 settlement env

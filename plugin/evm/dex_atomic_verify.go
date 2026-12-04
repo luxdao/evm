@@ -6,8 +6,8 @@ package evm
 import (
 	"fmt"
 
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/precompile/dex"
+	"lux.network/geth/core/types"
+	"lux.network/precompile/dex"
 )
 
 // dex_atomic_verify.go is where THE SHIP RULE is proven for the 0x9999 C<->D seam:

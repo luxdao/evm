@@ -14,11 +14,11 @@ package {{.Package}}
 import (
 	"fmt"
 
-	"github.com/luxfi/evm/precompile/precompileconfig"
-	"github.com/luxfi/evm/precompile/contract"
-	"github.com/luxfi/evm/precompile/modules"
+	"lux.network/evm/precompile/precompileconfig"
+	"lux.network/evm/precompile/contract"
+	"lux.network/evm/precompile/modules"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 var _ contract.Configurator = (*configurator)(nil)

@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/luxfi/version"
+	"lux.network/version"
 	"github.com/stretchr/testify/require"
 )
 

@@ -8,7 +8,7 @@
 //
 // The companion package extras_test (in params/extras) intentionally
 // parses raw JSON only and skips the typed Unmarshal path, because
-// pulling in luxfi/evm/precompile/registry there would force every
+// pulling in lux.network/evm/precompile/registry there would force every
 // existing test (including ones that mutate a fresh registry) to run
 // against the same module map. Moving the e2e check into a sibling
 // package lets us blank-import the registry exclusively here.
@@ -21,7 +21,7 @@
 //	PrecompileUpgrade.Config. If any key is unregistered, this test
 //	fails immediately. (Historically kzg4844Config, secp256r1Config and
 //	ed25519Config were the unregistered offenders under pinned
-//	luxfi/precompile v0.5.27; v0.5.38 registers them — the negative
+//	lux.network/precompile v0.5.27; v0.5.38 registers them — the negative
 //	control now uses synthetic sentinel keys, see
 //	TestMainnetUpgradeJSON_RegistryRejectsUnregisteredKey.)
 //
@@ -40,20 +40,20 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/evm/params/extras"
+	"lux.network/evm/params/extras"
 	// Side-effect import: every precompile module's init() registers
 	// its ConfigKey + factory with modules.RegisteredModules. Without
 	// this import the lookup in PrecompileUpgrade.UnmarshalJSON would
 	// fail for every key.
-	_ "github.com/luxfi/evm/precompile/registry"
+	_ "lux.network/evm/precompile/registry"
 )
 
 // canonicalMainnetUpgrade is the byte-for-byte vendored copy of
-// luxfi/genesis configs/mainnet/upgrade.json. Vendoring it removes runtime
+// lux.network/genesis configs/mainnet/upgrade.json. Vendoring it removes runtime
 // CWD-walking and makes this regression proof hermetic in CI runners that
-// clone only luxfi/evm. A workspace drift test keeps the copy synchronized.
+// clone only lux.network/evm. A workspace drift test keeps the copy synchronized.
 //
-// Sync contract: if luxfi/genesis configs/mainnet/upgrade.json changes,
+// Sync contract: if lux.network/genesis configs/mainnet/upgrade.json changes,
 // regenerate this file:
 //
 //	cp ../../../../genesis/configs/mainnet/upgrade.json mainnet_upgrade.json
@@ -83,7 +83,7 @@ func TestMainnetUpgradeJSON_UnmarshalsAgainstRegistry(t *testing.T) {
 			"a key in precompileUpgrades is not registered with "+
 			"modules.RegisteredModules. Most likely cause: the canonical "+
 			"file added a precompile whose module init() doesn't call "+
-			"RegisterModule under the pinned luxfi/precompile version "+
+			"RegisterModule under the pinned lux.network/precompile version "+
 			"(see ~/work/lux/evm/go.mod for the pin). Underlying error: %v",
 		err,
 	)
@@ -116,10 +116,10 @@ func TestMainnetUpgradeJSON_UnmarshalsAgainstRegistry(t *testing.T) {
 //
 // History: the original probes were the three EIP precompiles
 // (kzg4844Config, secp256r1Config, ed25519Config) that pinned
-// luxfi/precompile v0.5.27 shipped WITHOUT RegisterModule — Red's
-// vector-8 CRITICAL. As of luxfi/precompile v0.5.38 those three modules
+// lux.network/precompile v0.5.27 shipped WITHOUT RegisterModule — Red's
+// vector-8 CRITICAL. As of lux.network/precompile v0.5.38 those three modules
 // now call modules.RegisterModule in their init() (verify:
-// `grep -rn RegisterModule $(go list -m -f '{{.Dir}}' github.com/luxfi/precompile)/{kzg4844,secp256r1,ed25519}`),
+// `grep -rn RegisterModule $(go list -m -f '{{.Dir}}' lux.network/precompile)/{kzg4844,secp256r1,ed25519}`),
 // so they are registered and could no longer serve as the negative
 // control. The probes below are therefore synthetic sentinel keys that
 // no precompile module will ever register; they exercise the identical
@@ -130,7 +130,7 @@ func TestMainnetUpgradeJSON_UnmarshalsAgainstRegistry(t *testing.T) {
 func TestMainnetUpgradeJSON_RegistryRejectsUnregisteredKey(t *testing.T) {
 	// One entry per synthetic unregistered key. Adding a key here is the
 	// canonical way to extend coverage; keep them obviously non-real so a
-	// future luxfi/precompile bump can never accidentally register one.
+	// future lux.network/precompile bump can never accidentally register one.
 	probes := []struct {
 		key  string
 		json string
@@ -170,7 +170,7 @@ func TestMainnetUpgradeJSON_RegistryRejectsUnregisteredKey(t *testing.T) {
 			err := json.Unmarshal([]byte(p.json), &cfg)
 			require.Errorf(t, err,
 				"parser accepted unregistered key %q — the brick-on-boot guard is broken. "+
-					"This negative-control gate exists to ensure that if luxfi/precompile "+
+					"This negative-control gate exists to ensure that if lux.network/precompile "+
 					"ships a key without RegisterModule, the canonical upgrade.json "+
 					"that references it will fail UnmarshalJSON, NOT silently boot the "+
 					"VM into an unknown state.",
@@ -199,7 +199,7 @@ func TestMainnetUpgradeJSON_RegistryRejectsUnregisteredKey(t *testing.T) {
 //
 // The injected keys are synthetic sentinels rather than the original
 // vector-8 EIP keys (kzg4844Config, secp256r1Config, ed25519Config),
-// which luxfi/precompile v0.5.38 now registers — see the history note on
+// which lux.network/precompile v0.5.38 now registers — see the history note on
 // TestMainnetUpgradeJSON_RegistryRejectsUnregisteredKey. Sentinels keep
 // the rejection contract decoupled from real-module registration churn.
 func TestRegressionProof_SimulatedUnregisteredEntriesFail(t *testing.T) {
@@ -211,7 +211,7 @@ func TestRegressionProof_SimulatedUnregisteredEntriesFail(t *testing.T) {
 		"canonical upgrade schedule must parse cleanly — see TestMainnetUpgradeJSON_UnmarshalsAgainstRegistry",
 	)
 	require.Lenf(t, ok.PrecompileUpgrades, 48,
-		"canonical entry count drifted; synchronize the fixture with luxfi/genesis and review the change",
+		"canonical entry count drifted; synchronize the fixture with lux.network/genesis and review the change",
 	)
 
 	// Inject three guaranteed-unregistered sentinel keys into the canonical
@@ -243,7 +243,7 @@ func TestRegressionProof_SimulatedUnregisteredEntriesFail(t *testing.T) {
 // readCanonicalMainnetUpgradeJSONRaw returns the vendored canonical
 // mainnet upgrade.json. The fixture is embedded at build time via
 // //go:embed (see canonicalMainnetUpgrade) so the test is hermetic
-// in CI runners that clone only luxfi/evm — closing Red round-2 vector
+// in CI runners that clone only lux.network/evm — closing Red round-2 vector
 // V12 (silent t.Skip on relative-path miss).
 //
 // The bytes returned MUST be byte-for-byte equal to
@@ -284,6 +284,6 @@ func TestVendoredFixturesMatchCanonicalWorkspace(t *testing.T) {
 			"%s embedded upgrade fixture drifted from %s", test.name, test.path)
 	}
 	if !found {
-		t.Skip("sibling luxfi/genesis checkout not present")
+		t.Skip("sibling lux.network/genesis checkout not present")
 	}
 }

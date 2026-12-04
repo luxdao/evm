@@ -2,7 +2,7 @@
 // See the file LICENSE for licensing terms.
 
 // Excluded under -tags cevm: this test imports precompile/registry, which
-// transitively pulls luxfi/precompile/dex -> luxfi/dex/pkg/dex whose cgo file
+// transitively pulls lux.network/precompile/dex -> lux.network/dex/pkg/dex whose cgo file
 // #includes the (absent) dex_gpu.h header — breaking the CGO_ENABLED=1 build the
 // cevm shadow verifier needs. It is an unrelated precompile-settle test, not a
 // block-execution test, so gating it out of the cevm test binary keeps cgo ON
@@ -19,16 +19,16 @@ import (
 	"testing"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/evm/precompile/registry"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/tracing"
-	gethtypes "github.com/luxfi/geth/core/types"
+	"lux.network/evm/core/state"
+	"lux.network/evm/precompile/registry"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/tracing"
+	gethtypes "lux.network/geth/core/types"
 	"github.com/stretchr/testify/require"
 
 	// Register the full precompile set (incl. the AlwaysOn DEX settlement module at
 	// 0x9999), exactly as the production node does.
-	_ "github.com/luxfi/evm/precompile/registry"
+	_ "lux.network/evm/precompile/registry"
 )
 
 // This file is the ship-gate regression for the DEX settlement precompile (0x9999)

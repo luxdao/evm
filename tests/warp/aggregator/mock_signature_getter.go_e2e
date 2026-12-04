@@ -13,9 +13,9 @@ import (
 	context "context"
 	reflect "reflect"
 
-	bls "github.com/luxfi/crypto/bls"
-	ids "github.com/luxfi/ids"
-	warp "github.com/luxfi/warp"
+	bls "lux.network/crypto/bls"
+	ids "lux.network/ids"
+	warp "lux.network/warp"
 	gomock "go.uber.org/mock/gomock"
 )
 

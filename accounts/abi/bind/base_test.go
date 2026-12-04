@@ -35,14 +35,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/accounts/abi"
-	"github.com/luxfi/evm/accounts/abi/bind"
-	ethereum "github.com/luxfi/geth"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/common/hexutil"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/rlp"
+	"lux.network/crypto"
+	"lux.network/evm/accounts/abi"
+	"lux.network/evm/accounts/abi/bind"
+	ethereum "lux.network/geth"
+	"lux.network/geth/common"
+	"lux.network/geth/common/hexutil"
+	"lux.network/geth/core/types"
+	"lux.network/geth/rlp"
 	"github.com/stretchr/testify/assert"
 )
 

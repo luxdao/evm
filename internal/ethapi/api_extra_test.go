@@ -8,10 +8,10 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/evm/rpc"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/trie"
+	"lux.network/evm/rpc"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/trie"
 	"github.com/stretchr/testify/assert"
 	"go.uber.org/mock/gomock"
 )

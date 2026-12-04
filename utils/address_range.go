@@ -6,7 +6,7 @@ package utils
 import (
 	"bytes"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 // AddressRange represents a continuous range of addresses

@@ -4,9 +4,9 @@
 package interfaces
 
 import (
-	validatorsstateinterfaces "github.com/luxfi/evm/plugin/evm/validators/state/interfaces"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/validators/uptime"
+	validatorsstateinterfaces "lux.network/evm/plugin/evm/validators/state/interfaces"
+	"lux.network/ids"
+	"lux.network/validators/uptime"
 )
 
 type PausableManager interface {

@@ -33,8 +33,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/trie/triestate"
+	"lux.network/geth/common"
+	"lux.network/geth/trie/triestate"
 	"golang.org/x/exp/slices"
 )
 

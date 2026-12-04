@@ -8,13 +8,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/ids"
-	log "github.com/luxfi/log"
-	"github.com/luxfi/math/set"
-	"github.com/luxfi/metric"
-	"github.com/luxfi/p2p"
+	"lux.network/ids"
+	log "lux.network/log"
+	"lux.network/math/set"
+	"lux.network/metric"
+	"lux.network/p2p"
 
-	"github.com/luxfi/consensus/version"
+	"lux.network/consensus/version"
 )
 
 // SyncedNetworkClient is the interface required by the state sync client

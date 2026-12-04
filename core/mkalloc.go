@@ -43,9 +43,9 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/luxfi/evm/core"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/rlp"
+	"lux.network/evm/core"
+	"lux.network/geth/common"
+	"lux.network/geth/rlp"
 	"golang.org/x/exp/slices"
 )
 

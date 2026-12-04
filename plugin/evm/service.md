@@ -2,10 +2,10 @@
 title: EVM API
 ---
 
-[EVM](https://github.com/luxfi/evm) APIs are identical to
+[EVM](https://github.com/luxdao/evm) APIs are identical to
 [Coreth](https://build.lux.network/docs/api-reference/c-chain/api) C-Chain APIs, except Lux Specific APIs
 starting with `lux`. EVM also supports standard Ethereum APIs as well. For more
-information about Coreth APIs see [GitHub](https://github.com/luxfi/coreth).
+information about Coreth APIs see [GitHub](https://github.com/luxdao/coreth).
 
 EVM has some additional APIs that are not available in Coreth.
 

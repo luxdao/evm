@@ -11,7 +11,7 @@ source "$EVM_PATH"/scripts/constants.sh
 
 ############################
 # download luxd
-# https://github.com/luxfi/luxd/releases
+# https://github.com/luxdao/luxd/releases
 GOARCH=$(go env GOARCH)
 GOOS=$(go env GOOS)
 BASEDIR=${BASEDIR:-"/tmp/luxd-release"}
@@ -19,11 +19,11 @@ LUXD_BUILD_PATH=${LUXD_BUILD_PATH:-${BASEDIR}/luxd}
 
 mkdir -p "${BASEDIR}"
 
-LUXD_DOWNLOAD_URL=https://github.com/luxfi/luxd/releases/download/${LUXD_VERSION}/luxd-linux-${GOARCH}-${LUXD_VERSION}.tar.gz
+LUXD_DOWNLOAD_URL=https://github.com/luxdao/luxd/releases/download/${LUXD_VERSION}/luxd-linux-${GOARCH}-${LUXD_VERSION}.tar.gz
 LUXD_DOWNLOAD_PATH=${BASEDIR}/luxd-linux-${GOARCH}-${LUXD_VERSION}.tar.gz
 
 if [[ ${GOOS} == "darwin" ]]; then
-  LUXD_DOWNLOAD_URL=https://github.com/luxfi/luxd/releases/download/${LUXD_VERSION}/luxd-macos-${LUXD_VERSION}.zip
+  LUXD_DOWNLOAD_URL=https://github.com/luxdao/luxd/releases/download/${LUXD_VERSION}/luxd-macos-${LUXD_VERSION}.zip
   LUXD_DOWNLOAD_PATH=${BASEDIR}/luxd-macos-${LUXD_VERSION}.zip
 fi
 
@@ -57,7 +57,7 @@ else
     extract_archive
   else
     # else the version is a git commitish (or it's invalid)
-    GIT_CLONE_URL=https://github.com/luxfi/luxd.git
+    GIT_CLONE_URL=https://github.com/luxdao/luxd.git
     GIT_CLONE_PATH=${BASEDIR}/luxd-repo/
 
     # check to see if the repo already exists, if not clone it

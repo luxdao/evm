@@ -10,9 +10,9 @@ import (
 	"slices"
 	"time"
 
-	"github.com/luxfi/consensus/core/choices"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/vm/chain"
+	"lux.network/consensus/core/choices"
+	"lux.network/ids"
+	"lux.network/vm/chain"
 )
 
 var ErrNotFound = errors.New("not found")

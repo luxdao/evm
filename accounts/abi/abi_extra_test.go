@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 	"github.com/stretchr/testify/require"
 )
 

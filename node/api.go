@@ -28,10 +28,10 @@
 package node
 
 import (
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/internal/debug"
-	"github.com/luxfi/evm/rpc"
-	"github.com/luxfi/geth/common/hexutil"
+	"lux.network/crypto"
+	"lux.network/evm/internal/debug"
+	"lux.network/evm/rpc"
+	"lux.network/geth/common/hexutil"
 )
 
 // apis returns the collection of built-in RPC APIs.

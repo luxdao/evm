@@ -8,16 +8,16 @@ import (
 	"crypto/rand"
 	"testing"
 
-	"github.com/luxfi/cache/lru"
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/database"
-	"github.com/luxfi/database/memdb"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/warp"
-	"github.com/luxfi/warp/payload"
+	"lux.network/cache/lru"
+	"lux.network/crypto"
+	"lux.network/crypto/bls"
+	"lux.network/database"
+	"lux.network/database/memdb"
+	"lux.network/ids"
+	"lux.network/warp"
+	"lux.network/warp/payload"
 
-	"github.com/luxfi/evm/warp/warptest"
+	"lux.network/evm/warp/warptest"
 	"github.com/stretchr/testify/require"
 )
 

@@ -6,11 +6,11 @@ package allowlisttest
 import (
 	"testing"
 
-	"github.com/luxfi/evm/precompile/allowlist"
-	"github.com/luxfi/evm/precompile/contract"
-	"github.com/luxfi/evm/precompile/modules"
-	"github.com/luxfi/evm/precompile/precompileconfig"
-	"github.com/luxfi/geth/common"
+	"lux.network/evm/precompile/allowlist"
+	"lux.network/evm/precompile/contract"
+	"lux.network/evm/precompile/modules"
+	"lux.network/evm/precompile/precompileconfig"
+	"lux.network/geth/common"
 )
 
 var (

@@ -28,7 +28,7 @@
 package state
 
 import (
-	ethstate "github.com/luxfi/geth/core/state"
+	ethstate "lux.network/geth/core/state"
 )
 
 type (

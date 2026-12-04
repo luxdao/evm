@@ -9,8 +9,8 @@ import (
 	"os"
 	"sort"
 
-	"github.com/luxfi/precompile/modules"
-	_ "github.com/luxfi/evm/precompile/registry"
+	"lux.network/precompile/modules"
+	_ "lux.network/evm/precompile/registry"
 )
 
 func main() {

@@ -4,9 +4,9 @@
 package paramstest
 
 import (
-	"github.com/luxfi/upgrade/upgradetest"
+	"lux.network/upgrade/upgradetest"
 
-	"github.com/luxfi/evm/params"
+	"lux.network/evm/params"
 )
 
 // ForkToChainConfig maps a fork to a chain config

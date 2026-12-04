@@ -9,16 +9,16 @@ import (
 	"testing"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/evm/utils/utilstest"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/trie"
-	"github.com/luxfi/geth/trie/trienode"
-	"github.com/luxfi/geth/triedb"
-	"github.com/luxfi/util/wrappers"
+	"lux.network/evm/utils/utilstest"
+	"lux.network/geth/core/types"
+	"lux.network/geth/trie"
+	"lux.network/geth/trie/trienode"
+	"lux.network/geth/triedb"
+	"lux.network/util/wrappers"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/ethdb"
-	"github.com/luxfi/geth/rlp"
+	"lux.network/geth/common"
+	"lux.network/geth/ethdb"
+	"lux.network/geth/rlp"
 	"github.com/stretchr/testify/assert"
 )
 

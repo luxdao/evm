@@ -6,14 +6,14 @@ package statesync
 import (
 	"fmt"
 
-	"github.com/luxfi/evm/sync/syncutils"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/ethdb"
-	"github.com/luxfi/geth/rlp"
-	"github.com/luxfi/geth/trie"
-	log "github.com/luxfi/log"
+	"lux.network/evm/sync/syncutils"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	"lux.network/geth/ethdb"
+	"lux.network/geth/rlp"
+	"lux.network/geth/trie"
+	log "lux.network/log"
 )
 
 var (

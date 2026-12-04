@@ -17,7 +17,7 @@ VERSION="${1:-}"
 
 if [[ -n "${VERSION}" ]]; then
   echo "Ensuring Node version $VERSION in go.mod"
-  go get "github.com/luxfi/node@${VERSION}"
+  go get "lux.network/node@${VERSION}"
   go mod tidy
 fi
 
@@ -33,11 +33,11 @@ else
   echo "No GITHUB_TOKEN found, using unauthenticated requests"
 fi
 
-GIT_COMMIT=$("${CURL_ARGS[@]}" "https://api.github.com/repos/luxfi/node/commits/${LUXD_VERSION}")
+GIT_COMMIT=$("${CURL_ARGS[@]}" "https://api.github.com/repos/luxdao/node/commits/${LUXD_VERSION}")
 FULL_LUXD_VERSION="$(grep -m1 '"sha":' <<< "${GIT_COMMIT}" | cut -d'"' -f4)"
 
 # Ensure the custom action version matches the lux version
 WORKFLOW_PATH=".github/workflows/tests.yml"
-CUSTOM_ACTION="luxfi/node/.github/actions/run-monitored-tmpnet-cmd"
+CUSTOM_ACTION="lux.network/node/.github/actions/run-monitored-tmpnet-cmd"
 echo "Ensuring Node version ${FULL_LUXD_VERSION} for ${CUSTOM_ACTION} custom action in ${WORKFLOW_PATH} "
 sed -i.bak "s|\(uses: ${CUSTOM_ACTION}\)@.*|\1@${FULL_LUXD_VERSION}|g" "${WORKFLOW_PATH}" && rm -f "${WORKFLOW_PATH}.bak"

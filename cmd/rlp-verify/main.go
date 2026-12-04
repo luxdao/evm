@@ -2,7 +2,7 @@
 // See the file LICENSE for licensing terms.
 //
 // rlp-verify decodes every block of a C-Chain RLP export and verifies:
-//   - the genesis hash matches a provided genesis JSON (luxfi/evm Genesis)
+//   - the genesis hash matches a provided genesis JSON (lux.network/evm Genesis)
 //   - each subsequent block's ParentHash matches the previous block's Hash
 //   - the stream terminates cleanly at EOF
 //
@@ -20,15 +20,15 @@ import (
 	"os"
 	"time"
 
-	evmcore "github.com/luxfi/evm/core"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/rlp"
+	evmcore "lux.network/evm/core"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/rlp"
 )
 
 func main() {
 	rlpPath := flag.String("rlp", "", "Path to RLP export (required)")
-	genesisPath := flag.String("genesis", "", "Path to luxfi/evm Genesis JSON (required)")
+	genesisPath := flag.String("genesis", "", "Path to lux.network/evm Genesis JSON (required)")
 	maxBlocks := flag.Int("max-blocks", 0, "Stop after N blocks (0 = all)")
 	flag.Parse()
 

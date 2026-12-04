@@ -8,11 +8,11 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/evm/accounts/abi"
-	"github.com/luxfi/evm/commontype"
-	"github.com/luxfi/evm/precompile/contract"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/math"
+	"lux.network/evm/accounts/abi"
+	"lux.network/evm/commontype"
+	"lux.network/evm/precompile/contract"
+	"lux.network/geth/common"
+	"lux.network/math"
 	"github.com/stretchr/testify/require"
 )
 

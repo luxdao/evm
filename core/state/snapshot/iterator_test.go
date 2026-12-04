@@ -35,8 +35,8 @@ import (
 	"math/rand"
 	"testing"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
 )
 
 // TestAccountIteratorBasics tests some simple single-layer(diff and disk) iteration

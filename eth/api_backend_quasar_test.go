@@ -8,14 +8,14 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/consensus/dummy"
-	"github.com/luxfi/evm/core"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/rpc"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/core/vm"
+	"lux.network/crypto"
+	"lux.network/evm/consensus/dummy"
+	"lux.network/evm/core"
+	"lux.network/evm/params"
+	"lux.network/evm/rpc"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/core/vm"
 	"github.com/stretchr/testify/require"
 )
 

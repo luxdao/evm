@@ -1,5 +1,5 @@
 // Command ghash computes the canonical block-0 hash of one or more C-Chain
-// genesis JSON files via luxfi/evm core.Genesis.ToBlock — the production path
+// genesis JSON files via lux.network/evm core.Genesis.ToBlock — the production path
 // (geth v1.20.1), replacing the legacy coreth-based verifier.
 package main
 
@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/luxfi/evm/core"
+	"lux.network/evm/core"
 )
 
 func hashOf(path string) (out string) {

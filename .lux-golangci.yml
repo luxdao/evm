@@ -15,7 +15,7 @@ run:
   modules-download-mode: readonly
 
   # Include non-test files tagged as test-only.
-  # Context: Originally from avalanchego, now adapted for luxfi/node
+  # Context: Originally from avalanchego, now adapted for lux.network/node
   build-tags:
     - test
 
@@ -40,7 +40,7 @@ formatters:
         - standard
         - default
         - blank
-        - prefix(github.com/luxfi/evm)
+        - prefix(lux.network/evm)
         - alias
         - dot
       custom-order: true
@@ -89,7 +89,7 @@ linters:
         packages:
           deny:
             - pkg: container/list
-              desc: github.com/luxfi/node/utils/linked should be used instead.
+              desc: lux.network/node/utils/linked should be used instead.
             - pkg: github.com/golang/mock/gomock
               desc: go.uber.org/mock/gomock should be used instead.
             - pkg: github.com/stretchr/testify/assert
@@ -123,9 +123,9 @@ linters:
       no-extra-aliases: false
       # List of aliases
       alias:
-        - pkg: github.com/luxfi/node/utils/math
+        - pkg: lux.network/node/utils/math
           alias: safemath
-        - pkg: github.com/luxfi/node/utils/json
+        - pkg: lux.network/node/utils/json
           alias: luxjson
     revive:
       rules:

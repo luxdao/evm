@@ -22,7 +22,7 @@ function clone_luxd {
     git fetch
   else
     echo "creating new clone"
-    git clone https://github.com/luxfi/luxd.git "${LUXD_CLONE_PATH}"
+    git clone https://github.com/luxdao/luxd.git "${LUXD_CLONE_PATH}"
     cd "${LUXD_CLONE_PATH}"
   fi
   # Branch will be reset to $lux_version if it already exists

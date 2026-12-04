@@ -7,9 +7,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/luxfi/ids"
+	"lux.network/ids"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 var (

@@ -7,16 +7,16 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/evm/commontype"
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/evm/precompile/allowlist/allowlisttest"
-	"github.com/luxfi/evm/precompile/contract"
-	"github.com/luxfi/evm/precompile/precompileconfig"
-	"github.com/luxfi/evm/precompile/precompiletest"
-	"github.com/luxfi/evm/precompile/testutils"
-	"github.com/luxfi/geth/common"
-	ethtypes "github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/core/vm"
+	"lux.network/evm/commontype"
+	"lux.network/evm/core/state"
+	"lux.network/evm/precompile/allowlist/allowlisttest"
+	"lux.network/evm/precompile/contract"
+	"lux.network/evm/precompile/precompileconfig"
+	"lux.network/evm/precompile/precompiletest"
+	"lux.network/evm/precompile/testutils"
+	"lux.network/geth/common"
+	ethtypes "lux.network/geth/core/types"
+	"lux.network/geth/core/vm"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/mock/gomock"
 )
@@ -356,7 +356,7 @@ var (
 				assertFeeEvent(t, logs, allowlisttest.TestEnabledAddr, zeroFeeConfig, testFeeConfig)
 			},
 		},
-		// from https://github.com/luxfi/evm/issues/487
+		// from https://github.com/luxdao/evm/issues/487
 		"setFeeConfig regression test should fail before Durango": {
 			Caller:     allowlisttest.TestEnabledAddr,
 			BeforeHook: allowlisttest.SetDefaultRoles(Module.Address),

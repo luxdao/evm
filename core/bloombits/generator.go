@@ -30,7 +30,7 @@ package bloombits
 import (
 	"errors"
 
-	"github.com/luxfi/geth/core/types"
+	"lux.network/geth/core/types"
 )
 
 var (

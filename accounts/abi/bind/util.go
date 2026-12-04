@@ -32,10 +32,10 @@ import (
 	"errors"
 	"time"
 
-	ethereum "github.com/luxfi/geth"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	log "github.com/luxfi/log"
+	ethereum "lux.network/geth"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	log "lux.network/log"
 )
 
 // WaitMined waits for tx to be mined on the blockchain.

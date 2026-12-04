@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/consensus/engine/chain/block"
+	"lux.network/consensus/engine/chain/block"
 )
 
 // newWakeTestBuilder builds a blockBuilder wired with an injectable pending-tx

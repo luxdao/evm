@@ -2,7 +2,7 @@
 // See the file LICENSE for licensing terms.
 
 // Excluded under -tags cevm: imports precompile/registry, which transitively
-// pulls luxfi/precompile/dex -> luxfi/dex/pkg/dex whose cgo file #includes the
+// pulls lux.network/precompile/dex -> lux.network/dex/pkg/dex whose cgo file #includes the
 // (absent) dex_gpu.h header — breaking the CGO_ENABLED=1 build the cevm shadow
 // verifier needs. Precompile test, not a block-execution test; still runs in
 // every non-cevm build. Orthogonal blocker, not a cevm regression.
@@ -15,13 +15,13 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/params/extras"
-	"github.com/luxfi/evm/precompile/modules"
-	"github.com/luxfi/evm/precompile/registry"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
+	"lux.network/evm/core/state"
+	"lux.network/evm/params"
+	"lux.network/evm/params/extras"
+	"lux.network/evm/precompile/modules"
+	"lux.network/evm/precompile/registry"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
 	"github.com/stretchr/testify/require"
 )
 

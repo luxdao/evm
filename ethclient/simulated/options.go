@@ -30,9 +30,9 @@ package simulated
 import (
 	"math/big"
 
-	"github.com/luxfi/evm/eth/ethconfig"
-	"github.com/luxfi/evm/node"
-	"github.com/luxfi/evm/params"
+	"lux.network/evm/eth/ethconfig"
+	"lux.network/evm/node"
+	"lux.network/evm/params"
 )
 
 // WithBlockGasLimit configures the simulated backend to target a specific gas limit

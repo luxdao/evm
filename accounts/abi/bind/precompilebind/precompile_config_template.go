@@ -12,11 +12,11 @@ const tmplSourcePrecompileConfigGo = `
 package {{.Package}}
 
 import (
-	"github.com/luxfi/evm/precompile/precompileconfig"
+	"lux.network/evm/precompile/precompileconfig"
 	{{- if .Contract.AllowList}}
-	"github.com/luxfi/evm/precompile/allowlist"
+	"lux.network/evm/precompile/allowlist"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 	{{- end}}
 
 )

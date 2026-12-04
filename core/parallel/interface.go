@@ -3,7 +3,7 @@
 
 // Package parallel is the Go EVM's optional parallel block executor
 // (Block-STM, blockstm.go) and its optional GPU accelerator (gpu_bridge.go,
-// cgo && darwin, backed by luxfi/gpu). Both are registered from init() and
+// cgo && darwin, backed by lux.network/gpu). Both are registered from init() and
 // consulted by the state processor; when neither is registered the fallbacks
 // answer "not handled" and execution is sequential on the Go interpreter.
 //
@@ -14,11 +14,11 @@
 package parallel
 
 import (
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/core/vm"
-	ethparams "github.com/luxfi/geth/params"
+	"lux.network/evm/core/state"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/core/vm"
+	ethparams "lux.network/geth/params"
 )
 
 // BlockExecutor processes all transactions in a block.

@@ -35,7 +35,7 @@ import (
 	"math/big"
 	"strings"
 
-	"github.com/luxfi/geth/rlp"
+	"lux.network/geth/rlp"
 )
 
 // RLPTest is the JSON structure of a single RLP test.

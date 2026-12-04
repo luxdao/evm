@@ -6,8 +6,8 @@ package interfaces
 import (
 	"context"
 
-	ethereum "github.com/luxfi/geth"
-	"github.com/luxfi/geth/common"
+	ethereum "lux.network/geth"
+	"lux.network/geth/common"
 )
 
 // An AcceptedStateReceiver provides access to the accepted state ie. the state of the

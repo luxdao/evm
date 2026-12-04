@@ -30,8 +30,8 @@ package legacypool
 import (
 	"sync"
 
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/geth/common"
+	"lux.network/evm/core/state"
+	"lux.network/geth/common"
 )
 
 // noncer is a tiny virtual state database to manage the executable nonces of

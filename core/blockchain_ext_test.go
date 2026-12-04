@@ -9,21 +9,21 @@ import (
 	"testing"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/commontype"
-	"github.com/luxfi/evm/consensus/dummy"
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/params/extras"
-	"github.com/luxfi/evm/precompile/allowlist"
-	"github.com/luxfi/evm/precompile/contracts/deployerallowlist"
-	"github.com/luxfi/evm/precompile/contracts/feemanager"
-	"github.com/luxfi/evm/utils"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/ethdb"
-	ethparams "github.com/luxfi/geth/params"
+	"lux.network/crypto"
+	"lux.network/evm/commontype"
+	"lux.network/evm/consensus/dummy"
+	"lux.network/evm/core/state"
+	"lux.network/evm/params"
+	"lux.network/evm/params/extras"
+	"lux.network/evm/precompile/allowlist"
+	"lux.network/evm/precompile/contracts/deployerallowlist"
+	"lux.network/evm/precompile/contracts/feemanager"
+	"lux.network/evm/utils"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	"lux.network/geth/ethdb"
+	ethparams "lux.network/geth/params"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -1660,9 +1660,9 @@ func InsertChainValidBlockFee(t *testing.T, create createFunc) {
 }
 
 // StatefulPrecompiles provides a testing framework to ensure that processing transactions interacting with the stateful precompiles work as expected.
-// NOTE: Skipped until StatefulPrecompileHook type is added to luxfi/geth
+// NOTE: Skipped until StatefulPrecompileHook type is added to lux.network/geth
 func StatefulPrecompiles(t *testing.T, create createFunc) {
-	t.Skip("Skipping TestStatefulPrecompiles: requires StatefulPrecompileHook type in luxfi/geth (vm.Config.StatefulPrecompileHook)")
+	t.Skip("Skipping TestStatefulPrecompiles: requires StatefulPrecompileHook type in lux.network/geth (vm.Config.StatefulPrecompileHook)")
 	var (
 		key1, _     = crypto.HexToECDSA("b71c71a67e1177ad4e901695e1b4b9ee17ae16c6668d313eac2f96dbcda3f291")
 		key2, _     = crypto.HexToECDSA("8a1f9a8f95be41cd7ccb6168179afb4504aefe388d1e14474d32c45c72ce7b7a")

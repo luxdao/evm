@@ -35,14 +35,14 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/luxfi/evm/accounts/abi/bind"
-	"github.com/luxfi/evm/interfaces"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/rpc"
-	ethereum "github.com/luxfi/geth"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/common/hexutil"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/evm/accounts/abi/bind"
+	"lux.network/evm/interfaces"
+	"lux.network/evm/params"
+	"lux.network/evm/rpc"
+	ethereum "lux.network/geth"
+	"lux.network/geth/common"
+	"lux.network/geth/common/hexutil"
+	"lux.network/geth/core/types"
 )
 
 // Verify that Client implements required interfaces

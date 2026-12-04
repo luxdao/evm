@@ -28,9 +28,9 @@
 package core
 
 import (
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/core/vm"
+	"lux.network/evm/core/state"
+	"lux.network/geth/core/types"
+	"lux.network/geth/core/vm"
 )
 
 // Validator is an interface which defines the standard for block validation. It

@@ -32,13 +32,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/evm/utils"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/ethdb"
-	"github.com/luxfi/geth/rlp"
-	"github.com/luxfi/geth/triedb"
+	"lux.network/evm/utils"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	"lux.network/geth/ethdb"
+	"lux.network/geth/rlp"
+	"lux.network/geth/triedb"
 )
 
 // diskLayer is a low level persistent snapshot built on top of a key-value store.

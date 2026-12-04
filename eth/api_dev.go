@@ -11,10 +11,10 @@ import (
 	"time"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/common/hexutil"
-	"github.com/luxfi/geth/core/tracing"
+	"lux.network/evm/core/state"
+	"lux.network/geth/common"
+	"lux.network/geth/common/hexutil"
+	"lux.network/geth/core/tracing"
 )
 
 // DevAPI provides Anvil/Hardhat-compatible RPC methods for dev mode.

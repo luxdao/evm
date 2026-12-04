@@ -32,10 +32,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/luxfi/geth/accounts"
-	"github.com/luxfi/geth/accounts/external"
-	"github.com/luxfi/geth/accounts/keystore"
-	log "github.com/luxfi/log"
+	"lux.network/geth/accounts"
+	"lux.network/geth/accounts/external"
+	"lux.network/geth/accounts/keystore"
+	log "lux.network/log"
 )
 
 // Config represents a small collection of configuration values to fine tune the

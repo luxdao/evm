@@ -10,8 +10,8 @@ import (
 	"fmt"
 	"math"
 
-	safemath "github.com/luxfi/math/safe"
-	"github.com/luxfi/util/wrappers"
+	safemath "lux.network/math/safe"
+	"lux.network/util/wrappers"
 )
 
 const (

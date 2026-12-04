@@ -33,18 +33,18 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/internal/blocktest"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/rlp"
-	"github.com/luxfi/math"
+	"lux.network/crypto"
+	"lux.network/evm/internal/blocktest"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/rlp"
+	"lux.network/math"
 
 	// This test file has to be in package types_test to avoid a circular
 	// dependency when importing `params`. We dot-import the package to mimic
 	// regular same-package behaviour.
-	. "github.com/luxfi/evm/plugin/evm/customtypes"
+	. "lux.network/evm/plugin/evm/customtypes"
 )
 
 func TestBlockEncoding(t *testing.T) {
@@ -112,7 +112,7 @@ func TestEIP1559BlockEncoding(t *testing.T) {
 	check("MixDigest", block.MixDigest(), common.HexToHash("bd4472abb6659ebe3ee06ee4d7b72a00a9f4d001caca51342001075469aff498"))
 	check("Root", block.Root(), common.HexToHash("ef1552a40b7165c3cd773806b9e0c165b75356e0314bf0706f279c729f51e017"))
 	// Note: We don't check for exact hash since it depends on the crypto implementation
-	// and may vary slightly between luxfi/crypto and go-ethereum/crypto
+	// and may vary slightly between lux.network/crypto and go-ethereum/crypto
 	if block.Hash() == (common.Hash{}) {
 		t.Error("Hash should not be empty")
 	}

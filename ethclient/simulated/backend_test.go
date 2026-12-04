@@ -35,13 +35,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/accounts/abi/bind"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/rpc"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	ethparams "github.com/luxfi/geth/params"
+	"lux.network/crypto"
+	"lux.network/evm/accounts/abi/bind"
+	"lux.network/evm/params"
+	"lux.network/evm/rpc"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	ethparams "lux.network/geth/params"
 	"github.com/stretchr/testify/require"
 )
 

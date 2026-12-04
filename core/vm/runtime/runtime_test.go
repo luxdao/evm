@@ -34,22 +34,22 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/evm/accounts/abi"
-	"github.com/luxfi/evm/consensus"
-	"github.com/luxfi/evm/core"
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/evm/eth/tracers"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/asm"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/tracing"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/core/vm"
+	"lux.network/evm/accounts/abi"
+	"lux.network/evm/consensus"
+	"lux.network/evm/core"
+	"lux.network/evm/core/state"
+	"lux.network/evm/eth/tracers"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/geth/core/asm"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/tracing"
+	"lux.network/geth/core/types"
+	"lux.network/geth/core/vm"
 
 	// force-load js tracers to trigger registration
 	"github.com/holiman/uint256"
-	_ "github.com/luxfi/geth/eth/tracers/js"
+	_ "lux.network/geth/eth/tracers/js"
 )
 
 func TestDefaults(t *testing.T) {
@@ -617,7 +617,7 @@ func TestEip2929Cases(t *testing.T) {
 
 // TestColdAccountAccessCost test that the cold account access cost is reported
 // correctly
-// see: https://github.com/luxfi/geth/issues/22649
+// see: https://github.com/luxdao/geth/issues/22649
 func TestColdAccountAccessCost(t *testing.T) {
 }
 

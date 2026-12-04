@@ -7,10 +7,10 @@ package precompileconfig
 import (
 	"context"
 
-	"github.com/luxfi/evm/commontype"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/vm/chain"
-	"github.com/luxfi/warp"
+	"lux.network/evm/commontype"
+	"lux.network/geth/common"
+	"lux.network/vm/chain"
+	"lux.network/warp"
 )
 
 // StatefulPrecompileConfig defines the interface for a stateful precompile to

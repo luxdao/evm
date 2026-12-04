@@ -30,7 +30,7 @@ package snapshot
 import (
 	"bytes"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 // binaryIterator is a simplistic iterator to step over the accounts or storage

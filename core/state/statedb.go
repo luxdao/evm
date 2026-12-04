@@ -29,11 +29,11 @@
 package state
 
 import (
-	"github.com/luxfi/evm/core/state/snapshot"
-	"github.com/luxfi/evm/utils"
-	"github.com/luxfi/geth/common"
-	ethstate "github.com/luxfi/geth/core/state"
-	"github.com/luxfi/geth/core/tracing"
+	"lux.network/evm/core/state/snapshot"
+	"lux.network/evm/utils"
+	"lux.network/geth/common"
+	ethstate "lux.network/geth/core/state"
+	"lux.network/geth/core/tracing"
 )
 
 // StateDB structs within the ethereum protocol are used to store anything
@@ -82,7 +82,7 @@ func (wp *workerPool) Done() {
 	wp.Wait()
 }
 
-// Concurrent prefetcher worker pools are not exposed by the current luxfi/geth
+// Concurrent prefetcher worker pools are not exposed by the current lux.network/geth
 // StateDB API; the workerPool wrapper above is used only via StateDB.Done.
 
 // GetState retrieves a value from the given account's storage trie.

@@ -11,25 +11,25 @@ import (
 	"testing"
 	"time"
 
-	consensuscore "github.com/luxfi/consensus/core"
-	"github.com/luxfi/database/memdb"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/log"
+	consensuscore "lux.network/consensus/core"
+	"lux.network/database/memdb"
+	"lux.network/ids"
+	"lux.network/log"
 
-	"github.com/luxfi/p2p"
-	"github.com/luxfi/p2p/gossip"
-	"github.com/luxfi/vm/proto/pb/sdk"
+	"lux.network/p2p"
+	"lux.network/p2p/gossip"
+	"lux.network/vm/proto/pb/sdk"
 
-	"github.com/luxfi/consensus/utils/set"
-	agoUtils "github.com/luxfi/utils"
+	"lux.network/consensus/utils/set"
+	agoUtils "lux.network/utils"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/stretchr/testify/require"
 
 	"google.golang.org/protobuf/proto"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/plugin/evm/config"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/crypto"
+	"lux.network/evm/plugin/evm/config"
+	"lux.network/geth/core/types"
 )
 
 func TestEthTxGossip(t *testing.T) {

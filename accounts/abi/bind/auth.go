@@ -34,13 +34,13 @@ import (
 	"io"
 	"math/big"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/geth/accounts"
-	"github.com/luxfi/geth/accounts/external"
-	"github.com/luxfi/geth/accounts/keystore"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	log "github.com/luxfi/log"
+	"lux.network/crypto"
+	"lux.network/geth/accounts"
+	"lux.network/geth/accounts/external"
+	"lux.network/geth/accounts/keystore"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	log "lux.network/log"
 )
 
 // ErrNoChainID is returned whenever the user failed to specify a chain id.

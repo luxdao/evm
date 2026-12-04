@@ -27,7 +27,7 @@
 // after the EVM rewinds to N, luxd's proposervm repairAcceptedChainByHeight sees
 // its tip ABOVE the inner tip and self-heals via heightAhead). This tool opens
 // the standalone EVM db with the SAME zapdb engine coreth uses (the
-// luxfi/database factory routes zapdb/badgerdb to zapdb.New, which wraps BadgerDB
+// lux.network/database factory routes zapdb/badgerdb to zapdb.New, which wraps BadgerDB
 // with its own key encoding — never open it with raw badger) and derives coreth's
 // keyspace directly on it (no chainID/"vm" prefix — that wraps only the shared
 // node db). It applies the rewind through coreth's OWN tested boot path: it reconstructs
@@ -67,21 +67,21 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/luxfi/database"
-	databasefactory "github.com/luxfi/database/factory"
-	"github.com/luxfi/database/prefixdb"
-	"github.com/luxfi/database/versiondb"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/log"
-	"github.com/luxfi/metric"
-	"github.com/luxfi/runtime"
+	"lux.network/database"
+	databasefactory "lux.network/database/factory"
+	"lux.network/database/prefixdb"
+	"lux.network/database/versiondb"
+	"lux.network/ids"
+	"lux.network/log"
+	"lux.network/metric"
+	"lux.network/runtime"
 
-	"github.com/luxfi/evm/consensus/dummy"
-	"github.com/luxfi/evm/core"
-	evmdatabase "github.com/luxfi/evm/plugin/evm/database"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/vm"
+	"lux.network/evm/consensus/dummy"
+	"lux.network/evm/core"
+	evmdatabase "lux.network/evm/plugin/evm/database"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/vm"
 )
 
 // On-disk keyspace constants. These mirror the fixed coreth-plugin prefixes and

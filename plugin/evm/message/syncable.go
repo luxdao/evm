@@ -7,10 +7,10 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/vm/chain"
+	"lux.network/crypto"
+	"lux.network/geth/common"
+	"lux.network/ids"
+	"lux.network/vm/chain"
 )
 
 // var _ block.StateSummary = (*SyncSummary)(nil)

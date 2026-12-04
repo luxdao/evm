@@ -13,7 +13,7 @@ WORKDIR /build
 # Copy lux dependencies first (intermediate docker image caching)
 # Copy luxd directory if present (for manual CI case, which uses local dependency)
 COPY go.mod go.sum luxd* ./
-ENV GONOSUMCHECK=github.com/luxfi/*
+ENV GONOSUMCHECK=lux.network/*
 ENV GONOSUMDB=github.com/lux-private/*
 ENV GONOPROXY=github.com/lux-private/*
 ENV GOFLAGS=-mod=mod

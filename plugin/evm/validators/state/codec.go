@@ -8,13 +8,13 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/luxfi/util/wrappers"
+	"lux.network/util/wrappers"
 )
 
 const (
 	// codecVersion is the wire-version byte prefix retained on the disk
 	// format. The serialised layout is fixed-shape little-endian (the u16
-	// version and every u64 field use luxfi/utils wrappers.Packer, which
+	// version and every u64 field use lux.network/utils wrappers.Packer, which
 	// encodes little-endian since the LP-023 migration at utils v1.2.0):
 	//
 	//   [u16 version][i64 UpDuration][u64 LastUpdated][20 NodeID]

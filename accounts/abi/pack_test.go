@@ -38,7 +38,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 // TestPack tests the general pack/unpack tests in packing_test.go

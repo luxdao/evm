@@ -32,13 +32,13 @@ import (
 	"math/big"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/evm/consensus"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/consensus/misc/eip4844"
-	"github.com/luxfi/geth/core/tracing"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/core/vm"
+	"lux.network/evm/consensus"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/geth/consensus/misc/eip4844"
+	"lux.network/geth/core/tracing"
+	"lux.network/geth/core/types"
+	"lux.network/geth/core/vm"
 )
 
 type hooks struct{}
@@ -105,7 +105,7 @@ func NewEVMTxContext(msg *Message) vm.TxContext {
 		Origin:     msg.From,
 		GasPrice:   new(big.Int).Set(msg.GasPrice),
 		BlobHashes: msg.BlobHashes,
-		// AccessEvents is not yet part of the Message type in luxfi/geth.
+		// AccessEvents is not yet part of the Message type in lux.network/geth.
 	}
 	if msg.BlobGasFeeCap != nil {
 		ctx.BlobFeeCap = new(big.Int).Set(msg.BlobGasFeeCap)

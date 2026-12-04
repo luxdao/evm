@@ -34,7 +34,7 @@ import (
 	"sort"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 // evictHeap is a helper data structure to keep track of the cheapest bottleneck

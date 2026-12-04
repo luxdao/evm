@@ -2,8 +2,8 @@
 // See the file LICENSE for licensing terms.
 
 // External test package so the rollout regression can depend on the
-// luxfi/evm/params/extras public API without dragging in
-// luxfi/evm/precompile/registry (which would create an import cycle
+// lux.network/evm/params/extras public API without dragging in
+// lux.network/evm/precompile/registry (which would create an import cycle
 // via the modules.Register side-effects).
 //
 // The tests parse raw JSON only — they intentionally avoid the typed
@@ -26,7 +26,7 @@ import (
 // lux-mainnet StatefulSet startup script
 // (~/work/lux/universe/k8s/lux-mainnet/luxd-startup.yaml). Every entry here
 // MUST stay present at the SAME blockTimestamp in the canonical upgrade.json
-// shipped by luxfi/genesis, or luxd's checkPrecompileCompatible refuses to boot.
+// shipped by lux.network/genesis, or luxd's checkPrecompileCompatible refuses to boot.
 //
 // These are forward-dated to the strict-PQ fork (1766708400 = Dec 25 2025
 // 16:20 PST), NOT blockTimestamp 0. Activating a precompile at 0 runs it
@@ -136,7 +136,7 @@ func TestMainnetUpgradeJSON_PrecompileTimestampsAreMonotonic(t *testing.T) {
 // be signed by primary-network validators, not just a subnet quorum.
 //
 // The rule is read off the GENESIS declaration, because that is where it now
-// lives. It used to be scheduled as an upgrade entry as well, and luxfi/genesis
+// lives. It used to be scheduled as an upgrade entry as well, and lux.network/genesis
 // 336c946 removed that entry: the EVM refuses to initialise when a live
 // precompile is re-declared with a different rule, since a second declaration
 // is permitted only in order to disable it. A rule that holds from block zero
@@ -221,14 +221,14 @@ func readCanonicalMainnetUpgradeJSONRaw(t *testing.T) []byte {
 	return readCanonicalMainnetFile(t, "upgrade.json")
 }
 
-// readCanonicalMainnetFile resolves a file in luxfi/genesis configs/mainnet by
+// readCanonicalMainnetFile resolves a file in lux.network/genesis configs/mainnet by
 // relative path from evm/params/extras — both repos live in the same `~/work/lux`
 // worktree on CI runners. Missing means the checkout is not beside this one, which
 // is a reason to skip and never a reason to fail.
 func readCanonicalMainnetFile(t *testing.T, name string) []byte {
 	t.Helper()
 	candidates := []string{
-		// luxfi/evm running standalone, sibling luxfi/genesis checkout.
+		// lux.network/evm running standalone, sibling lux.network/genesis checkout.
 		"../../../../genesis/configs/mainnet/" + name,
 		// monorepo layout (e.g. when both repos are inside the same root).
 		"../../../genesis/configs/mainnet/" + name,
@@ -238,6 +238,6 @@ func readCanonicalMainnetFile(t *testing.T, name string) []byte {
 			return data
 		}
 	}
-	t.Skipf("canonical mainnet %s not reachable from cwd — looked in %v; run from a worktree that contains luxfi/genesis alongside luxfi/evm", name, candidates)
+	t.Skipf("canonical mainnet %s not reachable from cwd — looked in %v; run from a worktree that contains lux.network/genesis alongside lux.network/evm", name, candidates)
 	return nil
 }

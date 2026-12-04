@@ -3,12 +3,12 @@
 
 package evm
 
-import "github.com/luxfi/vm"
+import "lux.network/vm"
 
-// VMState is the canonical VM lifecycle state from github.com/luxfi/vm.
+// VMState is the canonical VM lifecycle state from lux.network/vm.
 type VMState = vm.State
 
-// Re-export canonical state constants from github.com/luxfi/vm.
+// Re-export canonical state constants from lux.network/vm.
 // One and only one definition — these are aliases, not copies.
 const (
 	VMUnknown       = vm.Unknown       // 0

@@ -1,5 +1,5 @@
 {
-  "name": "@luxfi/evm-contracts",
+  "name": "@luxdao/evm-contracts",
   "devDependencies": {
     "@nomicfoundation/hardhat-chai-matchers": "^2.0.6",
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",
@@ -22,7 +22,7 @@
   "module": "dist/index.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/luxfi/evm.git",
+    "url": "https://github.com/luxdao/evm.git",
     "directory": "contracts"
   },
   "license": "BSD-3-Clause",

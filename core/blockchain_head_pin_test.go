@@ -7,15 +7,15 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/consensus/dummy"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	ethparams "github.com/luxfi/geth/params"
-	"github.com/luxfi/geth/trie"
-	gethtriedb "github.com/luxfi/geth/triedb"
+	"lux.network/crypto"
+	"lux.network/evm/consensus/dummy"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	ethparams "lux.network/geth/params"
+	"lux.network/geth/trie"
+	gethtriedb "lux.network/geth/triedb"
 	"github.com/stretchr/testify/require"
 )
 
@@ -49,7 +49,7 @@ const (
 	recipientHexKey = "8a1f9a8f95be41cd7ccb6168179afb4504aefe388d1e14474d32c45c72ce7b7a"
 )
 
-// headPinFixtures returns the sender (funded) and recipient addresses. luxfi/crypto
+// headPinFixtures returns the sender (funded) and recipient addresses. lux.network/crypto
 // uses its own common.Address type, so convert to geth's via the raw bytes.
 func headPinFixtures() (sender, recipient common.Address) {
 	k, _ := crypto.HexToECDSA(senderHexKey)

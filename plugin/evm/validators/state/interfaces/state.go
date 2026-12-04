@@ -4,9 +4,9 @@
 package interfaces
 
 import (
-	"github.com/luxfi/ids"
-	"github.com/luxfi/math/set"
-	"github.com/luxfi/validators/uptime"
+	"lux.network/ids"
+	"lux.network/math/set"
+	"lux.network/validators/uptime"
 )
 
 type StateReader interface {

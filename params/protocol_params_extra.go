@@ -3,7 +3,7 @@
 
 package params
 
-import "github.com/luxfi/geth/common"
+import "lux.network/geth/common"
 
 // Re-export missing constants from geth params that might not exist in current version
 const (

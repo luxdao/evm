@@ -30,8 +30,8 @@ package runtime_test
 import (
 	"fmt"
 
-	"github.com/luxfi/evm/core/vm/runtime"
-	"github.com/luxfi/geth/common"
+	"lux.network/evm/core/vm/runtime"
+	"lux.network/geth/common"
 )
 
 func ExampleExecute() {

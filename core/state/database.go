@@ -28,10 +28,10 @@
 package state
 
 import (
-	ethstate "github.com/luxfi/geth/core/state"
-	"github.com/luxfi/geth/ethdb"
-	"github.com/luxfi/geth/triedb"
-	// "github.com/luxfi/evm/triedb/firewood"
+	ethstate "lux.network/geth/core/state"
+	"lux.network/geth/ethdb"
+	"lux.network/geth/triedb"
+	// "lux.network/evm/triedb/firewood"
 )
 
 type (

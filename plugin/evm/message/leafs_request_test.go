@@ -10,9 +10,9 @@ import (
 	"math/rand"
 	"testing"
 
-	"github.com/luxfi/ids"
+	"lux.network/ids"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 	"github.com/stretchr/testify/assert"
 )
 

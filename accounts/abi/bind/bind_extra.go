@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"regexp"
 
-	"github.com/luxfi/evm/accounts/abi"
+	"lux.network/evm/accounts/abi"
 )
 
 type (

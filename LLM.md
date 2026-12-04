@@ -5,21 +5,21 @@ Lux EVM (formerly EVM) is the Ethereum Virtual Machine implementation for Lux L2
 
 ## CRITICAL VERSION REQUIREMENTS
 **ALWAYS use these Lux-specific versions:**
-- `github.com/luxfi/node v1.22.64` - Latest Lux node version
-- `github.com/luxfi/geth v1.16.64` - Our fork of go-ethereum (with PQ crypto precompiles)
-- `github.com/luxfi/crypto v1.17.27` - Cryptographic primitives
-- `github.com/luxfi/precompiles v0.1.2` - Standalone precompile contracts
-- `github.com/luxfi/p2p` - P2P networking package
-- `github.com/luxfi/warp` - Warp messaging package
-- `github.com/luxfi/consensus` - Consensus package
+- `lux.network/node v1.22.64` - Latest Lux node version
+- `lux.network/geth v1.16.64` - Our fork of go-ethereum (with PQ crypto precompiles)
+- `lux.network/crypto v1.17.27` - Cryptographic primitives
+- `lux.network/precompiles v0.1.2` - Standalone precompile contracts
+- `lux.network/p2p` - P2P networking package
+- `lux.network/warp` - Warp messaging package
+- `lux.network/consensus` - Consensus package
 
 ### IMPORTANT: Package Usage
 - Use `lp118` package for p2p handlers
-- Import: `github.com/luxfi/p2p/lp118`
+- Import: `lux.network/p2p/lp118`
 - All handler IDs: `lp118.HandlerID`
 - All functions: `lp118.NewCachedHandler`, `lp118.NewSignatureAggregator`
 - NEVER import from ava-labs packages
-- NEVER use go-ethereum directly, always use luxfi/geth
+- NEVER use go-ethereum directly, always use lux.network/geth
 
 ### p2p.Handler Interface
 The `p2p.Handler` interface uses these methods:
@@ -301,15 +301,15 @@ here were unit-tests only); deterministic; supply conserved exactly.
 
 ### Package Dependencies
 **NEVER use these packages:**
-- ❌ `github.com/ethereum/go-ethereum` - Use `github.com/luxfi/geth`
-- ❌ `github.com/ava-labs/*` - Use `github.com/luxfi/*`
-- ❌ `github.com/luxfi/node v1.16.x` - Use v1.13.4 for compatibility
+- ❌ `github.com/ethereum/go-ethereum` - Use `lux.network/geth`
+- ❌ `github.com/ava-labs/*` - Use `lux.network/*`
+- ❌ `lux.network/node v1.16.x` - Use v1.13.4 for compatibility
 
 **Always use:**
-- ✅ `github.com/luxfi/consensus` - Local consensus package
-- ✅ `github.com/luxfi/crypto` - Local crypto package
-- ✅ `github.com/luxfi/warp` - Local warp package
-- ✅ `github.com/luxfi/geth` - Our Ethereum fork
+- ✅ `lux.network/consensus` - Local consensus package
+- ✅ `lux.network/crypto` - Local crypto package
+- ✅ `lux.network/warp` - Local warp package
+- ✅ `lux.network/geth` - Our Ethereum fork
 
 ### Build Commands
 ```bash
@@ -432,7 +432,7 @@ Successfully implemented and verified readonly database access for legacy Pebble
    - Committed to database repo (commit aaee95a)
 
 2. **EVM Integration** (`~/work/lux/evm/go.mod`)
-   - Added replace directive: `replace github.com/luxfi/database => ../database`
+   - Added replace directive: `replace lux.network/database => ../database`
    - Enables EVM to use local database with readonly fix
 
 3. **Test Verification** (`test-readonly-db.go`)
@@ -508,18 +508,18 @@ To complete the migration workflow:
 ### Current Implementation Status (2025-11-23)
 
 **✅ Fixed:**
-1. Import paths updated to use `luxfi/geth` instead of `go-ethereum`
-2. Import paths updated to use `luxfi/ids` instead of `luxfi/node/ids`
+1. Import paths updated to use `lux.network/geth` instead of `go-ethereum`
+2. Import paths updated to use `lux.network/ids` instead of `lux.network/node/ids`
 3. Chainmigrate interfaces.go fixed with correct imports
 4. Duplicate ChainMigrator definition resolved (renamed struct to Migrator)
 5. Broken implementation files disabled (.go.broken extension)
 6. Package consistency verified - all luxfi packages used correctly
 
 **📦 Required Package Imports:**
-- Ethereum types: `github.com/luxfi/geth` (NOT go-ethereum)
-- IDs: `github.com/luxfi/ids` (NOT luxfi/node/ids)
-- Logging: `github.com/luxfi/log` (ALWAYS use luxfi/log for consistency)
-- Chainmigrate: `github.com/luxfi/node/chainmigrate`
+- Ethereum types: `lux.network/geth` (NOT go-ethereum)
+- IDs: `lux.network/ids` (NOT lux.network/node/ids)
+- Logging: `lux.network/log` (ALWAYS use lux.network/log for consistency)
+- Chainmigrate: `lux.network/node/chainmigrate`
 
 **🔄 In Progress:**
 - Fixing exporter.go to match actual VM structure
@@ -578,8 +578,8 @@ node/cmd/chainmigrate/chainmigrate \
 ```
 
 **Features:**
-- ✅ Uses luxfi/log for logging
-- ✅ Uses luxfi/geth for Ethereum types
+- ✅ Uses lux.network/log for logging
+- ✅ Uses lux.network/geth for Ethereum types
 - ✅ Uses ChainExporter interface
 - ✅ Configurable batch sizes
 - ✅ Block range selection
@@ -872,9 +872,9 @@ Full specification documented in:
 
 ### Dependencies
 
-- `github.com/luxfi/crypto/mldsa` - ML-DSA implementation (FIPS 204)
-- `github.com/luxfi/crypto/mlkem` - ML-KEM implementation (FIPS 203)
-- `github.com/luxfi/crypto/slhdsa` - SLH-DSA implementation (FIPS 205)
+- `lux.network/crypto/mldsa` - ML-DSA implementation (FIPS 204)
+- `lux.network/crypto/mlkem` - ML-KEM implementation (FIPS 203)
+- `lux.network/crypto/slhdsa` - SLH-DSA implementation (FIPS 205)
 - Backend: Cloudflare CIRCL (audited, FIPS compliant)
 
 ---
@@ -886,9 +886,9 @@ Full specification documented in:
 | Build | Backend | Notes |
 |-------|---------|-------|
 | `go build ./plugin` | Go EVM (Block-STM) | Default. Pure Go. |
-| `-tags gpu` | Go EVM + Metal GPU bridge | `core/parallel/gpu_bridge.go`. Requires working `luxfi/gpu` module. Currently broken upstream — MLX bindings (`mlx_zeros`, `mlx_from_slice_int64`, `mlx_floor`, `mlx_full`, etc.) are stubs in `~/work/luxcpp/mlx-c-api/mlx_c_api.c` returning NULL with mismatched signatures. Don't use until upstream lands real MLX impls. |
+| `-tags gpu` | Go EVM + Metal GPU bridge | `core/parallel/gpu_bridge.go`. Requires working `lux.network/gpu` module. Currently broken upstream — MLX bindings (`mlx_zeros`, `mlx_from_slice_int64`, `mlx_floor`, `mlx_full`, etc.) are stubs in `~/work/luxcpp/mlx-c-api/mlx_c_api.c` returning NULL with mismatched signatures. Don't use until upstream lands real MLX impls. |
 | `-tags cevm` | C++ EVM via cgo | `core/parallel/backend_cevm.go`. Real GPU path — links `~/work/luxcpp/cevm/build-phase5b/lib/{libevm,libevm-gpu-state,libevm-metal-hosts,libevm-kernel-metal}`. Requires `bash chains/evm/cevm/fetch-luxcpp.sh` to populate libs. |
-| `-tags revm` | Rust EVM via FFI | `core/parallel/backend_revm.go`. Requires `librustc_revm.a` from `luxfi/revm`. |
+| `-tags revm` | Rust EVM via FFI | `core/parallel/backend_revm.go`. Requires `librustc_revm.a` from `lux.network/revm`. |
 
 `gpu_bridge.go:4` build tag is `cgo && darwin && gpu` (opt-in).
 
@@ -916,7 +916,7 @@ Canonical mainnet hashes/state root and required precompiles live in
 cd ~/work/lux/evm
 
 # Default: builds and installs the plugin at the canonical path
-# (~/.lux/plugins/<EVMID> where EVMID = CB58(ids.ID{'e','v','m'}) per luxfi/constants.EVMID).
+# (~/.lux/plugins/<EVMID> where EVMID = CB58(ids.ID{'e','v','m'}) per lux.network/constants.EVMID).
 # Handles codesign on darwin in one shot. No hardcoded plugin paths, no aliases.
 ./scripts/build.sh
 
@@ -933,11 +933,11 @@ for every EVM-based L2 chain in Lux. No second filename, no aliases.
 
 ### Known upstream gaps
 
-- `luxfi/gpu@v0.30.0` MLX C bindings unimplemented — stubs in
+- `lux.network/gpu@v0.30.0` MLX C bindings unimplemented — stubs in
   `~/work/luxcpp/mlx-c-api/mlx_c_api.c`. Don't use `-tags gpu` until landed.
-- `luxfi/accel@v1.0.7` API drift — `accel.VMSession`, `NewVMSession`,
+- `lux.network/accel@v1.0.7` API drift — `accel.VMSession`, `NewVMSession`,
   `WithPriority`, `PriorityHigh` undefined. Blocks `chains/keyvm` and likely
   other chains/*vm. Independent of EVM stack.
-- `luxfi/coreth` is DEPRECATED per `coreth/DEPRECATED.md` — use this repo
-  (`luxfi/evm`) for all new C-Chain and L1 EVM work.
+- `lux.network/coreth` is DEPRECATED per `coreth/DEPRECATED.md` — use this repo
+  (`lux.network/evm`) for all new C-Chain and L1 EVM work.
 

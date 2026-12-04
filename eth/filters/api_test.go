@@ -33,8 +33,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/evm/rpc"
-	"github.com/luxfi/geth/common"
+	"lux.network/evm/rpc"
+	"lux.network/geth/common"
 )
 
 func TestUnmarshalJSONNewFilterArgs(t *testing.T) {

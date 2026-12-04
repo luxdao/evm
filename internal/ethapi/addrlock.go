@@ -30,7 +30,7 @@ package ethapi
 import (
 	"sync"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 type AddrLocker struct {

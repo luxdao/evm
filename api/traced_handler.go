@@ -1,14 +1,14 @@
 // Copyright (C) 2019-2025, Lux Industries, Inc. All rights reserved.
 // See the file LICENSE for licensing terms.
 
-package api // Copied from luxfi/node to remove dependency
+package api // Copied from lux.network/node to remove dependency
 
 import (
 	"net/http"
 
 	"go.opentelemetry.io/otel/attribute"
 
-	"github.com/luxfi/trace"
+	"lux.network/trace"
 
 	oteltrace "go.opentelemetry.io/otel/trace"
 )

@@ -8,9 +8,9 @@ import (
 	"sync"
 	"time"
 
-	stateinterfaces "github.com/luxfi/evm/plugin/evm/validators/state/interfaces"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/validators/uptime"
+	stateinterfaces "lux.network/evm/plugin/evm/validators/state/interfaces"
+	"lux.network/ids"
+	"lux.network/validators/uptime"
 )
 
 type ValidatorReader interface {

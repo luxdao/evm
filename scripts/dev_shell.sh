@@ -13,6 +13,6 @@ SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 source "$SCRIPT_DIR"/constants.sh
 
 # Start a dev shell with the luxd flake
-FLAKE="github:luxfi/luxd?ref=${LUXD_VERSION}"
+FLAKE="github:luxdao/luxd?ref=${LUXD_VERSION}"
 echo "Starting nix shell for ${FLAKE}"
 nix develop "${FLAKE}" "${@}"

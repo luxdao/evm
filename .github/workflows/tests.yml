@@ -4,8 +4,8 @@ on:
   workflow_call:
 
 env:
-  GOPRIVATE: github.com/luxfi/*
-  GONOSUMDB: github.com/luxfi/*
+  GOPRIVATE: lux.network/*
+  GONOSUMDB: lux.network/*
 
 jobs:
   lint_test:
@@ -94,7 +94,7 @@ jobs:
         continue-on-error: true
 
   # E2E tests disabled until node binaries are published
-  # See: https://github.com/luxfi/node/releases
+  # See: https://github.com/luxdao/node/releases
   e2e_precompile:
     name: e2e precompile tests
     if: ${{ false }}  # Disabled: requires pre-built node binaries
@@ -170,7 +170,7 @@ jobs:
         shell: bash
         run: ./scripts/build.sh
       - name: Run Warp E2E Tests
-        uses: luxfi/node/.github/actions/run-monitored-tmpnet-cmd@f6f46d61062da261206232742ee4fe19a0cd8026
+        uses: lux.network/node/.github/actions/run-monitored-tmpnet-cmd@f6f46d61062da261206232742ee4fe19a0cd8026
         with:
           run: ./scripts/run_ginkgo_warp.sh
           run_env: LUXD_BUILD_PATH=/tmp/e2e-test/luxd
@@ -199,7 +199,7 @@ jobs:
         shell: bash
         run: ./scripts/build.sh
       - name: Run E2E Load Tests
-        uses: luxfi/node/.github/actions/run-monitored-tmpnet-cmd@f6f46d61062da261206232742ee4fe19a0cd8026
+        uses: lux.network/node/.github/actions/run-monitored-tmpnet-cmd@f6f46d61062da261206232742ee4fe19a0cd8026
         with:
           run: ./scripts/run_ginkgo_load.sh
           run_env: LUXD_BUILD_PATH=/tmp/e2e-test/luxd

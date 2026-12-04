@@ -9,7 +9,7 @@ set -o pipefail
 # 2. Ignore lines that import geth with a named import starting with "eth" or by _ import.
 # 3. Sort the unique results
 # 4. Print out the difference between the search results and the list of specified allowed package imports from geth.
-geth_regexp='"github.com/luxfi/geth/.*"'
+geth_regexp='"lux.network/geth/.*"'
 extra_imports=$(find . -type f \( -name "*.go" \) ! -name "mocks.go" ! -path "simulator" ! -path "./core/main_test.go" ! -name "gen_*.go" -print0 |
   xargs -0 grep "${geth_regexp}" |
   grep -v 'eth\w\+ "' |
@@ -22,7 +22,7 @@ if [ -n "${extra_imports}" ]; then
     exit 1
 fi
 
-extra_imports=$(grep -r --include='*.go' '"github.com/luxfi/coreth/.*"' -o -h || true | LC_ALL=C sort -u)
+extra_imports=$(grep -r --include='*.go' '"lux.network/coreth/.*"' -o -h || true | LC_ALL=C sort -u)
 if [ -n "${extra_imports}" ]; then
     echo "evm should not import packages from coreth:"
     echo "${extra_imports}"

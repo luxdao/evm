@@ -18,18 +18,18 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/evm/params/extras"
+	"lux.network/evm/params/extras"
 	// Side-effect import already brought in by upgrade_unmarshal_test.go,
 	// but we re-declare it here to make the file self-contained for
 	// readers who diff this file in isolation.
-	_ "github.com/luxfi/evm/precompile/registry"
+	_ "lux.network/evm/precompile/registry"
 )
 
 // canonicalTestnetUpgrade is the byte-for-byte vendored copy of
-// luxfi/genesis configs/testnet/upgrade.json. A workspace drift test keeps
+// lux.network/genesis configs/testnet/upgrade.json. A workspace drift test keeps
 // this hermetic copy synchronized.
 //
-// Sync contract: if luxfi/genesis configs/testnet/upgrade.json changes,
+// Sync contract: if lux.network/genesis configs/testnet/upgrade.json changes,
 // regenerate this file:
 //
 //	cp ../../../../genesis/configs/testnet/upgrade.json testnet_upgrade.json
@@ -53,7 +53,7 @@ func TestTestnetUpgradeJSON_UnmarshalsAgainstRegistry(t *testing.T) {
 			"upgrade.json — luxd would refuse to start the testnet C-Chain VM. "+
 			"Most likely cause: the canonical added a precompile whose module "+
 			"init() doesn't call RegisterModule under the pinned "+
-			"luxfi/precompile version (see ~/work/lux/evm/go.mod). "+
+			"lux.network/precompile version (see ~/work/lux/evm/go.mod). "+
 			"Underlying error: %v",
 		err,
 	)

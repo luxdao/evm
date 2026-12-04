@@ -7,7 +7,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/luxfi/geth/metrics"
+	"lux.network/geth/metrics"
 )
 
 var metricsLock sync.Mutex

@@ -47,7 +47,7 @@ jobs:
     env:
       GONOSUMCHECK: '*'
       GONOSUMDB: '*'
-      GOPRIVATE: 'github.com/luxfi/*'
+      GOPRIVATE: 'lux.network/*'
       GOPROXY: direct
     steps:
       - uses: actions/checkout@v4
@@ -75,7 +75,7 @@ jobs:
             export CC="clang -arch x86_64"
             export CXX="clang++ -arch x86_64"
           fi
-          go build -trimpath -ldflags="-s -w -X github.com/luxfi/evm/plugin/evm.Version=${{ github.ref_name }}" \
+          go build -trimpath -ldflags="-s -w -X lux.network/evm/plugin/evm.Version=${{ github.ref_name }}" \
             -o evm ./plugin
           tar -czf evm-${{ matrix.os }}-${{ matrix.arch }}.tar.gz evm
       - name: Upload

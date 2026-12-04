@@ -32,9 +32,9 @@ import (
 	"errors"
 	"math/big"
 
-	ethereum "github.com/luxfi/geth"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
+	ethereum "lux.network/geth"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
 )
 
 var (

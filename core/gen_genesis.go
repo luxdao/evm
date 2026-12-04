@@ -7,11 +7,11 @@ import (
 	"errors"
 	"math/big"
 
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/common/hexutil"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/math"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/geth/common/hexutil"
+	"lux.network/geth/core/types"
+	"lux.network/math"
 )
 
 var _ = (*genesisSpecMarshaling)(nil)

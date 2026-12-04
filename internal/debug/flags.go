@@ -37,8 +37,8 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"github.com/luxfi/evm/internal/flags"
-	log "github.com/luxfi/log"
+	"lux.network/evm/internal/flags"
+	log "lux.network/log"
 	"github.com/mattn/go-colorable"
 	"github.com/mattn/go-isatty"
 	"github.com/urfave/cli/v2"

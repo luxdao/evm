@@ -50,14 +50,14 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/constants"
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/evm/precompile/precompileconfig"
-	"github.com/luxfi/evm/predicate"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/math"
-	consensuscontext "github.com/luxfi/runtime"
-	validators "github.com/luxfi/validators"
+	"lux.network/constants"
+	"lux.network/crypto/bls"
+	"lux.network/evm/precompile/precompileconfig"
+	"lux.network/evm/predicate"
+	"lux.network/ids"
+	"lux.network/math"
+	consensuscontext "lux.network/runtime"
+	validators "lux.network/validators"
 )
 
 var (

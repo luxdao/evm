@@ -9,14 +9,14 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/luxfi/evm/cmd/simulator/key"
-	"github.com/luxfi/evm/cmd/simulator/metrics"
-	"github.com/luxfi/evm/cmd/simulator/txs"
-	"github.com/luxfi/evm/ethclient"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	ethparams "github.com/luxfi/geth/params"
-	log "github.com/luxfi/log"
+	"lux.network/evm/cmd/simulator/key"
+	"lux.network/evm/cmd/simulator/metrics"
+	"lux.network/evm/cmd/simulator/txs"
+	"lux.network/evm/ethclient"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	ethparams "lux.network/geth/params"
+	log "lux.network/log"
 )
 
 // DistributeFunds ensures that each address in keys has at least [minFundsPerAddr] by sending funds

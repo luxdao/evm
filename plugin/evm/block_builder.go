@@ -8,11 +8,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/consensus/engine/chain/block"
-	"github.com/luxfi/evm/core"
-	"github.com/luxfi/evm/core/txpool"
-	"github.com/luxfi/geth/common"
-	log "github.com/luxfi/log"
+	"lux.network/consensus/engine/chain/block"
+	"lux.network/evm/core"
+	"lux.network/evm/core/txpool"
+	"lux.network/geth/common"
+	log "lux.network/log"
 )
 
 const (

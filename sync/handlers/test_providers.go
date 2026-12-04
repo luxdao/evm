@@ -4,9 +4,9 @@
 package handlers
 
 import (
-	"github.com/luxfi/evm/core/state/snapshot"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/evm/core/state/snapshot"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
 )
 
 var (

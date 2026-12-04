@@ -7,8 +7,8 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/core/vm"
+	"lux.network/geth/core/types"
+	"lux.network/geth/core/vm"
 )
 
 // TestDefaultExecutorReturnsNil verifies the default executor signals

@@ -6,8 +6,8 @@ package params
 import (
 	"testing"
 
-	"github.com/luxfi/geth/common"
-	ethparams "github.com/luxfi/geth/params"
+	"lux.network/geth/common"
+	ethparams "lux.network/geth/params"
 	"github.com/stretchr/testify/assert"
 )
 

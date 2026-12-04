@@ -36,7 +36,7 @@ import (
 	"sync"
 	"unicode"
 
-	log "github.com/luxfi/log"
+	log "lux.network/log"
 )
 
 var (

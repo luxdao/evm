@@ -6,7 +6,7 @@ three-tier IP strategy: anyone may use, fork, or redistribute it,
 including for commercial purposes, subject to the BSD-3 terms.
 
 For the canonical Lux IP and licensing strategy, see:
-<https://github.com/luxfi/.github/blob/main/profile/README.md>
+<https://github.com/luxdao/.github/blob/main/profile/README.md>
 
 For commercial inquiries that go beyond BSD-3 (e.g. private moat
 acceleration kernels), contact `licensing@lux.network`.

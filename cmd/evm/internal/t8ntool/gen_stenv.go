@@ -7,8 +7,8 @@ import (
 	"errors"
 	"math/big"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/math"
+	"lux.network/geth/common"
+	"lux.network/math"
 )
 
 var _ = (*stEnvMarshaling)(nil)

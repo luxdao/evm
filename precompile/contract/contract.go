@@ -6,7 +6,7 @@ package contract
 import (
 	"fmt"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 const (

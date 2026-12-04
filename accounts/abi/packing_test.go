@@ -30,7 +30,7 @@ package abi
 import (
 	"math/big"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 type packUnpackTest struct {

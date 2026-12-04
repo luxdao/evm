@@ -6,9 +6,9 @@ package validators
 import (
 	"context"
 
-	"github.com/luxfi/constants"
-	"github.com/luxfi/ids"
-	validators "github.com/luxfi/validators"
+	"lux.network/constants"
+	"lux.network/ids"
+	validators "lux.network/validators"
 )
 
 var _ validators.State = (*State)(nil)

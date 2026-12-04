@@ -36,8 +36,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/evm/accounts/abi/bind"
-	"github.com/luxfi/geth/common"
+	"lux.network/evm/accounts/abi/bind"
+	"lux.network/geth/common"
 	"github.com/stretchr/testify/require"
 )
 
@@ -208,7 +208,7 @@ var bindTests = []struct {
 		`
 					"math/big"
 		 			"github.com/stretchr/testify/require"
-					"github.com/luxfi/geth/common"
+					"lux.network/geth/common"
 		`,
 		`
 			testArgs := []common.Address{common.HexToAddress("1"), common.HexToAddress("2"), common.HexToAddress("3")}
@@ -452,11 +452,11 @@ var bindTests = []struct {
 		`[{"inputs":[{"internalType":"address","name":"addr","type":"address"}],"name":"readAllowList","outputs":[{"internalType":"uint256","name":"role","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"sayHello","outputs":[{"internalType":"string","name":"result","type":"string"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"addr","type":"address"}],"name":"setAdmin","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"addr","type":"address"}],"name":"setManager","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"addr","type":"address"}],"name":"setEnabled","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"string","name":"response","type":"string"}],"name":"setGreeting","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"address","name":"addr","type":"address"}],"name":"setNone","outputs":[],"stateMutability":"nonpayable","type":"function"}]`,
 		`"github.com/stretchr/testify/require"
 		 "math/big"
-		 "github.com/luxfi/geth/common"
-		 "github.com/luxfi/geth/core/rawdb"
-		 "github.com/luxfi/evm/core/state"
-		 "github.com/luxfi/evm/core/extstate"
-		 "github.com/luxfi/evm/precompile/allowlist"
+		 "lux.network/geth/common"
+		 "lux.network/geth/core/rawdb"
+		 "lux.network/evm/core/state"
+		 "lux.network/evm/core/extstate"
+		 "lux.network/evm/precompile/allowlist"
 		`,
 		`
 			testGreeting := "test"
@@ -522,8 +522,8 @@ var bindTests = []struct {
 		`,
 		`[{"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"addressTest","type":"address"},{"indexed":true,"internalType":"uint8","name":"intTest","type":"uint8"},{"indexed":false,"internalType":"bytes","name":"bytesTest","type":"bytes"}],"name":"test","type":"event"},{"inputs":[],"name":"eventTest","outputs":[{"internalType":"string","name":"result","type":"string"}],"stateMutability":"view","type":"function"},{"type":"event","name":"empty","inputs":[]},{"type":"event","name":"indexed","inputs":[{"name":"addr","type":"address","indexed":true},{"name":"num","type":"int8","indexed":true}]},{"type":"event","name":"mixed","inputs":[{"name":"addr","type":"address","indexed":true},{"name":"num","type":"int8"}]},{"type":"event","name":"dynamic","inputs":[{"name":"idxStr","type":"string","indexed":true},{"name":"idxDat","type":"bytes","indexed":true},{"name":"str","type":"string"},{"name":"dat","type":"bytes"}]},{"type":"event","name":"unnamed","inputs":[{"name":"","type":"uint8","indexed":true},{"name":"","type":"uint8","indexed":true}]}]`,
 		`"github.com/stretchr/testify/require"
-		"github.com/luxfi/geth/common"
-		"github.com/luxfi/evm/precompile/contract"
+		"lux.network/geth/common"
+		"lux.network/evm/precompile/contract"
 		`,
 		`
 			testAddr := common.Address{1}
@@ -695,7 +695,7 @@ func TestPrecompileBind(t *testing.T) {
 		t.Fatalf("failed to convert binding test to modules: %v\n%s", err, out)
 	}
 	pwd, _ := os.Getwd()
-	replacer := exec.Command(gocmd, "mod", "edit", "-x", "-require", "github.com/luxfi/evm@v0.0.0", "-replace", "github.com/luxfi/evm="+filepath.Join(pwd, "..", "..", "..", "..")) // Repo root
+	replacer := exec.Command(gocmd, "mod", "edit", "-x", "-require", "lux.network/evm@v0.0.0", "-replace", "lux.network/evm="+filepath.Join(pwd, "..", "..", "..", "..")) // Repo root
 	replacer.Dir = pkg
 	if out, err := replacer.CombinedOutput(); err != nil {
 		t.Fatalf("failed to replace binding test dependency to current source tree: %v\n%s", err, out)

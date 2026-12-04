@@ -2,7 +2,7 @@
 
 ## When to release
 
-- When [Luxd](https://github.com/luxfi/luxd/releases) increases its RPC chain VM protocol version, which you can also check in [its `version/compatibility.json`](https://github.com/luxfi/luxd/blob/master/version/compatibility.json)
+- When [Luxd](https://github.com/luxdao/luxd/releases) increases its RPC chain VM protocol version, which you can also check in [its `version/compatibility.json`](https://github.com/luxdao/luxd/blob/master/version/compatibility.json)
 - When EVM needs to release a new feature or bug fix.
 
 ## Procedure
@@ -30,9 +30,9 @@ Remember to use the appropriate versioning for your release.
 
 2. Update the [RELEASES.md](../../RELEASES.md) file with the new release version `$VERSION`.
 3. Modify the [plugin/evm/version.go](../../plugin/evm/version.go) `Version` global string variable and set it to the desired `$VERSION`.
-4. Ensure the Luxd version used in [go.mod](../../go.mod) is [its last release](https://github.com/luxfi/luxd/releases). If not, upgrade it with, for example:
+4. Ensure the Luxd version used in [go.mod](../../go.mod) is [its last release](https://github.com/luxdao/luxd/releases). If not, upgrade it with, for example:
     ```bash
-      go get github.com/luxfi/luxd@v1.13.0
+      go get lux.network/luxd@v1.13.0
       go mod tidy
     ```
     And fix any errors that may arise from the upgrade. If it requires significant changes, you may want to create a separate PR for the upgrade and wait for it to be merged before continuing with this procedure.
@@ -46,7 +46,7 @@ Remember to use the appropriate versioning for your release.
     💁 If you are unsure about the RPC chain VM protocol version, set the version to `0`, for example `"v0.7.3": 0`, and then run:
 
     ```bash
-    go test -run ^TestCompatibility$ github.com/luxfi/evm/plugin/evm
+    go test -run ^TestCompatibility$ lux.network/evm/plugin/evm
     ```
 
     This will fail with an error similar to:
@@ -55,7 +55,7 @@ Remember to use the appropriate versioning for your release.
     compatibility.json has evm version v0.7.3 stated as compatible with RPC chain VM protocol version 0 but Luxd protocol version is 39
     ```
 
-    This message can help you figure out what the correct RPC chain VM protocol version (here `39`) has to be in compatibility.json for your current release. Alternatively, you can refer to the [Luxgo repository `version/compatibility.json` file](https://github.com/luxfi/luxd/blob/main/version/compatibility.json) to find the RPC chain VM protocol version matching the Luxd version we use here.
+    This message can help you figure out what the correct RPC chain VM protocol version (here `39`) has to be in compatibility.json for your current release. Alternatively, you can refer to the [Luxgo repository `version/compatibility.json` file](https://github.com/luxdao/luxd/blob/main/version/compatibility.json) to find the RPC chain VM protocol version matching the Luxd version we use here.
 6. Specify the Luxd compatibility in the [README.md relevant section](../../README.md#luxd-compatibility). For example we would add:
 
     ```text
@@ -74,7 +74,7 @@ Remember to use the appropriate versioning for your release.
 8. Create a pull request (PR) from your branch targeting master, for example using [`gh`](https://cli.github.com/):
 
     ```bash
-    gh pr create --repo github.com/luxfi/evm --base master --title "chore: release $VERSION_RC"
+    gh pr create --repo lux.network/evm --base master --title "chore: release $VERSION_RC"
     ```
 
 9. Wait for the PR checks to pass with
@@ -106,7 +106,7 @@ Once the tag is created, you need to test it on the Testnet testnet both locally
 
 #### Local deployment
 
-💁 If your machine is too low on resources (memory, disk, CPU, network), or the subnet is quite big to bootstrap (notably *dfk*, *shrapnel* and *gunzilla*), you can run an [AWS EC2 instance](https://github.com/luxfi/eng-resources/blob/main/dev-node-setup.md) with the following steps.
+💁 If your machine is too low on resources (memory, disk, CPU, network), or the subnet is quite big to bootstrap (notably *dfk*, *shrapnel* and *gunzilla*), you can run an [AWS EC2 instance](https://github.com/luxdao/eng-resources/blob/main/dev-node-setup.md) with the following steps.
 
 1. Find the Dispatch and Echo L1s blockchain ID and subnet ID:
     - [Dispatch L1 details](https://subnets-test.lux.network/dispatch/details). Its subnet id is `7WtoAMPhrmh5KosDUsFL9yTcvw7YSxiKHPpdfs4JsgW47oZT5`.
@@ -167,10 +167,10 @@ Once the tag is created, you need to test it on the Testnet testnet both locally
     rm vm.bin
     ```
 
-5. Clone [Luxd](https://github.com/luxfi/luxd):
+5. Clone [Luxd](https://github.com/luxdao/luxd):
 
     ```bash
-    git clone git@github.com:luxfi/luxd.git
+    git clone git@github.com:luxdao/luxd.git
     ```
 
 6. Checkout correct Luxd version, the version should match the one used in EVM `go.mod` file
@@ -257,7 +257,7 @@ Once the tag is created, you need to test it on the Testnet testnet both locally
 
 #### Canary deployment
 
-1. Create a branch from the `main` branch of [the externals plugin builder repository](https://github.com/luxfi/external-plugins-builder).
+1. Create a branch from the `main` branch of [the externals plugin builder repository](https://github.com/luxdao/external-plugins-builder).
 
     ```bash
     git checkout main
@@ -280,10 +280,10 @@ Once the tag is created, you need to test it on the Testnet testnet both locally
 4. Open a pull request targeting `main`, for example using [`gh`](https://cli.github.com/):
 
     ```bash
-    gh pr create --repo github.com/luxfi/external-plugins-builder --base main --title "Bump echo and dispatch to $VERSION_RC"
+    gh pr create --repo lux.network/external-plugins-builder --base main --title "Bump echo and dispatch to $VERSION_RC"
     ```
 
-5. Once the PR checks pass, you can squash and merge it. The [Subnet EVM build Github action](https://github.com/luxfi/external-plugins-builder/actions/workflows/evm-image-build.yaml) then creates [one or more pull requests in devops-argocd](https://github.com/luxfi/devops-argocd/pulls), for example `Auto image update for testnet/echo` and `Auto image update for testnet/dispatch`.
+5. Once the PR checks pass, you can squash and merge it. The [Subnet EVM build Github action](https://github.com/luxdao/external-plugins-builder/actions/workflows/evm-image-build.yaml) then creates [one or more pull requests in devops-argocd](https://github.com/luxdao/devops-argocd/pulls), for example `Auto image update for testnet/echo` and `Auto image update for testnet/dispatch`.
 6. Once an automatically created pull request gets merged, it will be deployed, you can then monitor:
     - For Dispatch:
         - [Deployment progress](https://app.datadoghq.com/container-images?query=short_image:dispatch)
@@ -330,7 +330,7 @@ Following the previous example in the [Release candidate section](#release-candi
     ```
 
 2. Create a new release on Github, either using:
-    - the [Github web interface](https://github.com/luxfi/evm/releases/new)
+    - the [Github web interface](https://github.com/luxdao/evm/releases/new)
         1. In the "Choose a tag" box, select the tag previously created `$VERSION` (`v0.7.3`)
         2. Pick the previous tag, for example as `v0.7.2`.
         3. Set the "Release title" to `$VERSION` (`v0.7.3`)
@@ -373,10 +373,10 @@ Following the previous example in the [Release candidate section](#release-candi
         gh release create "$VERSION" --notes-start-tag "$PREVIOUS_VERSION" --notes-from-tag "$VERSION" --title "$VERSION" --notes "$NOTES" --verify-tag
         ```
 
-3. Monitor the [release Github workflow](https://github.com/luxfi/evm/actions/workflows/release.yml) to ensure the GoReleaser step succeeds and check the binaries are then published to [the releases page](https://github.com/luxfi/evm/releases). In case this fails, you can trigger the workflow manually:
-    1. Go to [github.com/luxfi/evm/actions/workflows/release.yml](https://github.com/luxfi/evm/actions/workflows/release.yml)
+3. Monitor the [release Github workflow](https://github.com/luxdao/evm/actions/workflows/release.yml) to ensure the GoReleaser step succeeds and check the binaries are then published to [the releases page](https://github.com/luxdao/evm/releases). In case this fails, you can trigger the workflow manually:
+    1. Go to [lux.network/evm/actions/workflows/release.yml](https://github.com/luxdao/evm/actions/workflows/release.yml)
     1. Click on the "Run workflow" button
     1. Enter the branch name, usually with goreleaser related fixes
     1. Enter the tag name `$VERSION` (i.e. `v0.7.3`)
-4. Monitor the [Publish Docker image workflow](https://github.com/luxfi/evm/actions/workflows/publish_docker.yml) succeeds. Note this workflow is triggered when pushing the tag, unlike Goreleaser which triggers when publishing the release.
-5. Finally, [create a release for precompile-evm](https://github.com/luxfi/precompile-evm/blob/main/docs/releasing/README.md)
+4. Monitor the [Publish Docker image workflow](https://github.com/luxdao/evm/actions/workflows/publish_docker.yml) succeeds. Note this workflow is triggered when pushing the tag, unlike Goreleaser which triggers when publishing the release.
+5. Finally, [create a release for precompile-evm](https://github.com/luxdao/precompile-evm/blob/main/docs/releasing/README.md)

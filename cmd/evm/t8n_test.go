@@ -35,9 +35,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/evm/cmd/evm/internal/t8ntool"
-	"github.com/luxfi/evm/internal/cmdtest"
-	"github.com/luxfi/evm/internal/reexec"
+	"lux.network/evm/cmd/evm/internal/t8ntool"
+	"lux.network/evm/internal/cmdtest"
+	"lux.network/evm/internal/reexec"
 )
 
 func TestMain(m *testing.M) {

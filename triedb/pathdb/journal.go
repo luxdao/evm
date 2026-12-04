@@ -34,14 +34,14 @@ import (
 	"io"
 	"time"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/rlp"
-	"github.com/luxfi/geth/trie/trienode"
-	"github.com/luxfi/geth/trie/triestate"
-	log "github.com/luxfi/log"
+	"lux.network/crypto"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	"lux.network/geth/rlp"
+	"lux.network/geth/trie/trienode"
+	"lux.network/geth/trie/triestate"
+	log "lux.network/log"
 )
 
 var (

@@ -32,15 +32,15 @@ import (
 	"io"
 	"sync"
 
-	"github.com/luxfi/evm/core/stateconf"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/ethdb"
-	"github.com/luxfi/geth/trie/trienode"
-	"github.com/luxfi/geth/trie/triestate"
-	log "github.com/luxfi/log"
+	"lux.network/evm/core/stateconf"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	"lux.network/geth/ethdb"
+	"lux.network/geth/trie/trienode"
+	"lux.network/geth/trie/triestate"
+	log "lux.network/log"
 )
 
 const (
@@ -340,7 +340,7 @@ func (db *Database) Enable(root common.Hash) error {
 	// Check if the root exists in the database
 	// Drop the stale state journal in persistent database and
 	// reset the persistent state id back to zero.
-	// Note: DeleteTrieJournal is not available in luxfi/geth rawdb;
+	// Note: DeleteTrieJournal is not available in lux.network/geth rawdb;
 	// the journal is effectively invalidated by resetting the state ID.
 	batch := db.diskdb.NewBatch()
 	rawdb.WritePersistentStateID(batch, 0)

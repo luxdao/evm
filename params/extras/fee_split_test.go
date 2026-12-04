@@ -7,9 +7,9 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/evm/precompile/contracts/rewardmanager"
-	"github.com/luxfi/evm/utils"
-	"github.com/luxfi/geth/common"
+	"lux.network/evm/precompile/contracts/rewardmanager"
+	"lux.network/evm/utils"
+	"lux.network/geth/common"
 	"github.com/stretchr/testify/require"
 )
 

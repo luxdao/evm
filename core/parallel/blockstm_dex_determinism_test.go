@@ -7,10 +7,10 @@ import (
 	"testing"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/tracing"
+	"lux.network/crypto"
+	"lux.network/evm/core/state"
+	"lux.network/geth/common"
+	"lux.network/geth/core/tracing"
 )
 
 // blockstm_dex_determinism_test.go is the DETERMINISM SLICE of the unified Block-STM

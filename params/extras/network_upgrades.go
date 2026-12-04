@@ -8,9 +8,9 @@ import (
 	"reflect"
 	"time"
 
-	"github.com/luxfi/evm/utils"
-	ethparams "github.com/luxfi/geth/params"
-	"github.com/luxfi/upgrade"
+	"lux.network/evm/utils"
+	ethparams "lux.network/geth/params"
+	"lux.network/upgrade"
 )
 
 var errCannotBeNil = fmt.Errorf("timestamp cannot be nil")
@@ -250,11 +250,11 @@ func (n *NetworkUpgrades) IsGranite(time uint64) bool {
 
 func (n *NetworkUpgrades) Description() string {
 	var banner string
-	banner += fmt.Sprintf(" - EVM Timestamp:          @%-10v (https://github.com/luxfi/node/releases/tag/v1.10.0)\n", ptrToString(n.EVMTimestamp))
-	banner += fmt.Sprintf(" - Durango Timestamp:            @%-10v (https://github.com/luxfi/node/releases/tag/v1.11.0)\n", ptrToString(n.DurangoTimestamp))
-	banner += fmt.Sprintf(" - Quasar Timestamp:             @%-10v (https://github.com/luxfi/node/releases/tag/v1.12.0)\n", ptrToString(n.QuasarTimestamp))
-	banner += fmt.Sprintf(" - Fortuna Timestamp:            @%-10v (https://github.com/luxfi/node/releases/tag/v1.13.0)\n", ptrToString(n.FortunaTimestamp))
-	banner += fmt.Sprintf(" - Granite Timestamp:            @%-10v (https://github.com/luxfi/node/releases/tag/v1.14.0)\n", ptrToString(n.GraniteTimestamp))
+	banner += fmt.Sprintf(" - EVM Timestamp:          @%-10v (https://github.com/luxdao/node/releases/tag/v1.10.0)\n", ptrToString(n.EVMTimestamp))
+	banner += fmt.Sprintf(" - Durango Timestamp:            @%-10v (https://github.com/luxdao/node/releases/tag/v1.11.0)\n", ptrToString(n.DurangoTimestamp))
+	banner += fmt.Sprintf(" - Quasar Timestamp:             @%-10v (https://github.com/luxdao/node/releases/tag/v1.12.0)\n", ptrToString(n.QuasarTimestamp))
+	banner += fmt.Sprintf(" - Fortuna Timestamp:            @%-10v (https://github.com/luxdao/node/releases/tag/v1.13.0)\n", ptrToString(n.FortunaTimestamp))
+	banner += fmt.Sprintf(" - Granite Timestamp:            @%-10v (https://github.com/luxdao/node/releases/tag/v1.14.0)\n", ptrToString(n.GraniteTimestamp))
 	return banner
 }
 

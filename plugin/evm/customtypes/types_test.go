@@ -31,13 +31,13 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/rlp"
+	"lux.network/crypto"
+	"lux.network/geth/common"
+	"lux.network/geth/rlp"
 
 	// package so assume the presence of identifiers. A dot-import reduces PR
 	// noise during the refactoring.
-	. "github.com/luxfi/geth/core/types"
+	. "lux.network/geth/core/types"
 )
 
 type devnull struct{ len int }

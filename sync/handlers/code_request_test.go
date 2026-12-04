@@ -8,14 +8,14 @@ import (
 	"crypto/rand"
 	"testing"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/plugin/evm/message"
-	"github.com/luxfi/evm/sync/handlers/stats"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/ethdb/memorydb"
-	ethparams "github.com/luxfi/geth/params"
-	"github.com/luxfi/ids"
+	"lux.network/crypto"
+	"lux.network/evm/plugin/evm/message"
+	"lux.network/evm/sync/handlers/stats"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/ethdb/memorydb"
+	ethparams "lux.network/geth/params"
+	"lux.network/ids"
 	"github.com/stretchr/testify/assert"
 )
 

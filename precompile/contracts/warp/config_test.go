@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/luxfi/evm/precompile/precompileconfig"
-	"github.com/luxfi/evm/precompile/precompiletest"
-	"github.com/luxfi/evm/utils"
+	"lux.network/evm/precompile/precompileconfig"
+	"lux.network/evm/precompile/precompiletest"
+	"lux.network/evm/utils"
 	"go.uber.org/mock/gomock"
 )
 

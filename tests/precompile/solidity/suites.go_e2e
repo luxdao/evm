@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/luxfi/evm/tests/utils"
+	"lux.network/evm/tests/utils"
 	ginkgo "github.com/onsi/ginkgo/v2"
 )
 

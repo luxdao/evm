@@ -7,8 +7,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/runtime"
+	"lux.network/ids"
+	"lux.network/runtime"
 	"github.com/stretchr/testify/require"
 )
 

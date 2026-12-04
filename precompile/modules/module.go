@@ -6,8 +6,8 @@ package modules
 import (
 	"bytes"
 
-	"github.com/luxfi/evm/precompile/contract"
-	"github.com/luxfi/geth/common"
+	"lux.network/evm/precompile/contract"
+	"lux.network/geth/common"
 )
 
 type Module struct {
@@ -27,7 +27,7 @@ type Module struct {
 	// settlement precompile (0x9999) is the canonical case. An always-on module's
 	// Configurator is never invoked (no activating config); the host installs its
 	// EXTCODESIZE marker and dispatches Run. Bridged from
-	// github.com/luxfi/precompile/modules.Module.AlwaysOn.
+	// lux.network/precompile/modules.Module.AlwaysOn.
 	AlwaysOn bool
 	// ActivationTime is the protocol timestamp at which an AlwaysOn system precompile
 	// becomes present (EXTCODESIZE marker installed + Run dispatched) on every Lux chain.

@@ -33,8 +33,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/geth/common"
+	"lux.network/crypto"
+	"lux.network/geth/common"
 )
 
 func TestMakeTopics(t *testing.T) {

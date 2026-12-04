@@ -13,22 +13,22 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/luxfi/ids"
+	"lux.network/ids"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/consensus/dummy"
-	"github.com/luxfi/evm/core"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/plugin/evm/message"
-	clientstats "github.com/luxfi/evm/sync/client/stats"
-	"github.com/luxfi/evm/sync/handlers"
-	handlerstats "github.com/luxfi/evm/sync/handlers/stats"
-	"github.com/luxfi/evm/sync/statesync/statesynctest"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	ethparams "github.com/luxfi/geth/params"
-	"github.com/luxfi/geth/triedb"
+	"lux.network/crypto"
+	"lux.network/evm/consensus/dummy"
+	"lux.network/evm/core"
+	"lux.network/evm/params"
+	"lux.network/evm/plugin/evm/message"
+	clientstats "lux.network/evm/sync/client/stats"
+	"lux.network/evm/sync/handlers"
+	handlerstats "lux.network/evm/sync/handlers/stats"
+	"lux.network/evm/sync/statesync/statesynctest"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	ethparams "lux.network/geth/params"
+	"lux.network/geth/triedb"
 )
 
 func TestGetCode(t *testing.T) {

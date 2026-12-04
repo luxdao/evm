@@ -1,8 +1,8 @@
 // Copyright (C) 2019-2025, Lux Industries, Inc. All rights reserved.
 // See the file LICENSE for licensing terms.
 
-// Bridge between external precompile registry (github.com/luxfi/precompile/modules)
-// and the EVM's internal precompile registry (github.com/luxfi/evm/precompile/modules).
+// Bridge between external precompile registry (lux.network/precompile/modules)
+// and the EVM's internal precompile registry (lux.network/evm/precompile/modules).
 //
 // External precompiles register into their own registry via init() functions.
 // This bridge copies them into the EVM's registry with adapter types so the
@@ -18,23 +18,23 @@ import (
 	"github.com/holiman/uint256"
 
 	// Internal (EVM) types
-	"github.com/luxfi/evm/precompile/contract"
-	"github.com/luxfi/evm/precompile/modules"
-	"github.com/luxfi/evm/precompile/precompileconfig"
+	"lux.network/evm/precompile/contract"
+	"lux.network/evm/precompile/modules"
+	"lux.network/evm/precompile/precompileconfig"
 
 	// External precompile types
-	extcontract "github.com/luxfi/precompile/contract"
-	"github.com/luxfi/precompile/dex"
-	extmodules "github.com/luxfi/precompile/modules"
-	extconfig "github.com/luxfi/precompile/precompileconfig"
+	extcontract "lux.network/precompile/contract"
+	"lux.network/precompile/dex"
+	extmodules "lux.network/precompile/modules"
+	extconfig "lux.network/precompile/precompileconfig"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/tracing"
-	ethtypes "github.com/luxfi/geth/core/types"
-	gethvm "github.com/luxfi/geth/core/vm"
-	"github.com/luxfi/geth/log"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/vm/chains/atomic"
+	"lux.network/geth/common"
+	"lux.network/geth/core/tracing"
+	ethtypes "lux.network/geth/core/types"
+	gethvm "lux.network/geth/core/vm"
+	"lux.network/geth/log"
+	"lux.network/ids"
+	"lux.network/vm/chains/atomic"
 )
 
 // DexSettleActivationTime is the Lux-protocol timestamp at which the AlwaysOn DEX
@@ -175,7 +175,7 @@ type envProvider interface {
 // type-assert callableEnv today, so this changes no live behaviour — it is
 // defense-in-depth so a FUTURE external precompile cannot silently acquire EVM sub-
 // call power (with itself as msg.sender) merely by asserting the optional capability.
-// The addresses are the canonical luxfi/precompile/dex constants (one source of
+// The addresses are the canonical lux.network/precompile/dex constants (one source of
 // truth; that package is already in this module's dependency graph via registry.go).
 var callableEnvAllowlist = map[common.Address]struct{}{
 	common.HexToAddress(dex.LXSettleAddress):           {},
@@ -240,7 +240,7 @@ func (p *precompileEnvBridge) Call(addr common.Address, input []byte, gas uint64
 // accessibleStateBridge forwards the OPTIONAL cross-chain atomic capability
 // (external contract.AtomicState) to the internal AccessibleState when the
 // concrete internal adapter implements the internal contract.AtomicState. A
-// precompile in github.com/luxfi/precompile/* type-asserts the external
+// precompile in lux.network/precompile/* type-asserts the external
 // AtomicState; this bridge makes that assertion succeed by delegating to the
 // internal adapter (the EVM's accessibleStateAdapter). When the internal state
 // is not atomic-capable (a test mock), AtomicMemory() returns nil so the

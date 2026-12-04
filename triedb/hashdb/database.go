@@ -34,21 +34,21 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/evm/core/stateconf"
-	"github.com/luxfi/evm/utils"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/ethdb"
-	"github.com/luxfi/geth/metrics"
-	"github.com/luxfi/geth/rlp"
-	"github.com/luxfi/geth/trie/trienode"
-	"github.com/luxfi/geth/trie/triestate"
-	"github.com/luxfi/geth/triedb/database"
-	log "github.com/luxfi/log"
+	"lux.network/evm/core/stateconf"
+	"lux.network/evm/utils"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	"lux.network/geth/ethdb"
+	"lux.network/geth/metrics"
+	"lux.network/geth/rlp"
+	"lux.network/geth/trie/trienode"
+	"lux.network/geth/trie/triestate"
+	"lux.network/geth/triedb/database"
+	log "lux.network/log"
 
 	// Force geth metrics of the same name to be registered first.
-	_ "github.com/luxfi/geth/triedb/hashdb"
+	_ "lux.network/geth/triedb/hashdb"
 )
 
 const (

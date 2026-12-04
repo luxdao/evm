@@ -9,13 +9,13 @@ package registry
 import (
 	// The chain-integrated precompiles. These hold chain state and configure the
 	// chain itself, so they live here rather than in the standalone suite.
-	_ "github.com/luxfi/evm/precompile/contracts/deployerallowlist"
-	_ "github.com/luxfi/evm/precompile/contracts/feemanager"
-	_ "github.com/luxfi/evm/precompile/contracts/nativeminter"
-	_ "github.com/luxfi/evm/precompile/contracts/rewardmanager"
-	_ "github.com/luxfi/evm/precompile/contracts/stakeweight"
-	_ "github.com/luxfi/evm/precompile/contracts/txallowlist"
-	_ "github.com/luxfi/evm/precompile/contracts/warp"
+	_ "lux.network/evm/precompile/contracts/deployerallowlist"
+	_ "lux.network/evm/precompile/contracts/feemanager"
+	_ "lux.network/evm/precompile/contracts/nativeminter"
+	_ "lux.network/evm/precompile/contracts/rewardmanager"
+	_ "lux.network/evm/precompile/contracts/stakeweight"
+	_ "lux.network/evm/precompile/contracts/txallowlist"
+	_ "lux.network/evm/precompile/contracts/warp"
 
 	// Every precompile in the Lux suite, by importing the suite's OWN registry
 	// rather than listing its packages here.
@@ -31,7 +31,7 @@ import (
 	// The suite's registry derives its set from the packages that actually
 	// register, so importing it cannot drift from what the suite holds. One
 	// record, in the repository that owns the thing being recorded.
-	_ "github.com/luxfi/precompile/registry"
+	_ "lux.network/precompile/registry"
 )
 
 // LP-ALIGNED ADDRESSING (LP-9015):
@@ -54,4 +54,4 @@ import (
 //   TELEPORT       = 0x0000...6010  // LP-6010 - Cross-chain teleportation
 //
 // Same addresses work across ALL Lux EVM chains (C-Chain, Zoo, Hanzo, SPC)
-// See github.com/luxfi/precompile/registry for canonical Go addresses
+// See lux.network/precompile/registry for canonical Go addresses

@@ -37,8 +37,8 @@ import (
 	"time"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
 	"golang.org/x/exp/slices"
 )
 

@@ -7,7 +7,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 // TestSkipPostMergeFieldsGenesisHash pins the canonical Lux mainnet

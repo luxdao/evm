@@ -9,11 +9,11 @@ import (
 	"encoding/json"
 	"os"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/config"
-	"github.com/luxfi/vm/tests/fixture/tmpnet"
+	"lux.network/ids"
+	"lux.network/config"
+	"lux.network/vm/tests/fixture/tmpnet"
 
-	"github.com/luxfi/evm/plugin/evm"
+	"lux.network/evm/plugin/evm"
 )
 
 var DefaultChainConfig = map[string]any{

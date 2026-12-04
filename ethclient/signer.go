@@ -31,8 +31,8 @@ import (
 	"errors"
 	"math/big"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
 )
 
 // senderFromServer is a types.Signer that remembers the sender address returned by the RPC

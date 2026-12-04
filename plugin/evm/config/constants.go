@@ -6,7 +6,7 @@ package config
 import (
 	"time"
 
-	"github.com/luxfi/constants"
+	"lux.network/constants"
 )
 
 const (

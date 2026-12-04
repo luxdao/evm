@@ -28,10 +28,10 @@
 package blobpool
 
 import (
-	"github.com/luxfi/geth/metrics"
+	"lux.network/geth/metrics"
 
 	// Force geth metrics of the same name to be registered first.
-	_ "github.com/luxfi/geth/core/txpool/blobpool"
+	_ "lux.network/geth/core/txpool/blobpool"
 )
 
 // ====== If resolving merge conflicts ======

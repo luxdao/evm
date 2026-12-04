@@ -5,7 +5,7 @@ package customtypes
 import (
 	"io"
 
-	"github.com/luxfi/geth/rlp"
+	"lux.network/geth/rlp"
 )
 
 func (obj *HeaderSerializable) EncodeRLP(_w io.Writer) error {

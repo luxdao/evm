@@ -28,7 +28,7 @@
 package eth
 
 import (
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 // EthereumAPI provides an API to access Ethereum full node-related information.

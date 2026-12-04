@@ -9,18 +9,18 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/cache"
-	"github.com/luxfi/cache/lru"
-	"github.com/luxfi/database"
-	"github.com/luxfi/ids"
+	"lux.network/cache"
+	"lux.network/cache/lru"
+	"lux.network/database"
+	"lux.network/ids"
 
-	"github.com/luxfi/vm/chain"
-	"github.com/luxfi/warp"
-	"github.com/luxfi/warp/payload"
+	"lux.network/vm/chain"
+	"lux.network/warp"
+	"lux.network/warp/payload"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/plugin/evm/validators/interfaces"
-	log "github.com/luxfi/log"
+	"lux.network/crypto"
+	"lux.network/evm/plugin/evm/validators/interfaces"
+	log "lux.network/log"
 )
 
 var (

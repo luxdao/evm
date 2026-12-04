@@ -9,10 +9,10 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/evm/plugin/evm/message"
-	"github.com/luxfi/evm/utils"
-	"github.com/luxfi/geth/common"
-	log "github.com/luxfi/log"
+	"lux.network/evm/plugin/evm/message"
+	"lux.network/evm/utils"
+	"lux.network/geth/common"
+	log "lux.network/log"
 	"golang.org/x/sync/errgroup"
 )
 

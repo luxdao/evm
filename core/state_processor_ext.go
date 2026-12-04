@@ -8,14 +8,14 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/luxfi/evm/core/extstate"
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/precompile/contract"
-	"github.com/luxfi/evm/precompile/modules"
-	"github.com/luxfi/evm/stateupgrade"
-	"github.com/luxfi/geth/core/tracing"
-	log "github.com/luxfi/log"
+	"lux.network/evm/core/extstate"
+	"lux.network/evm/core/state"
+	"lux.network/evm/params"
+	"lux.network/evm/precompile/contract"
+	"lux.network/evm/precompile/modules"
+	"lux.network/evm/stateupgrade"
+	"lux.network/geth/core/tracing"
+	log "lux.network/log"
 )
 
 // ApplyPrecompileActivations checks if any of the precompiles specified by the chain config are enabled or disabled by the block

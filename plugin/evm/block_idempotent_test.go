@@ -10,8 +10,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/vm/components/chain"
+	"lux.network/geth/core/types"
+	"lux.network/vm/components/chain"
 )
 
 // TestAcceptedBlockVerifyAndAcceptAreIdempotent is the catch-up regression:

@@ -6,9 +6,9 @@ package customrawdb
 import (
 	"fmt"
 
-	"github.com/luxfi/geth/common"
-	ethrawdb "github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/ethdb"
+	"lux.network/geth/common"
+	ethrawdb "lux.network/geth/core/rawdb"
+	"lux.network/geth/ethdb"
 )
 
 // Disabled test due to output format changes

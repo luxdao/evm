@@ -35,8 +35,8 @@ import (
 	"io"
 	"math/big"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/geth/common"
+	"lux.network/crypto"
+	"lux.network/geth/common"
 )
 
 // The ABI holds information about a contract's context and available

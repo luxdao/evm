@@ -43,36 +43,36 @@ import (
 
 	"github.com/holiman/uint256"
 
-	"github.com/luxfi/evm/commontype"
-	"github.com/luxfi/evm/consensus"
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/evm/core/state/snapshot"
-	"github.com/luxfi/evm/internal/version"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/plugin/evm/customlogs"
-	"github.com/luxfi/evm/plugin/evm/customrawdb"
-	"github.com/luxfi/evm/plugin/evm/customtypes"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/common/lru"
-	"github.com/luxfi/geth/consensus/misc/eip4844"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/tracing"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/core/vm"
-	"github.com/luxfi/geth/ethdb"
-	"github.com/luxfi/geth/event"
-	"github.com/luxfi/geth/metrics"
-	"github.com/luxfi/geth/triedb"
-	log "github.com/luxfi/log"
-	"github.com/luxfi/runtime"
+	"lux.network/evm/commontype"
+	"lux.network/evm/consensus"
+	"lux.network/evm/core/state"
+	"lux.network/evm/core/state/snapshot"
+	"lux.network/evm/internal/version"
+	"lux.network/evm/params"
+	"lux.network/evm/plugin/evm/customlogs"
+	"lux.network/evm/plugin/evm/customrawdb"
+	"lux.network/evm/plugin/evm/customtypes"
+	"lux.network/geth/common"
+	"lux.network/geth/common/lru"
+	"lux.network/geth/consensus/misc/eip4844"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/tracing"
+	"lux.network/geth/core/types"
+	"lux.network/geth/core/vm"
+	"lux.network/geth/ethdb"
+	"lux.network/geth/event"
+	"lux.network/geth/metrics"
+	"lux.network/geth/triedb"
+	log "lux.network/log"
+	"lux.network/runtime"
 
-	// "github.com/luxfi/evm/triedb/firewood"
-	"github.com/luxfi/geth/triedb/hashdb"
-	"github.com/luxfi/geth/triedb/pathdb"
+	// "lux.network/evm/triedb/firewood"
+	"lux.network/geth/triedb/hashdb"
+	"lux.network/geth/triedb/pathdb"
 
 	// Force geth metrics of the same name to be registered first.
-	_ "github.com/luxfi/geth/core"
-	// ffi "github.com/luxfi/firewood-go-ethhash/ffi"
+	_ "lux.network/geth/core"
+	// ffi "lux.network/firewood-go-ethhash/ffi"
 )
 
 // ====== If resolving merge conflicts ======
@@ -2065,7 +2065,7 @@ func (bc *BlockChain) insertBlock(block *types.Block, writes bool) error {
 	}
 
 	// Metrics for per-operation StateDB timing (AccountReads, StorageReads, etc.)
-	// are not exposed by the current luxfi/geth StateDB and are omitted here.
+	// are not exposed by the current lux.network/geth StateDB and are omitted here.
 	// storageHashTimer.Inc(statedb.StorageHashes.Milliseconds())                 // Storage hashes are complete(in validation)
 	// triehash := statedb.AccountHashes + statedb.StorageHashes                  // The time spent on tries hashing
 	// trieUpdate := statedb.AccountUpdates + statedb.StorageUpdates              // The time spent on tries update

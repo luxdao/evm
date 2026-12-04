@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/evm/plugin/evm/config"
-	"github.com/luxfi/geth/ethdb"
-	"github.com/luxfi/geth/ethdb/memorydb"
+	"lux.network/evm/plugin/evm/config"
+	"lux.network/geth/ethdb"
+	"lux.network/geth/ethdb/memorydb"
 )
 
 // configFromChainJSON parses a C-Chain config the way the VM does, so a test

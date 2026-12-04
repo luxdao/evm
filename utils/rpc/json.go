@@ -1,7 +1,7 @@
 // Copyright (C) 2019-2025, Lux Industries, Inc. All rights reserved.
 // See the file LICENSE for licensing terms.
 
-package rpc // Copied from luxfi/node to remove dependency
+package rpc // Copied from lux.network/node to remove dependency
 
 import (
 	"bytes"

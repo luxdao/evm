@@ -8,14 +8,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/evm/commontype"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/params/extras"
-	"github.com/luxfi/evm/utils"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/triedb"
+	"lux.network/evm/commontype"
+	"lux.network/evm/params"
+	"lux.network/evm/params/extras"
+	"lux.network/evm/utils"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	"lux.network/geth/triedb"
 	"github.com/stretchr/testify/require"
 )
 

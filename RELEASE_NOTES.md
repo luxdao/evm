@@ -40,7 +40,7 @@ EVM v0.8.7-lux.16 ←→ Node v1.13.4-lux.25
 
 ### Fixed Issues
 1. ✅ tablewriter API compatibility (v0.0.5 → v1.0.9)
-2. ✅ luxfi/log version issues (v1.1.1 → v1.1.22)
+2. ✅ lux.network/log version issues (v1.1.1 → v1.1.22)
 3. ✅ chain.Block interface conflicts between packages
 4. ✅ Logger type mismatches between consensus and node
 5. ✅ State constants moved to consensus/core/interfaces
@@ -54,12 +54,12 @@ EVM v0.8.7-lux.16 ←→ Node v1.13.4-lux.25
 
 ### Installation
 ```bash
-go get github.com/luxfi/evm@v0.8.7-lux.16
+go get lux.network/evm@v0.8.7-lux.16
 ```
 
 ### Migration Guide
 If upgrading from previous versions:
-1. Update all import statements from `ava-labs/avalanchego` to `luxfi/node`
+1. Update all import statements from `ava-labs/avalanchego` to `lux.network/node`
 2. Replace `acp118` references with `lp118`
 3. Update version constraints to v1.13.4-lux.N format
 4. Remove any custom adapters - use direct types

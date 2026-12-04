@@ -33,14 +33,14 @@ import (
 	"math/big"
 	"os"
 
-	"github.com/luxfi/evm/cmd/evm/internal/t8ntool"
-	"github.com/luxfi/evm/internal/debug"
-	"github.com/luxfi/evm/internal/flags"
+	"lux.network/evm/cmd/evm/internal/t8ntool"
+	"lux.network/evm/internal/debug"
+	"lux.network/evm/internal/flags"
 	"github.com/urfave/cli/v2"
 
 	// Force-load the tracer engines to trigger registration
-	_ "github.com/luxfi/geth/eth/tracers/js"
-	_ "github.com/luxfi/geth/eth/tracers/native"
+	_ "lux.network/geth/eth/tracers/js"
+	_ "lux.network/geth/eth/tracers/native"
 )
 
 var (

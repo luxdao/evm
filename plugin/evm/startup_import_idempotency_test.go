@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/luxfi/evm/core"
-	"github.com/luxfi/geth/rlp"
+	"lux.network/evm/core"
+	"lux.network/geth/rlp"
 	"github.com/stretchr/testify/require"
 )
 

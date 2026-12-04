@@ -31,18 +31,18 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/consensus"
-	"github.com/luxfi/evm/core/parallel"
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/params/extras"
-	"github.com/luxfi/evm/predicate"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/core/vm"
-	ethparams "github.com/luxfi/geth/params"
-	log "github.com/luxfi/log"
+	"lux.network/crypto"
+	"lux.network/evm/consensus"
+	"lux.network/evm/core/parallel"
+	"lux.network/evm/core/state"
+	"lux.network/evm/params"
+	"lux.network/evm/params/extras"
+	"lux.network/evm/predicate"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/core/vm"
+	ethparams "lux.network/geth/params"
+	log "lux.network/log"
 )
 
 // StateProcessor is a basic Processor, which takes care of transitioning
@@ -160,7 +160,7 @@ func (p *StateProcessor) Process(block *types.Block, parent *types.Header, state
 			}
 			predicateStorageSlots = predicate.PreparePredicateStorageSlots(extrasRules, tx.AccessList())
 		}
-		// StatefulPrecompileHook is not yet exposed by luxfi/geth.
+		// StatefulPrecompileHook is not yet exposed by lux.network/geth.
 		_ = predicateStorageSlots
 
 		receipt, err := applyTransaction(msg, p.config, gp, statedb, blockNumber, blockHash, header.Time, tx, usedGas, vmenv)

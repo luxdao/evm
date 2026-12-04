@@ -6,10 +6,10 @@ package core
 import (
 	"math/big"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/crypto"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
 )
 
 // Common test private keys and addresses used across the test suite

@@ -6,8 +6,8 @@ package pathdb
 import (
 	"math/rand"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/trie/trienode"
+	"lux.network/geth/common"
+	"lux.network/geth/trie/trienode"
 )
 
 // Test helper functions for pathdb tests

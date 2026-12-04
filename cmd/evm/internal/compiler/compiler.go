@@ -31,7 +31,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/geth/core/asm"
+	"lux.network/geth/core/asm"
 )
 
 func Compile(fn string, src []byte, debug bool) (string, error) {

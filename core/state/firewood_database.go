@@ -3,14 +3,14 @@
 
 package state
 
-// Firewood implementation disabled - use luxfi/database instead
+// Firewood implementation disabled - use lux.network/database instead
 
 /*
 import (
 	"fmt"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/evm/triedb/firewood"
+	"lux.network/geth/common"
+	"lux.network/evm/triedb/firewood"
 )
 
 var (

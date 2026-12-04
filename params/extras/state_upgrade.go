@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/common/hexutil"
-	ethparams "github.com/luxfi/geth/params"
-	"github.com/luxfi/math"
+	"lux.network/geth/common"
+	"lux.network/geth/common/hexutil"
+	ethparams "lux.network/geth/params"
+	"lux.network/math"
 )
 
 // StateUpgrade describes the modifications to be made to the state during

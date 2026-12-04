@@ -33,7 +33,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/luxfi/geth/core/asm"
+	"lux.network/geth/core/asm"
 	"github.com/urfave/cli/v2"
 )
 

@@ -7,13 +7,13 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/crypto"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
 
-	ethparams "github.com/luxfi/geth/params"
+	ethparams "lux.network/geth/params"
 )
 
 // TestRewindToHeight reproduces the mainnet C-Chain recovery at unit scale: an

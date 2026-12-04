@@ -16,12 +16,12 @@ import (
 func TestMain(m *testing.M) {
 	opts := []goleak.Option{
 		// No good way to shut down these goroutines:
-		goleak.IgnoreTopFunction("github.com/luxfi/evm/core/state/snapshot.(*diskLayer).generate"),
-		goleak.IgnoreTopFunction("github.com/luxfi/geth/core.(*txSenderCacher).cache"),
-		goleak.IgnoreTopFunction("github.com/luxfi/geth/metrics.(*meterArbiter).tick"),
-		goleak.IgnoreTopFunction("github.com/luxfi/evm/metrics.(*meterArbiter).tick"),
+		goleak.IgnoreTopFunction("lux.network/evm/core/state/snapshot.(*diskLayer).generate"),
+		goleak.IgnoreTopFunction("lux.network/geth/core.(*txSenderCacher).cache"),
+		goleak.IgnoreTopFunction("lux.network/geth/metrics.(*meterArbiter).tick"),
+		goleak.IgnoreTopFunction("lux.network/evm/metrics.(*meterArbiter).tick"),
 		goleak.IgnoreTopFunction("github.com/syndtr/goleveldb/leveldb.(*DB).mpoolDrain"),
-		goleak.IgnoreTopFunction("github.com/luxfi/geth/triedb/pathdb.(*generator).generate"),
+		goleak.IgnoreTopFunction("lux.network/geth/triedb/pathdb.(*generator).generate"),
 	}
 	goleak.VerifyTestMain(m, opts...)
 }

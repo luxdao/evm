@@ -28,7 +28,7 @@
 package blobpool
 
 import (
-	log "github.com/luxfi/log"
+	log "lux.network/log"
 )
 
 // Config are the configuration parameters of the blob transaction pool.

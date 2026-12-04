@@ -2,7 +2,7 @@
 // See the file LICENSE for licensing terms.
 
 // Excluded under -tags cevm: imports precompile/registry, which transitively
-// pulls luxfi/precompile/dex -> luxfi/dex/pkg/dex whose cgo file #includes the
+// pulls lux.network/precompile/dex -> lux.network/dex/pkg/dex whose cgo file #includes the
 // (absent) dex_gpu.h header — breaking the CGO_ENABLED=1 build the cevm shadow
 // verifier needs. Precompile test, not a block-execution test; still runs in
 // every non-cevm build. Orthogonal blocker, not a cevm regression.
@@ -14,8 +14,8 @@ import (
 	"testing"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/tracing"
+	"lux.network/geth/common"
+	"lux.network/geth/core/tracing"
 )
 
 // precompile_statedb_subbalance_test.go pins the fix for a LATENT bug: the

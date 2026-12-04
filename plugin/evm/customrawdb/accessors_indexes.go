@@ -6,9 +6,9 @@ package customrawdb
 import (
 	"encoding/binary"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/ethdb"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/ethdb"
 )
 
 // ReadBloomBits retrieves the bloom bits for a specific section and bit index.

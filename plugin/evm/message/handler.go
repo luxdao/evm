@@ -6,7 +6,7 @@ package message
 import (
 	"context"
 
-	"github.com/luxfi/ids"
+	"lux.network/ids"
 )
 
 var (

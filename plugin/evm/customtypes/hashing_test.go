@@ -31,13 +31,13 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/rlp"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/rlp"
 )
 
 // TestDeriveSha, TestFuzzDeriveSha, TestDerivableList, and BenchmarkDeriveSha200
-// are covered by github.com/luxfi/geth/core/types tests. They were removed because
+// are covered by lux.network/geth/core/types tests. They were removed because
 // they test geth's internal trie implementation consistency (comparing NewEmpty vs
 // NewStackTrie) rather than customtypes functionality. The geth versions of these
 // tests provide the same coverage.

@@ -34,13 +34,13 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/event"
-	log "github.com/luxfi/log"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/event"
+	log "lux.network/log"
 
-	// Metrics support via luxfi/metric is not yet integrated.
-	"github.com/luxfi/evm/core"
+	// Metrics support via lux.network/metric is not yet integrated.
+	"lux.network/evm/core"
 )
 
 var (

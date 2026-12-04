@@ -6,14 +6,14 @@ package evm
 import (
 	"fmt"
 
-	"github.com/luxfi/chains/dexvm/registry"
-	dexcore "github.com/luxfi/dex/pkg/dex"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/precompile/dex"
-	"github.com/luxfi/runtime"
+	"lux.network/chains/dexvm/registry"
+	dexcore "lux.network/dex/pkg/dex"
+	"lux.network/ids"
+	"lux.network/precompile/dex"
+	"lux.network/runtime"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/log"
+	"lux.network/geth/common"
+	"lux.network/geth/log"
 )
 
 // dex_value_wiring.go is the SEAM-1 TRUST ROOT of the 0x9999 native value DEX: the live

@@ -7,11 +7,11 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/luxfi/crypto/bls"
-	warpBackend "github.com/luxfi/evm/warp"
-	"github.com/luxfi/ids"
-	luxWarp "github.com/luxfi/warp"
-	"github.com/luxfi/warp/payload"
+	"lux.network/crypto/bls"
+	warpBackend "lux.network/evm/warp"
+	"lux.network/ids"
+	luxWarp "lux.network/warp"
+	"lux.network/warp/payload"
 )
 
 type apiFetcher struct {

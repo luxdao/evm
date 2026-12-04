@@ -6,8 +6,8 @@ package database
 import (
 	"errors"
 
-	"github.com/luxfi/database"
-	"github.com/luxfi/geth/ethdb"
+	"lux.network/database"
+	"lux.network/geth/ethdb"
 )
 
 var (

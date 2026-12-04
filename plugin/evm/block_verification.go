@@ -7,14 +7,14 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/plugin/evm/customtypes"
-	"github.com/luxfi/evm/plugin/evm/header"
-	"github.com/luxfi/evm/plugin/evm/upgrade/legacy"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/trie"
+	"lux.network/evm/params"
+	"lux.network/evm/plugin/evm/customtypes"
+	"lux.network/evm/plugin/evm/header"
+	"lux.network/evm/plugin/evm/upgrade/legacy"
+	"lux.network/geth/core/types"
+	"lux.network/geth/trie"
 )
 
 var legacyMinGasPrice = big.NewInt(legacy.BaseFee)

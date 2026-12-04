@@ -37,9 +37,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/math"
+	"lux.network/crypto"
+	"lux.network/geth/common"
+	"lux.network/math"
 	"github.com/stretchr/testify/assert"
 )
 

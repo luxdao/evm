@@ -3,7 +3,7 @@
 
 package core
 
-import "github.com/luxfi/geth/metrics"
+import "lux.network/geth/metrics"
 
 // getOrOverrideAsRegisteredCounter searches for a metric already registered
 // with `name`. If a metric is found and it is a [metrics.Counter], it is returned. If a

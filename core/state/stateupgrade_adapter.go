@@ -5,8 +5,8 @@ package state
 
 import (
 	"github.com/holiman/uint256"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/tracing"
+	"lux.network/geth/common"
+	"lux.network/geth/core/tracing"
 )
 
 // StateUpgradeAdapter adapts the new geth StateDB interface (with BalanceChangeReason)

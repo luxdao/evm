@@ -5,11 +5,11 @@ package core
 
 import (
 	"github.com/holiman/uint256"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/tracing"
-	"github.com/luxfi/geth/core/vm"
-	ethparams "github.com/luxfi/geth/params"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/geth/core/tracing"
+	"lux.network/geth/core/vm"
+	ethparams "lux.network/geth/params"
 )
 
 // creditTxFee disburses the fee paid by a single transaction.

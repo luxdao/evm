@@ -6,7 +6,7 @@ package evm
 import (
 	"testing"
 
-	"github.com/luxfi/geth/core/rawdb"
+	"lux.network/geth/core/rawdb"
 )
 
 // TestResolveStateScheme captures the contract that fixed the lux-mainnet

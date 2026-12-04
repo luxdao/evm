@@ -7,11 +7,11 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/evm/commontype"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/plugin/evm/vmerrors"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/evm/commontype"
+	"lux.network/evm/params"
+	"lux.network/evm/plugin/evm/vmerrors"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
 	"github.com/stretchr/testify/require"
 )
 

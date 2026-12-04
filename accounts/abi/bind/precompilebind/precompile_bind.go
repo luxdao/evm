@@ -28,7 +28,7 @@
 // Package bind generates Ethereum contract Go bindings.
 //
 // Detailed usage document and tutorial available on the go-ethereum Wiki page:
-// https://github.com/luxfi/geth/wiki/Native-DApps:-Go-bindings-to-Ethereum-contracts
+// https://github.com/luxdao/geth/wiki/Native-DApps:-Go-bindings-to-Ethereum-contracts
 
 package precompilebind
 
@@ -37,9 +37,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/luxfi/evm/accounts/abi"
-	"github.com/luxfi/evm/accounts/abi/bind"
-	"github.com/luxfi/evm/precompile/allowlist"
+	"lux.network/evm/accounts/abi"
+	"lux.network/evm/accounts/abi/bind"
+	"lux.network/evm/precompile/allowlist"
 )
 
 var errNoAnonymousEvent = errors.New("event type must not be anonymous")

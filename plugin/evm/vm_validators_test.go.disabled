@@ -7,7 +7,7 @@ import (
 	"context"
 	"testing"
 
-	// "github.com/luxfi/upgrade/upgradetest"
+	// "lux.network/upgrade/upgradetest"
 	"github.com/stretchr/testify/require"
 )
 

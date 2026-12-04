@@ -2,12 +2,12 @@
 
 # Lux EVM
 
-[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/evm&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/evm&ref=main&action=edit) [![Deploy with Hanzo](https://hanzo.app/badges/deploy-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/evm&ref=main&action=deploy)
+[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/evm&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/evm&ref=main&action=edit) [![Deploy with Hanzo](https://hanzo.app/badges/deploy-with-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/evm&ref=main&action=deploy)
 
-[![Releases](https://img.shields.io/github/v/tag/luxfi/evm.svg?sort=semver)](https://github.com/luxfi/evm/releases)
-[![CI](https://github.com/luxfi/evm/actions/workflows/ci.yml/badge.svg)](https://github.com/luxfi/evm/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/luxfi/evm/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/luxfi/evm/actions/workflows/codeql-analysis.yml)
-[![License](https://img.shields.io/github/license/luxfi/evm)](https://github.com/luxfi/evm/blob/master/LICENSE)
+[![Releases](https://img.shields.io/github/v/tag/luxdao/evm.svg?sort=semver)](https://github.com/luxdao/evm/releases)
+[![CI](https://github.com/luxdao/evm/actions/workflows/ci.yml/badge.svg)](https://github.com/luxdao/evm/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/luxdao/evm/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/luxdao/evm/actions/workflows/codeql-analysis.yml)
+[![License](https://img.shields.io/github/license/luxdao/evm)](https://github.com/luxdao/evm/blob/master/LICENSE)
 
 [Lux](https://docs.lux.network/lux-l1s) is a network composed of multiple blockchains.
 Each blockchain is an instance of a Virtual Machine (VM), much like an object in an object-oriented language is an instance of a class.
@@ -15,7 +15,7 @@ That is, the VM defines the behavior of the blockchain.
 
 Lux EVM is the unified [Virtual Machine (VM)](https://docs.lux.network/learn/virtual-machines) that powers both the C-Chain and L1/L2 Subnet EVM chains. This package consolidates the former Coreth (C-Chain) and Subnet EVM codebases into a single implementation.
 
-> **Note**: The `github.com/luxfi/coreth` repository has been deprecated and merged here. See the [migration guide](#migrating-from-coreth) below.
+> **Note**: The `lux.network/coreth` repository has been deprecated and merged here. See the [migration guide](#migrating-from-coreth) below.
 
 This chain implements the Ethereum Virtual Machine and supports Solidity smart contracts as well as most other Ethereum client functionality.
 
@@ -70,14 +70,14 @@ This unified EVM package supports both modes:
 
 ## Migrating from Coreth
 
-If you were using `github.com/luxfi/coreth`, update your imports:
+If you were using `lux.network/coreth`, update your imports:
 
 ```go
 // Before
-import "github.com/luxfi/coreth/core"
+import "lux.network/coreth/core"
 
 // After
-import "github.com/luxfi/evm/core"
+import "lux.network/evm/core"
 ```
 
 All coreth functionality is preserved in this package.
@@ -105,9 +105,9 @@ Download the `evm` repository into your `$GOPATH`:
 
 ```sh
 cd $GOPATH
-mkdir -p src/github.com/luxfi
-cd src/github.com/luxfi
-git clone git@github.com:luxfi/evm.git
+mkdir -p src/github.com/luxdao
+cd src/github.com/luxdao
+git clone git@github.com:luxdao/evm.git
 cd evm
 ```
 
@@ -115,7 +115,7 @@ This will clone and checkout to `master` branch.
 
 ### Run Local Network
 
-To run a local network, it is recommended to use the [lux-cli](https://github.com/luxfi/lux-cli#lux-cli) to set up an instance of EVM on a local Lux Network.
+To run a local network, it is recommended to use the [lux-cli](https://github.com/luxdao/lux-cli#lux-cli) to set up an instance of EVM on a local Lux Network.
 
 There are two options when using the Lux-CLI:
 
@@ -131,6 +131,6 @@ You can refer to the [`docs/releasing/README.md`](docs/releasing/README.md) file
 The EVM plugin reads its rpcchainvm handshake address and transport from the
 unprefixed env var names that current `luxd` (v1.26+) sets: `VM_RUNTIME_ENGINE_ADDR`
 and `VM_TRANSPORT`. This matches the canonical names defined in
-`luxfi/vm/rpc/runtime/runtime.go`. Earlier builds of this plugin
-(via `luxfi/vm` ≤ v1.1.0) read `LUX_VM_RUNTIME_ENGINE_ADDR`/`LUX_VM_TRANSPORT`,
+`lux.network/vm/rpc/runtime/runtime.go`. Earlier builds of this plugin
+(via `lux.network/vm` ≤ v1.1.0) read `LUX_VM_RUNTIME_ENGINE_ADDR`/`LUX_VM_TRANSPORT`,
 which are no longer recognized.

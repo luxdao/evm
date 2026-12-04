@@ -32,17 +32,17 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/luxfi/crypto/kzg4844"
-	"github.com/luxfi/evm/core"
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/plugin/evm/vmerrors"
-	"github.com/luxfi/evm/precompile/contracts/txallowlist"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/core/vm"
-	ethparams "github.com/luxfi/geth/params"
-	log "github.com/luxfi/log"
+	"lux.network/crypto/kzg4844"
+	"lux.network/evm/core"
+	"lux.network/evm/core/state"
+	"lux.network/evm/params"
+	"lux.network/evm/plugin/evm/vmerrors"
+	"lux.network/evm/precompile/contracts/txallowlist"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/core/vm"
+	ethparams "lux.network/geth/params"
+	log "lux.network/log"
 )
 
 var (
@@ -63,7 +63,7 @@ type ValidationOptions struct {
 	// AcceptMLDSA toggles admission of strict-PQ MLDSATxType (0x42)
 	// transactions. The bitmap above is a uint8 and can't hold a slot
 	// for the 0x42 type byte (the high-byte design was deliberate so
-	// the scheme tag matches NodeIDSchemeMLDSA65 in luxfi/ids; the
+	// the scheme tag matches NodeIDSchemeMLDSA65 in lux.network/ids; the
 	// downside is the legacy bitmap doesn't fit it).
 	//
 	// Strict-PQ Liquid chains set AcceptMLDSA=true and Accept=0 —

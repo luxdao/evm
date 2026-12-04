@@ -12,9 +12,9 @@ import (
 
 	"go.uber.org/mock/gomock"
 
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/ids"
-	luxWarp "github.com/luxfi/warp"
+	"lux.network/crypto/bls"
+	"lux.network/ids"
+	luxWarp "lux.network/warp"
 )
 
 func newValidator(t testing.TB, weight uint64) (*bls.SecretKey, *luxWarp.Validator) {

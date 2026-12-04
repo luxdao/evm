@@ -7,15 +7,15 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/luxfi/evm/precompile/contract"
-	"github.com/luxfi/evm/predicate"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/vm"
-	log "github.com/luxfi/log"
-	commonmath "github.com/luxfi/math"
-	"github.com/luxfi/math/set"
-	"github.com/luxfi/warp"
-	"github.com/luxfi/warp/payload"
+	"lux.network/evm/precompile/contract"
+	"lux.network/evm/predicate"
+	"lux.network/geth/common"
+	"lux.network/geth/core/vm"
+	log "lux.network/log"
+	commonmath "lux.network/math"
+	"lux.network/math/set"
+	"lux.network/warp"
+	"lux.network/warp/payload"
 )
 
 var (

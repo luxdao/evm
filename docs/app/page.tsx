@@ -24,7 +24,7 @@ export default function HomePage() {
                 Get Started
               </Link>
               <Link
-                href="https://github.com/luxfi/evm"
+                href="https://github.com/luxdao/evm"
                 className="inline-flex h-11 items-center justify-center rounded-md border fd-border bg-fd-background px-8 text-sm font-medium fd-foreground transition-colors hover:bg-fd-accent"
               >
                 View on GitHub
@@ -44,7 +44,7 @@ export default function HomePage() {
             <div className="relative">
               <pre className="overflow-x-auto rounded-lg border fd-border bg-fd-background p-4 text-left">
                 <code className="text-sm fd-foreground">
-                  forge install luxfi/evm
+                  forge install lux.network/evm
                 </code>
               </pre>
             </div>
@@ -263,7 +263,7 @@ export default function HomePage() {
             </div>
             <div className="flex items-center gap-6">
               <Link
-                href="https://github.com/luxfi/evm"
+                href="https://github.com/luxdao/evm"
                 className="text-sm text-fd-muted-foreground transition-colors hover:text-fd-foreground"
               >
                 GitHub

@@ -26,9 +26,9 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/crypto"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
 )
 
 func TestGPULiveDispatch(t *testing.T) {
@@ -43,8 +43,8 @@ func TestGPULiveDispatch(t *testing.T) {
 	t.Logf("DefaultGPU().Available() = true (GPU backend detected)")
 
 	// 2. Build a real EIP-155 signed transaction with a known key.
-	//    crypto.PubkeyToAddress yields luxfi/crypto/common.Address; the bridge
-	//    and types use luxfi/geth/common.Address. Derive the expected sender via
+	//    crypto.PubkeyToAddress yields lux.network/crypto/common.Address; the bridge
+	//    and types use lux.network/geth/common.Address. Derive the expected sender via
 	//    the geth signer (signer.Sender) so the comparison stays in one type
 	//    system and equals exactly what the CPU recovery path would produce.
 	key, err := crypto.GenerateKey()

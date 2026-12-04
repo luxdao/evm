@@ -8,13 +8,13 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/evm/precompile/contract"
-	"github.com/luxfi/evm/precompile/precompileconfig"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	gethvm "github.com/luxfi/geth/core/vm"
-	"github.com/luxfi/geth/params"
-	"github.com/luxfi/precompile/dex"
+	"lux.network/evm/precompile/contract"
+	"lux.network/evm/precompile/precompileconfig"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	gethvm "lux.network/geth/core/vm"
+	"lux.network/geth/params"
+	"lux.network/precompile/dex"
 )
 
 // settleSelf is the 0x9999 DEX settlement address — the canonical self the bridge
@@ -36,9 +36,9 @@ var settleSelf = common.HexToAddress(dex.LXSettleAddress)
 //     or non-EVM caller), the bridge returns nil so the precompile refuses rather
 //     than mint an unbacked claim.
 //  3. SIGNATURE: the returned env satisfies the EXACT callableEnv shape the DEX
-//     precompile (luxfi/precompile/dex/module_erc20.go) type-asserts.
+//     precompile (lux.network/precompile/dex/module_erc20.go) type-asserts.
 
-// callableEnv is byte-identical to the assertion in luxfi/precompile/dex's
+// callableEnv is byte-identical to the assertion in lux.network/precompile/dex's
 // module_erc20.go. Keep it in lock-step: if the precompile's expected Call signature
 // drifts from what precompileEnvBridge provides, this test fails to compile.
 type callableEnv interface {

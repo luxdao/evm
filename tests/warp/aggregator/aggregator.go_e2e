@@ -7,13 +7,13 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/log"
+	"lux.network/ids"
+	"lux.network/log"
 
-	cryptoBLS "github.com/luxfi/crypto/bls"
-	"github.com/luxfi/evm/precompile/contracts/warp"
-	"github.com/luxfi/math/set"
-	luxWarp "github.com/luxfi/warp"
+	cryptoBLS "lux.network/crypto/bls"
+	"lux.network/evm/precompile/contracts/warp"
+	"lux.network/math/set"
+	luxWarp "lux.network/warp"
 )
 
 type AggregateSignatureResult struct {

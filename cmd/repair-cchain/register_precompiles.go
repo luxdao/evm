@@ -13,4 +13,4 @@ package main
 // used when it accepted these blocks — any identity-gated (0x9999) re-execution
 // validates the same way. Blank import: registration happens in each module's
 // init(); duplicate blank imports across files are idempotent in Go.
-import _ "github.com/luxfi/evm/precompile/registry"
+import _ "lux.network/evm/precompile/registry"

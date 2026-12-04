@@ -36,7 +36,7 @@ package blocktest
 import (
 	"hash"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 	"golang.org/x/crypto/sha3"
 )
 
