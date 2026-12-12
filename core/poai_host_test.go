@@ -372,3 +372,127 @@ func TestPoAIHost_Rotation31(t *testing.T) {
 	require.Equal(t, user, *sdb.GetBalance(common.Address(rec.User)))
 	require.Equal(t, provider, *sdb.GetBalance(common.Address(rec.Provider)))
 }
+
+// poaiSeq runs one transaction per block from the funded sender and returns the receipts and chain.
+func poaiSeq(t *testing.T, gspec *Genesis, txs [][]byte) ([]types.Receipts, []*types.Block) {
+	k, _ := crypto.HexToECDSA(senderHexKey)
+	signer := types.NewLondonSigner(new(big.Int).SetUint64(poaiChain))
+	sender, _ := headPinFixtures()
+	_, chain, receipts, err := GenerateChainWithGenesis(gspec, dummy.NewCoinbaseFaker(), len(txs), 10, func(i int, gen *BlockGen) {
+		tx, err := types.SignTx(types.NewTransaction(gen.TxNonce(sender), poaiAddr, big.NewInt(0), poaiTxGas,
+			big.NewInt(poaiGasPx), txs[i]), signer, k)
+		require.NoError(t, err)
+		gen.AddTx(tx)
+	})
+	require.NoError(t, err)
+	return receipts, chain
+}
+
+func poaiHash2(a, b [32]byte) [32]byte {
+	if string(a[:]) > string(b[:]) {
+		a, b = b, a
+	}
+	return [32]byte(crypto.Keccak256(a[:], b[:]))
+}
+
+// poaiBalance reads an account's credit: the native coin, or the token's balance slot.
+func poaiBalance(sdb interface {
+	GetBalance(common.Address) *uint256.Int
+	GetState(common.Address, common.Hash) common.Hash
+}, asset string, a common.Address) uint256.Int {
+	if asset == "native" {
+		return *sdb.GetBalance(a)
+	}
+	var pre [64]byte
+	copy(pre[12:], a[:])
+	var v uint256.Int
+	v.SetBytes(sdb.GetState(common.HexToAddress(poaiToken), common.BytesToHash(crypto.Keccak256(pre[:]))).Bytes())
+	return v
+}
+
+// Genesis replay claims through the real EVM path: the 124-byte anchor attestation carries
+// the claims root and cumulative cap; claimReplay credits the key's address, once, within the cap.
+func TestPoAIHost_ReplayClaims(t *testing.T) {
+	for _, asset := range []string{"native", "erc20"} {
+		t.Run(asset, func(t *testing.T) {
+			sender, _ := headPinFixtures()
+			gspec := poaiGenesis(t, aiBody(t, asset, 0), sender)
+
+			addrs := []common.Address{{0xC1}, {0xC2}, {0xC3}}
+			amts := []*uint256.Int{uint256.NewInt(100), uint256.NewInt(250), uint256.NewInt(50)}
+			var key [3][32]byte
+			var leaf [3][32]byte
+			for i := range addrs {
+				copy(key[i][12:], addrs[i][:])
+				leaf[i] = poai.ClaimLeaf(key[i], amts[i])
+			}
+			h01 := poaiHash2(leaf[0], leaf[1])
+			root := poaiHash2(h01, leaf[2])
+			proof := [][][32]byte{{leaf[1], leaf[2]}, {leaf[0], leaf[2]}, {h01}}
+
+			// The cap is 350 of the 400 in the tree: the third claim must not fit.
+			att := poai.AnchorAttestation{ChainID: poaiChain, Generation: 1, AnchorDigest: [32]byte{0xD1}, SeqFloor: 1,
+				Era: 0, ReplayEpochs: 85, ClaimsRoot: root, Cumulative: *uint256.NewInt(350)}
+			require.Len(t, att.Marshal(), 124)
+			claim := func(i int, pr [][32]byte) []byte {
+				in := append([]byte{}, key[i][:]...)
+				a := amts[i].Bytes32()
+				in = append(in, a[:]...)
+				for _, h := range pr {
+					in = append(in, h[:]...)
+				}
+				return poaiCall(0x0f000000, in)
+			}
+			txs := [][]byte{
+				poaiCall(poaiAnchSel, poaiEnvelope(t, att.Marshal(), 3)),
+				claim(0, proof[0]), // good
+				claim(0, proof[0]), // double claim
+				claim(1, proof[0]), // another claim's proof
+				claim(1, proof[1]), // good
+				claim(2, proof[2]), // valid proof, but 100+250+50 passes the 350 cap
+			}
+			want := []bool{true, true, false, false, true, false}
+			receipts, chain := poaiSeq(t, gspec, txs)
+			for i, w := range want {
+				require.Equal(t, w, receipts[i][0].Status == types.ReceiptStatusSuccessful, "tx %d", i)
+			}
+
+			db := rawdb.NewMemoryDatabase()
+			bc, err := createBlockChain(db, headPinConfig(), gspec, common.Hash{})
+			require.NoError(t, err)
+			defer bc.Stop()
+			for _, b := range chain {
+				require.NoError(t, insertAccept(t, bc, b))
+			}
+			sdb, err := bc.StateAt(bc.CurrentHeader().Root)
+			require.NoError(t, err)
+			for i, wantAmt := range []uint64{100, 250, 0} {
+				got := poaiBalance(sdb, asset, addrs[i])
+				require.Equal(t, *uint256.NewInt(wantAmt), got, "claim %d", i)
+			}
+		})
+	}
+}
+
+// A mint for an epoch that has not ended by the era's pinned length is refused, however
+// well it is attested; the same record for a closed epoch credits.
+func TestPoAIHost_MintBeforeEpochEndRefused(t *testing.T) {
+	sender, _ := headPinFixtures()
+	gspec := poaiGenesis(t, aiBody(t, "native", 0), sender)
+	p := poai.Default(poaiEra0)
+	early := poaiRecord(p)
+	early.ClaimID = [32]byte{2}
+	early.Epoch = 100 // epoch 100 of era 0 ends at start+101 days, after the block time
+	early.Seq = 2
+	require.Greater(t, poaiEra0+101*86_400, poaiT0+100)
+	ok := poaiRecord(p)
+	att := poai.AnchorAttestation{ChainID: poaiChain, Generation: 1, AnchorDigest: [32]byte{0xD1}, SeqFloor: 1}
+	receipts, _ := poaiSeq(t, gspec, [][]byte{
+		poaiCall(poaiAnchSel, poaiEnvelope(t, att.Marshal(), 3)),
+		poaiCall(poaiMintSel, poaiEnvelope(t, early.Marshal(), 3)),
+		poaiCall(poaiMintSel, poaiEnvelope(t, ok.Marshal(), 3)),
+	})
+	require.Equal(t, types.ReceiptStatusSuccessful, receipts[0][0].Status)
+	require.Equal(t, types.ReceiptStatusFailed, receipts[1][0].Status, "an epoch that has not ended cannot mint")
+	require.Equal(t, types.ReceiptStatusSuccessful, receipts[2][0].Status, "a closed epoch mints")
+}
