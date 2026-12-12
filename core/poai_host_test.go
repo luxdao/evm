@@ -6,11 +6,13 @@
 package core
 
 import (
+	_ "embed"
 	"encoding/binary"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"math/big"
+	"strings"
 	"testing"
 
 	"github.com/cloudflare/circl/sign/mldsa/mldsa65"
@@ -84,7 +86,7 @@ func aiBody(t *testing.T, asset string, ts uint64) string {
 
 func poaiGenesis(t *testing.T, aiInGenesis string, sender common.Address) *Genesis {
 	cfg := fmt.Sprintf(`"berlinBlock":0,"byzantiumBlock":0,"chainId":%d,"constantinopleBlock":0,
-    "durangoTimestamp":0,"eip150Block":0,"eip155Block":0,"eip158Block":0,"evmTimestamp":0,
+    "durangoTimestamp":0,"quasarTimestamp":0,"eip150Block":0,"eip155Block":0,"eip158Block":0,"evmTimestamp":0,
     "homesteadBlock":0,"istanbulBlock":0,"londonBlock":0,"muirGlacierBlock":0,"petersburgBlock":0,
     "terminalTotalDifficulty":0,
     "feeConfig":{"baseFeeChangeDenominator":36,"blockGasCostStep":200000,"gasLimit":12000000,
@@ -105,6 +107,8 @@ func poaiGenesis(t *testing.T, aiInGenesis string, sender common.Address) *Genes
 	var cc params.ChainConfigJSON
 	require.NoError(t, json.Unmarshal([]byte("{"+cfg+"}"), &cc))
 	g.Config = cc.ChainConfig
+	// As the VM does at boot: Durango -> Shanghai (PUSH0), Quasar -> Cancun (MCOPY) in the EVM rules.
+	require.NoError(t, params.SetEthUpgrades(g.Config))
 	return &g
 }
 
@@ -375,11 +379,20 @@ func TestPoAIHost_Rotation31(t *testing.T) {
 
 // poaiSeq runs one transaction per block from the funded sender and returns the receipts and chain.
 func poaiSeq(t *testing.T, gspec *Genesis, txs [][]byte) ([]types.Receipts, []*types.Block) {
+	to := make([]common.Address, len(txs))
+	for i := range to {
+		to[i] = poaiAddr
+	}
+	return poaiSeqTo(t, gspec, to, txs)
+}
+
+// poaiSeqTo is poaiSeq with a destination per transaction.
+func poaiSeqTo(t *testing.T, gspec *Genesis, to []common.Address, txs [][]byte) ([]types.Receipts, []*types.Block) {
 	k, _ := crypto.HexToECDSA(senderHexKey)
 	signer := types.NewLondonSigner(new(big.Int).SetUint64(poaiChain))
 	sender, _ := headPinFixtures()
 	_, chain, receipts, err := GenerateChainWithGenesis(gspec, dummy.NewCoinbaseFaker(), len(txs), 10, func(i int, gen *BlockGen) {
-		tx, err := types.SignTx(types.NewTransaction(gen.TxNonce(sender), poaiAddr, big.NewInt(0), poaiTxGas,
+		tx, err := types.SignTx(types.NewTransaction(gen.TxNonce(sender), to[i], big.NewInt(0), poaiTxGas,
 			big.NewInt(poaiGasPx), txs[i]), signer, k)
 		require.NoError(t, err)
 		gen.AddTx(tx)
@@ -495,4 +508,64 @@ func TestPoAIHost_MintBeforeEpochEndRefused(t *testing.T) {
 	require.Equal(t, types.ReceiptStatusSuccessful, receipts[0][0].Status)
 	require.Equal(t, types.ReceiptStatusFailed, receipts[1][0].Status, "an epoch that has not ended cannot mint")
 	require.Equal(t, types.ReceiptStatusSuccessful, receipts[2][0].Status, "a closed epoch mints")
+}
+
+// GenesisClaim at its genesis address, against the real precompile: fund() pulls the whole
+// cap through claimReplay once the A-chain anchor names the one-leaf claims root.
+//
+//go:embed testdata/genesisclaim.hex
+var genesisClaimHex string
+
+func TestPoAIHost_GenesisClaimFund(t *testing.T) {
+	const (
+		claimRoot = "0x388a77f71d914121d2179aa9890f741f9d137a4852ac08f41301ded6c14c89f4"
+		cumulHex  = "81314000000000000000000"
+		capDec    = "64353800000000000000000"
+	)
+	gc := common.HexToAddress("0xA9936CB5a71838a2F1f4291434Be2d088E7aBD02")
+	cum, _ := new(big.Int).SetString(cumulHex, 10)
+	capWei, _ := new(big.Int).SetString(capDec, 10)
+
+	// The attested root is the one-leaf tree over (pad32(GenesisClaim), CAP): empty proof.
+	var key [32]byte
+	copy(key[12:], gc[:])
+	leaf := poai.ClaimLeaf(key, uint256.MustFromBig(capWei))
+	require.Equal(t, claimRoot, "0x"+hex.EncodeToString(leaf[:]), "claims root is the leaf of (GenesisClaim, CAP)")
+
+	sender, _ := headPinFixtures()
+	gspec := poaiGenesis(t, aiBody(t, "native", 0), sender)
+	code, err := hex.DecodeString(strings.TrimSpace(genesisClaimHex))
+	require.NoError(t, err)
+	gspec.Alloc[gc] = types.Account{Code: code, Nonce: 1, Balance: new(big.Int)}
+
+	var root [32]byte
+	copy(root[:], leaf[:])
+	att := poai.AnchorAttestation{ChainID: poaiChain, Generation: 1, AnchorDigest: [32]byte{0xD1}, SeqFloor: 1,
+		Era: 0, ReplayEpochs: 85, ClaimsRoot: root, Cumulative: *uint256.MustFromBig(cum)}
+	require.Len(t, att.Marshal(), 124)
+
+	// fund(bytes32[]) with an empty proof: selector || offset(0x20) || length(0)
+	fund := append(crypto.Keccak256([]byte("fund(bytes32[])"))[:4], make([]byte, 64)...)
+	fund[4+31] = 0x20
+	anchor := poaiCall(poaiAnchSel, poaiEnvelope(t, att.Marshal(), 3))
+
+	to := []common.Address{gc, poaiAddr, gc, gc}
+	receipts, chain := poaiSeqTo(t, gspec, to, [][]byte{fund, anchor, fund, fund})
+	want := []bool{false, true, true, false} // before anchor reverts; funds once; second reverts
+	for i, w := range want {
+		require.Equal(t, w, receipts[i][0].Status == types.ReceiptStatusSuccessful, "tx %d", i)
+	}
+	require.Len(t, receipts[2][0].Logs, 2, "ReplayCredited from the precompile, Funded from the contract")
+	require.Less(t, receipts[3][0].GasUsed, uint64(100_000), "the second fund() reverts in the contract, before the precompile")
+
+	db := rawdb.NewMemoryDatabase()
+	bc, err := createBlockChain(db, headPinConfig(), gspec, common.Hash{})
+	require.NoError(t, err)
+	defer bc.Stop()
+	for _, b := range chain {
+		require.NoError(t, insertAccept(t, bc, b))
+	}
+	sdb, err := bc.StateAt(bc.CurrentHeader().Root)
+	require.NoError(t, err)
+	require.Equal(t, uint256.MustFromBig(capWei), sdb.GetBalance(gc), "GenesisClaim holds exactly CAP")
 }
