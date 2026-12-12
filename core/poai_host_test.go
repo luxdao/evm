@@ -111,7 +111,12 @@ func poaiGenesis(t *testing.T, aiInGenesis string, sender common.Address) *Genes
 // envelope: an A-chain attestation of payload signed by the first `signers` attesters.
 func poaiEnvelope(t *testing.T, payload []byte, signers int) []byte {
 	_, keys := poaiKeys(t)
-	m := &warp.Message{NetworkID: poaiNet, SourceChainID: poaiAChain, SourceGeneration: 1,
+	return poaiEnvelopeG(t, payload, 1, keys, signers)
+}
+
+// poaiEnvelopeG signs under signer generation gen with the first `signers` of keys.
+func poaiEnvelopeG(t *testing.T, payload []byte, gen uint32, keys []*mldsa65.PrivateKey, signers int) []byte {
+	m := &warp.Message{NetworkID: poaiNet, SourceChainID: poaiAChain, SourceGeneration: uint64(gen),
 		HashSuiteID: warp.MessageHashProfileTag, Payload: payload}
 	d := m.ID()
 	msg := warp.MLDSASigningBytes(d)
@@ -283,4 +288,87 @@ func TestPoAIHost_DisableRefused(t *testing.T) {
 		require.Error(t, err, "%s: a disable upgrade must be refused", name)
 		t.Logf("%s: refused at verify: %v", name, err)
 	}
+}
+
+// nextSet is generation 2's attesters: n ML-DSA-65 keys from seeds {0xB1,i}.
+func poaiNextSet(n int) (pubs [][]byte, keys []*mldsa65.PrivateKey) {
+	for i := range n {
+		var seed [mldsa65.SeedSize]byte
+		seed[0], seed[1] = 0xB1, byte(i)
+		pk, sk := mldsa65.NewKeyFromSeed(&seed)
+		b, _ := pk.MarshalBinary()
+		pubs, keys = append(pubs, b), append(keys, sk)
+	}
+	return
+}
+
+// A signer-set rotation to the largest legal set (31 keys) goes through the real EVM
+// path: the old quorum signs the handoff, refused handoffs (32 keys, sub-quorum
+// threshold, Corona key) change nothing, and a mint then needs the NEW set's quorum.
+func TestPoAIHost_Rotation31(t *testing.T) {
+	sender, _ := headPinFixtures()
+	gspec := poaiGenesis(t, aiBody(t, "native", 0), sender)
+	p := poai.Default(poaiEra0)
+	rec := poaiRecord(p)
+	_, oldKeys := poaiKeys(t)
+	pubs, newKeys := poaiNextSet(32)
+
+	anchor := poai.AnchorAttestation{ChainID: poaiChain, Generation: 1, AnchorDigest: [32]byte{0xD1}, SeqFloor: 1}
+	handoff := func(n int, thr uint32, corona []byte) []byte {
+		h := poai.AttesterHandoff{ChainID: poaiChain, Generation: 2, Threshold: thr, KeyEra: 1, Attesters: pubs[:n], CoronaKey: corona}
+		return poaiCall(0x0e000000, poaiEnvelopeG(t, h.Marshal(), 1, oldKeys, 3))
+	}
+	const handoffGas = 9_000_000
+	bad := [][]byte{
+		handoff(32, poai.Quorum(32), nil),       // over MaxAttesters
+		handoff(31, poai.Quorum(31)-1, nil),     // below quorum
+		handoff(31, 32, nil),                    // above n
+		handoff(31, poai.Quorum(31), []byte{1}), // Corona key rides a handoff
+	}
+	good := handoff(31, poai.Quorum(31), nil)
+	require.EqualValues(t, 21, poai.Quorum(31))
+
+	mintWith := func(gen uint32, keys []*mldsa65.PrivateKey, n int) []byte {
+		return poaiCall(poaiMintSel, poaiEnvelopeG(t, rec.Marshal(), gen, keys, n))
+	}
+	txs := [][]byte{poaiCall(poaiAnchSel, poaiEnvelope(t, anchor.Marshal(), 3))}
+	txs = append(txs, bad...)
+	txs = append(txs, good,
+		mintWith(1, oldKeys, 3),  // old set after rotation: refused
+		mintWith(2, newKeys, 20), // new set, below its quorum: refused
+		mintWith(2, newKeys, 21)) // new set at quorum: credited
+	want := []bool{true, false, false, false, false, true, false, false, true}
+	require.Len(t, txs, len(want))
+
+	k, _ := crypto.HexToECDSA(senderHexKey)
+	signer := types.NewLondonSigner(new(big.Int).SetUint64(poaiChain))
+	_, chain, receipts, err := GenerateChainWithGenesis(gspec, dummy.NewCoinbaseFaker(), len(txs), 10, func(i int, gen *BlockGen) {
+		sender, _ := headPinFixtures()
+		gas := uint64(poaiTxGas)
+		if i >= 1 && i <= 5 {
+			gas = handoffGas
+		}
+		tx, err := types.SignTx(types.NewTransaction(gen.TxNonce(sender), poaiAddr, big.NewInt(0), gas,
+			big.NewInt(poaiGasPx), txs[i]), signer, k)
+		require.NoError(t, err)
+		gen.AddTx(tx)
+	})
+	require.NoError(t, err)
+	for i, w := range want {
+		got := receipts[i][0].Status == types.ReceiptStatusSuccessful
+		require.Equal(t, w, got, "tx %d", i)
+	}
+
+	db := rawdb.NewMemoryDatabase()
+	bc, err := createBlockChain(db, headPinConfig(), gspec, common.Hash{})
+	require.NoError(t, err)
+	defer bc.Stop()
+	for _, b := range chain {
+		require.NoError(t, insertAccept(t, bc, b))
+	}
+	sdb, err := bc.StateAt(bc.CurrentHeader().Root)
+	require.NoError(t, err)
+	user, provider := poai.Split(&rec.Gross, &p)
+	require.Equal(t, user, *sdb.GetBalance(common.Address(rec.User)))
+	require.Equal(t, provider, *sdb.GetBalance(common.Address(rec.Provider)))
 }

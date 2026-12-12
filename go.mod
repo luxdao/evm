@@ -5,6 +5,7 @@ go 1.27.1
 exclude github.com/luxfi/geth v1.16.1
 
 require (
+	github.com/cloudflare/circl v1.6.3
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
 	github.com/deckarep/golang-set/v2 v2.9.0
 	github.com/fjl/gencodec v0.1.1
@@ -34,7 +35,7 @@ require (
 	github.com/luxfi/math/safe v0.0.1
 	github.com/luxfi/metric v1.8.1
 	github.com/luxfi/p2p v1.22.1
-	github.com/luxfi/precompile v0.19.27
+	github.com/luxfi/precompile v0.19.28
 	github.com/luxfi/runtime v1.3.1
 	github.com/luxfi/sys v0.1.0
 	github.com/luxfi/timer v1.1.1
@@ -96,7 +97,6 @@ require (
 	github.com/bits-and-blooms/bitset v1.24.4 // indirect
 	github.com/cenkalti/backoff v2.2.1+incompatible // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
-	github.com/cloudflare/circl v1.6.3 // indirect
 	github.com/cockroachdb/errors v1.13.0 // indirect
 	github.com/cockroachdb/fifo v0.0.0-20240816210425-c5d0cb0b6fc0 // indirect
 	github.com/cockroachdb/logtags v0.0.0-20241215232642-bb51bb14a506 // indirect
