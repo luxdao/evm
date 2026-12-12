@@ -1,0 +1,286 @@
+// Copyright (C) 2026, Lux Industries Inc. All rights reserved.
+// See the file LICENSE for licensing terms.
+
+//go:build !cevm
+
+package core
+
+import (
+	"encoding/binary"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"math/big"
+	"testing"
+
+	"github.com/cloudflare/circl/sign/mldsa/mldsa65"
+	"github.com/holiman/uint256"
+	"github.com/luxfi/crypto"
+	"github.com/luxfi/evm/consensus/dummy"
+	"github.com/luxfi/evm/params"
+	"github.com/luxfi/evm/params/extras"
+	"github.com/luxfi/geth/common"
+	"github.com/luxfi/geth/core/rawdb"
+	"github.com/luxfi/geth/core/types"
+	"github.com/luxfi/ids"
+	"github.com/luxfi/precompile/poai"
+	"github.com/luxfi/warp"
+	"github.com/stretchr/testify/require"
+
+	// The one import that makes every Lux chain able to load the PoAI module.
+	_ "github.com/luxfi/evm/precompile/registry"
+)
+
+// A genesis that carries aiMiningConfig activates the Proof-of-AI precompile at
+// 0x0300…00 on the host EVM. The tests boot a chain from that genesis, apply the
+// A-chain anchor, mint through a real transaction with a real ML-DSA-65 quorum, and
+// restart. Attester keys are the deterministic seeds {0xA1,i} of precompile
+// poai/testdata/attesters.json.
+
+const (
+	poaiChain   = uint64(36963)
+	poaiNet     = uint32(7)
+	poaiT0      = uint64(1_795_000_000) // genesis time: past, after era 0 epoch 0 closed
+	poaiEra0    = uint64(1_789_776_000)
+	poaiToken   = "0x00000000000000000000000000000000000a1a1a"
+	poaiAttPk0  = "0x0a50fc80e5b73848e5cd5ba7b01846d3109da00868211d6e2b44f033e3e9ecc6"
+	poaiGasPx   = 300_000_000_000
+	poaiTxGas   = 5_000_000
+	poaiMintSel = uint32(0x07000000)
+	poaiAnchSel = uint32(0x0c000000)
+)
+
+var (
+	poaiAddr   = common.HexToAddress("0x0300000000000000000000000000000000000000")
+	poaiAChain = ids.ID{0xAC, 1}
+)
+
+func poaiKeys(t *testing.T) (pubs []string, keys []*mldsa65.PrivateKey) {
+	for i := range 4 {
+		var seed [mldsa65.SeedSize]byte
+		seed[0], seed[1] = 0xA1, byte(i)
+		pk, sk := mldsa65.NewKeyFromSeed(&seed)
+		b, err := pk.MarshalBinary()
+		require.NoError(t, err)
+		pubs = append(pubs, "0x"+hex.EncodeToString(b))
+		keys = append(keys, sk)
+	}
+	require.Equal(t, poaiAttPk0, pubs[0][:len(poaiAttPk0)], "seed {0xA1,0} must be attesters.json index 0")
+	return
+}
+
+// aiBody is the aiMiningConfig object; upgrade is its activation block.
+func aiBody(t *testing.T, asset string, ts uint64) string {
+	pubs, _ := poaiKeys(t)
+	pj, _ := json.Marshal(pubs)
+	extra := ""
+	if asset == "erc20" {
+		extra = fmt.Sprintf(`,"token":%q,"balanceSlot":0,"supplySlot":2`, poaiToken)
+	}
+	return fmt.Sprintf(`{"upgrade":{"blockTimestamp":%d},"chainId":%d,"networkId":%d,"aChainId":"0x%x","generation":1,`+
+		`"attesters":%s,"threshold":3,"asset":%q,"genesisStart":%d%s}`,
+		ts, poaiChain, poaiNet, poaiAChain[:], pj, asset, poaiEra0, extra)
+}
+
+func poaiGenesis(t *testing.T, aiInGenesis string, sender common.Address) *Genesis {
+	cfg := fmt.Sprintf(`"berlinBlock":0,"byzantiumBlock":0,"chainId":%d,"constantinopleBlock":0,
+    "durangoTimestamp":0,"eip150Block":0,"eip155Block":0,"eip158Block":0,"evmTimestamp":0,
+    "homesteadBlock":0,"istanbulBlock":0,"londonBlock":0,"muirGlacierBlock":0,"petersburgBlock":0,
+    "terminalTotalDifficulty":0,
+    "feeConfig":{"baseFeeChangeDenominator":36,"blockGasCostStep":200000,"gasLimit":12000000,
+      "maxBlockGasCost":1000000,"minBaseFee":25000000000,"minBlockGasCost":0,"targetBlockRate":2,"targetGas":15000000}`, poaiChain)
+	if aiInGenesis != "" {
+		cfg += `,"aiMiningConfig":` + aiInGenesis
+	}
+	// The erc20-mode token is a deployed contract (code): an account holding only storage
+	// is an empty account and is removed on finalise.
+	js := fmt.Sprintf(`{"alloc":{%q:{"balance":"0x193e5939a08ce9dbd480000000"},`+
+		`"00000000000000000000000000000000000a1a1a":{"balance":"0x0","code":"0x00"}},"baseFeePerGas":"0x5d21dba00",
+    "config":{%s},"difficulty":"0x0","gasLimit":"0xb71b00","number":"0x0","timestamp":"0x%x"}`,
+		sender.Hex()[2:], cfg, poaiT0)
+	var g Genesis
+	require.NoError(t, json.Unmarshal([]byte(js), &g))
+	// Genesis.UnmarshalJSON reads only the geth half of "config"; the host's own
+	// half (fee config, precompile keys) comes through ChainConfigJSON, as luxd loads it.
+	var cc params.ChainConfigJSON
+	require.NoError(t, json.Unmarshal([]byte("{"+cfg+"}"), &cc))
+	g.Config = cc.ChainConfig
+	return &g
+}
+
+// envelope: an A-chain attestation of payload signed by the first `signers` attesters.
+func poaiEnvelope(t *testing.T, payload []byte, signers int) []byte {
+	_, keys := poaiKeys(t)
+	m := &warp.Message{NetworkID: poaiNet, SourceChainID: poaiAChain, SourceGeneration: 1,
+		HashSuiteID: warp.MessageHashProfileTag, Payload: payload}
+	d := m.ID()
+	msg := warp.MLDSASigningBytes(d)
+	var set []byte
+	for i := range signers {
+		sig := make([]byte, mldsa65.SignatureSize)
+		require.NoError(t, mldsa65.SignTo(keys[i], msg, nil, false, sig))
+		set = binary.BigEndian.AppendUint16(set, uint16(i))
+		set = append(set, sig...)
+	}
+	e, err := warp.NewEnvelope(m, warp.BitSetSignature{}, nil, set)
+	require.NoError(t, err)
+	b, err := e.Bytes()
+	require.NoError(t, err)
+	return b
+}
+
+func poaiCall(sel uint32, envelope []byte) []byte {
+	return append(binary.BigEndian.AppendUint32(nil, sel), envelope...)
+}
+
+func poaiRecord(p poai.Params) poai.Record {
+	r := poai.Record{ClaimID: [32]byte{1}, DestChain: poaiChain, User: [20]byte{0xAA, 1}, Provider: [20]byte{0xBB, 1},
+		Quality: 100, Requests: 1, Era: 0, Epoch: 0, EraEpochs: p.EraEpochs, Work: 100, EpochWork: 100,
+		ParamsEpoch: p.Epoch, Seq: 1, Issued: poaiT0 - 1_000, Expiry: poaiT0 + 4_000}
+	r.EpochBudget = poai.EpochBudget(0, p.EraEpochs)
+	r.Gross = poai.Payout(&r.EpochBudget, &p.Ceiling, 1, r.Work, r.EpochWork)
+	r.CumulativeAfter = r.Gross
+	return r
+}
+
+func poaiTx(t *testing.T, gen *BlockGen, from common.Address, key interface{}, data []byte) {
+	k, _ := crypto.HexToECDSA(senderHexKey)
+	tx, err := types.SignTx(types.NewTransaction(gen.TxNonce(from), poaiAddr, big.NewInt(0), poaiTxGas,
+		big.NewInt(poaiGasPx), data), types.NewLondonSigner(new(big.Int).SetUint64(poaiChain)), k)
+	require.NoError(t, err)
+	gen.AddTx(tx)
+}
+
+func poaiRun(t *testing.T, asset string, viaUpgrade bool) {
+	sender, _ := headPinFixtures()
+	p := poai.Default(poaiEra0)
+	rec := poaiRecord(p)
+	user, provider := poai.Split(&rec.Gross, &p)
+	require.False(t, rec.Gross.IsZero())
+
+	var gspec *Genesis
+	if viaUpgrade {
+		gspec = poaiGenesis(t, "", sender)
+		var up extras.PrecompileUpgrade
+		require.NoError(t, json.Unmarshal([]byte(`{"aiMiningConfig":`+aiBody(t, asset, poaiT0+5)+`}`), &up))
+		ex := params.GetExtra(gspec.Config)
+		ex.PrecompileUpgrades = append(ex.PrecompileUpgrades, up)
+		require.NoError(t, ex.Verify())
+	} else {
+		gspec = poaiGenesis(t, aiBody(t, asset, 0), sender)
+	}
+	ex := params.GetExtra(gspec.Config)
+	require.NoError(t, ex.Verify())
+
+	anchor := poai.AnchorAttestation{ChainID: poaiChain, Generation: 1, AnchorDigest: [32]byte{0xD1}, SeqFloor: 1}
+	anchorTx := poaiCall(poaiAnchSel, poaiEnvelope(t, anchor.Marshal(), 3))
+	mintTx := poaiCall(poaiMintSel, poaiEnvelope(t, rec.Marshal(), 3))
+
+	// block 1: activation (upgrade mode) + anchor + mint; block 2: replay of the same claim.
+	genDB, chain, receipts, err := GenerateChainWithGenesis(gspec, dummy.NewCoinbaseFaker(), 2, 10, func(i int, gen *BlockGen) {
+		switch i {
+		case 0:
+			poaiTx(t, gen, sender, nil, anchorTx)
+			poaiTx(t, gen, sender, nil, mintTx)
+		case 1:
+			poaiTx(t, gen, sender, nil, mintTx)
+		}
+	})
+	require.NoError(t, err)
+	require.Len(t, receipts[0], 2)
+	require.Equal(t, types.ReceiptStatusSuccessful, receipts[0][0].Status, "anchor must apply")
+	require.Equal(t, types.ReceiptStatusSuccessful, receipts[0][1].Status, "mint must credit")
+	require.Equal(t, types.ReceiptStatusFailed, receipts[1][0].Status, "a replayed claim must be refused")
+
+	db := rawdb.NewMemoryDatabase()
+	cfg := headPinConfig()
+	bc, err := createBlockChain(db, cfg, gspec, common.Hash{})
+	require.NoError(t, err)
+	for _, b := range chain {
+		require.NoError(t, insertAccept(t, bc, b))
+	}
+	check := func(bc *BlockChain) {
+		sdb, err := bc.StateAt(bc.CurrentHeader().Root)
+		require.NoError(t, err)
+		require.Equal(t, []byte{0x1}, sdb.GetCode(poaiAddr), "precompile marker at 0x03…00")
+		u, pr := common.Address(rec.User), common.Address(rec.Provider)
+		if asset == "native" {
+			require.Equal(t, user, *sdb.GetBalance(u), "user share")
+			require.Equal(t, provider, *sdb.GetBalance(pr), "provider share")
+			return
+		}
+		require.True(t, sdb.GetBalance(u).IsZero() && sdb.GetBalance(pr).IsZero(), "erc20 mode never touches the native coin")
+		slot := func(a common.Address) common.Hash {
+			var pre [64]byte
+			copy(pre[12:], a[:])
+			return common.BytesToHash(crypto.Keccak256(pre[:]))
+		}
+		tok := common.HexToAddress(poaiToken)
+		require.Equal(t, user.Bytes32(), [32]byte(sdb.GetState(tok, slot(u))))
+		require.Equal(t, provider.Bytes32(), [32]byte(sdb.GetState(tok, slot(pr))))
+		var sum uint256.Int
+		sum.Add(&user, &provider)
+		require.Equal(t, sum.Bytes32(), [32]byte(sdb.GetState(tok, common.BigToHash(big.NewInt(2)))), "totalSupply")
+	}
+	check(bc)
+
+	// restart on the same db: state persists, and the claim stays spent.
+	head := bc.CurrentHeader().Hash()
+	bc.Stop()
+	re, err := createBlockChain(db, cfg, gspec, head)
+	require.NoError(t, err)
+	defer re.Stop()
+	require.Equal(t, head, re.CurrentHeader().Hash())
+	check(re)
+
+	next, nrec, err := GenerateChain(gspec.Config, chain[1], dummy.NewCoinbaseFaker(), genDB, 1, 10, func(i int, gen *BlockGen) {
+		poaiTx(t, gen, sender, nil, mintTx)
+	})
+	require.NoError(t, err)
+	require.Equal(t, types.ReceiptStatusFailed, nrec[0][0].Status, "replay after restart must still be refused")
+	require.NoError(t, insertAccept(t, re, next[0]))
+	check(re)
+}
+
+func TestPoAIHost_GenesisNative(t *testing.T) { poaiRun(t, "native", false) }
+func TestPoAIHost_GenesisERC20(t *testing.T)  { poaiRun(t, "erc20", false) }
+func TestPoAIHost_UpgradeNative(t *testing.T) { poaiRun(t, "native", true) }
+func TestPoAIHost_UpgradeERC20(t *testing.T)  { poaiRun(t, "erc20", true) }
+
+// A forged quorum (below threshold) is refused by the real EVM path.
+func TestPoAIHost_BelowThresholdRefused(t *testing.T) {
+	sender, _ := headPinFixtures()
+	gspec := poaiGenesis(t, aiBody(t, "native", 0), sender)
+	anchor := poai.AnchorAttestation{ChainID: poaiChain, Generation: 1, AnchorDigest: [32]byte{0xD1}, SeqFloor: 1}
+	_, _, receipts, err := GenerateChainWithGenesis(gspec, dummy.NewCoinbaseFaker(), 1, 10, func(i int, gen *BlockGen) {
+		poaiTx(t, gen, sender, nil, poaiCall(poaiAnchSel, poaiEnvelope(t, anchor.Marshal(), 2)))
+	})
+	require.NoError(t, err)
+	require.Equal(t, types.ReceiptStatusFailed, receipts[0][0].Status)
+}
+
+// The module is never disable-able: a disable entry is refused when the config is
+// parsed or verified, so the self-destruct in ApplyPrecompileActivations is never
+// reachable for aiMiningConfig (it would wipe the spent-claim set).
+func TestPoAIHost_DisableRefused(t *testing.T) {
+	sender, _ := headPinFixtures()
+	for _, name := range []string{"after enable", "standalone"} {
+		gspec := poaiGenesis(t, "", sender)
+		if name == "after enable" {
+			gspec = poaiGenesis(t, aiBody(t, "native", 0), sender)
+		}
+		ex := params.GetExtra(gspec.Config)
+		require.NoError(t, ex.Verify(), name)
+		body := fmt.Sprintf(`{"aiMiningConfig":{"upgrade":{"blockTimestamp":%d,"disable":true},`+
+			`"chainId":%d,"networkId":%d,"aChainId":"0x%x","generation":1}}`, poaiT0+100, poaiChain, poaiNet, poaiAChain[:])
+		var up extras.PrecompileUpgrade
+		if err := json.Unmarshal([]byte(body), &up); err != nil {
+			t.Logf("%s: refused at parse: %v", name, err)
+			continue
+		}
+		ex.PrecompileUpgrades = append(ex.PrecompileUpgrades, up)
+		err := ex.Verify()
+		require.Error(t, err, "%s: a disable upgrade must be refused", name)
+		t.Logf("%s: refused at verify: %v", name, err)
+	}
+}
