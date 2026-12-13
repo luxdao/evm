@@ -1,0 +1,307 @@
+{
+  "networkUpgradeOverrides": {
+    "evmTimestamp": 0,
+    "durangoTimestamp": 0,
+    "quasarTimestamp": 0,
+    "fortunaTimestamp": 0,
+    "graniteTimestamp": 0
+  },
+  "precompileUpgrades": [
+    {
+      "pulsarConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "magnetarConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "p3qConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "coronaConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "hqcConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "bls12381G1AddConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "bls12381G1MulConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "bls12381G1MSMConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "bls12381G2AddConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "bls12381G2MulConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "bls12381G2MSMConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "bls12381PairingConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "curve25519Config": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "x25519Config": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "sr25519Config": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "babyjubjubConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "pedersenConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "poseidonConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "pastaConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "xwingConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "computeMarketConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "bridgeRegistrarConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "stableSwapConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "vrfConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "attestationConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "anchorConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "fixedPointMathConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "rewardManagerConfig": {
+        "blockTimestamp": 1766708400,
+        "adminAddresses": [
+          "0x9011E888251AB053B7bD1cdB598Db4f9DEd94714"
+        ],
+        "initialRewardConfig": {
+          "rewardAddress": "0xEAbCC110fAcBfebabC66Ad6f9E7B67288e720B59"
+        }
+      }
+    },
+    {
+      "dexPositionManagerConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "dexStateViewConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "dexQuoterConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "dexSettleConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "aiInferenceConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "aivmBridgeConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "ed25519Config": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "kzg4844Config": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "modelRegistryConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "secp256r1Config": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "starkfriConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "swapConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "v3Config": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "aiMiningConfig": {
+        "blockTimestamp": 1797292800
+      }
+    },
+    {
+      "blake3Config": {
+        "blockTimestamp": 1797292800
+      }
+    },
+    {
+      "cggmp21Config": {
+        "blockTimestamp": 1797292800
+      }
+    },
+    {
+      "deadZeroConfig": {
+        "blockTimestamp": 1797292800
+      }
+    },
+    {
+      "deadConfig": {
+        "blockTimestamp": 1797292800
+      }
+    },
+    {
+      "deadFullConfig": {
+        "blockTimestamp": 1797292800
+      }
+    },
+    {
+      "routerConfig": {
+        "blockTimestamp": 1797292800,
+        "v3QuoterAddress": "0x0000000000000000000000000000000000000000",
+        "v3FactoryAddress": "0x0000000000000000000000000000000000000000",
+        "v2RouterAddress": "0x0000000000000000000000000000000000000000",
+        "v2FactoryAddress": "0x0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "fheConfig": {
+        "blockTimestamp": 1797292800
+      }
+    },
+    {
+      "frostConfig": {
+        "blockTimestamp": 1797292800
+      }
+    },
+    {
+      "graphConfig": {
+        "blockTimestamp": 1797292800
+      }
+    },
+    {
+      "hpkeConfig": {
+        "blockTimestamp": 1797292800
+      }
+    },
+    {
+      "mldsaConfig": {
+        "blockTimestamp": 1797292800
+      }
+    },
+    {
+      "mlkemConfig": {
+        "blockTimestamp": 1797292800
+      }
+    },
+    {
+      "ringConfig": {
+        "blockTimestamp": 1797292800
+      }
+    },
+    {
+      "slhdsaConfig": {
+        "blockTimestamp": 1797292800
+      }
+    },
+    {
+      "zkConfig": {
+        "blockTimestamp": 1797292800
+      }
+    }
+  ],
+  "stateUpgrades": []
+}
