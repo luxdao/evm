@@ -13,7 +13,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"math/big"
-	"strings"
 	"testing"
 
 	"github.com/cloudflare/circl/sign/mldsa/mldsa65"
@@ -25,7 +24,9 @@ import (
 	"github.com/luxfi/geth/common"
 	"github.com/luxfi/geth/core/rawdb"
 	"github.com/luxfi/geth/core/types"
+	"github.com/luxfi/geth/core/vm"
 	"github.com/luxfi/ids"
+	"github.com/luxfi/precompile/ai"
 	"github.com/luxfi/precompile/poai"
 	"github.com/luxfi/warp"
 	"github.com/stretchr/testify/require"
@@ -445,62 +446,40 @@ func poaiBalance(sdb interface {
 	return v
 }
 
-// Genesis replay claims through the real EVM path: the 124-byte anchor attestation carries
-// the claims root and cumulative cap; claimReplay credits the key's address, once, within the cap.
-func TestPoAIHost_ReplayClaims(t *testing.T) {
+// claimReplay is retired: the historic replay is credited in genesis state, so every call to the selector
+// is refused with ErrReplayInGenesis after the 200,000-gas charge and changes nothing. Checked through the
+// real EVM, for a well-formed claim, a claim the old rules refused, malformed input, a stranger as caller,
+// and a read-only call; and through a real block, where the same call fails and credits nothing.
+func TestPoAIHost_ClaimReplayRetired(t *testing.T) {
 	for _, asset := range []string{"native", "erc20"} {
 		t.Run(asset, func(t *testing.T) {
 			sender, _ := headPinFixtures()
 			gspec := poaiGenesis(t, aiBody(t, asset, 0), sender)
-
-			// A claim's key is its recipient; the recipient itself must submit it.
-			var keys []*ecdsa.PrivateKey
-			var addrs []common.Address
+			rk, err := crypto.HexToECDSA(fmt.Sprintf("%064x", 0xC0FFEE))
+			require.NoError(t, err)
+			recipient := common.Address(crypto.PubkeyToAddress(rk.PublicKey))
 			start := new(big.Int).Mul(big.NewInt(1_000), big.NewInt(1e18))
-			for i := range 3 {
-				k, err := crypto.HexToECDSA(fmt.Sprintf("%064x", 0xC0FFEE+i))
-				require.NoError(t, err)
-				keys, addrs = append(keys, k), append(addrs, common.Address(crypto.PubkeyToAddress(k.PublicKey)))
-				gspec.Alloc[addrs[i]] = types.Account{Balance: new(big.Int).Set(start)}
-			}
-			amts := []*uint256.Int{uint256.NewInt(100), uint256.NewInt(250), uint256.NewInt(50)}
-			var key [3][32]byte
-			var leaf [3][32]byte
-			for i := range addrs {
-				copy(key[i][12:], addrs[i][:])
-				leaf[i] = poai.ClaimLeaf(key[i], amts[i])
-			}
-			h01 := poaiHash2(leaf[0], leaf[1])
-			root := poaiHash2(h01, leaf[2])
-			proof := [][][32]byte{{leaf[1], leaf[2]}, {leaf[0], leaf[2]}, {h01}}
+			gspec.Alloc[recipient] = types.Account{Balance: new(big.Int).Set(start)}
 
-			// The cap is 350 of the 400 in the tree: the third claim must not fit.
+			var key [32]byte
+			copy(key[12:], recipient[:])
+			amount := uint256.NewInt(100)
+			leaf := poai.ClaimLeaf(key, amount)
 			att := poai.AnchorAttestation{ChainID: poaiChain, Generation: 1, AnchorDigest: [32]byte{0xD1}, SeqFloor: 1,
-				Era: 0, ReplayEpochs: 85, ClaimsRoot: root, Cumulative: *uint256.NewInt(350)}
-			require.Len(t, att.Marshal(), 124)
-			claim := func(i int, pr [][32]byte) []byte {
-				in := append([]byte{}, key[i][:]...)
-				a := amts[i].Bytes32()
-				in = append(in, a[:]...)
-				for _, h := range pr {
-					in = append(in, h[:]...)
-				}
-				return poaiCall(0x0f000000, in)
-			}
+				Era: 0, ReplayEpochs: 85, ClaimsRoot: leaf, Cumulative: *uint256.NewInt(100)}
+			a32 := amount.Bytes32()
+			wellFormed := append(append([]byte{}, key[:]...), a32[:]...) // a one-leaf tree: no proof hashes
 			senderKey, _ := crypto.HexToECDSA(senderHexKey)
-			type step struct {
+			steps := []struct {
 				from *ecdsa.PrivateKey
 				data []byte
-				ok   bool
-			}
-			steps := []step{
-				{senderKey, poaiCall(poaiAnchSel, poaiEnvelope(t, att.Marshal(), 3)), true},
-				{keys[0], claim(0, proof[0]), true},  // good
-				{keys[0], claim(0, proof[0]), false}, // double claim
-				{keys[1], claim(1, proof[0]), false}, // another claim's proof
-				{keys[0], claim(1, proof[1]), false}, // a valid claim submitted by a stranger
-				{keys[1], claim(1, proof[1]), true},  // good
-				{keys[2], claim(2, proof[2]), false}, // valid proof, but 100+250+50 passes the 350 cap
+			}{
+				{senderKey, poaiCall(poaiAnchSel, poaiEnvelope(t, att.Marshal(), 3))},
+				{rk, poaiCall(0x0f000000, wellFormed)},        // what the anchor's own root would have credited
+				{rk, poaiCall(0x0f000000, wellFormed)},        // a second time
+				{senderKey, poaiCall(0x0f000000, wellFormed)}, // a stranger
+				{rk, poaiCall(0x0f000000, nil)},               // the selector alone
+				{rk, poaiCall(0x0f000000, make([]byte, 65))},  // malformed length
 			}
 			var from []*ecdsa.PrivateKey
 			var to []common.Address
@@ -509,36 +488,52 @@ func TestPoAIHost_ReplayClaims(t *testing.T) {
 				from, to, data = append(from, st.from), append(to, poaiAddr), append(data, st.data)
 			}
 			receipts, chain := poaiSeqAs(t, gspec, from, to, data)
-			fees := make([]*big.Int, 3)
-			for i := range fees {
-				fees[i] = new(big.Int)
-			}
-			for i, st := range steps {
-				require.Equal(t, st.ok, receipts[i][0].Status == types.ReceiptStatusSuccessful, "tx %d", i)
-				for j, k := range keys {
-					if st.from == k {
-						fees[j].Add(fees[j], new(big.Int).Mul(new(big.Int).SetUint64(receipts[i][0].GasUsed), big.NewInt(poaiGasPx)))
-					}
+			require.Equal(t, types.ReceiptStatusSuccessful, receipts[0][0].Status, "the anchor itself still applies")
+			fee := new(big.Int)
+			for i := 1; i < len(steps); i++ {
+				require.Equal(t, types.ReceiptStatusFailed, receipts[i][0].Status, "claimReplay call %d is refused", i)
+				if steps[i].from == rk {
+					fee.Add(fee, new(big.Int).Mul(new(big.Int).SetUint64(receipts[i][0].GasUsed), big.NewInt(poaiGasPx)))
 				}
 			}
 
-			db := rawdb.NewMemoryDatabase()
-			bc, err := createBlockChain(db, headPinConfig(), gspec, common.Hash{})
+			bc, err := createBlockChain(rawdb.NewMemoryDatabase(), headPinConfig(), gspec, common.Hash{})
 			require.NoError(t, err)
 			defer bc.Stop()
 			for _, b := range chain {
 				require.NoError(t, insertAccept(t, bc, b))
 			}
-			sdb, err := bc.StateAt(bc.CurrentHeader().Root)
+			head := bc.CurrentHeader()
+			sdb, err := bc.StateAt(head.Root)
 			require.NoError(t, err)
-			for i, credited := range []uint64{100, 250, 0} {
-				got := poaiBalance(sdb, asset, addrs[i])
-				want := new(big.Int).SetUint64(credited)
-				if asset == "native" { // the start balance less the gas the recipient paid
-					want.Add(want, start).Sub(want, fees[i])
-				}
-				require.Equal(t, uint256.MustFromBig(want), &got, "claim %d", i)
+			got := poaiBalance(sdb, asset, recipient)
+			want := new(big.Int)
+			if asset == "native" { // credited nothing: the start balance less the gas the recipient paid
+				want.Add(start, new(big.Int).Neg(fee))
 			}
+			require.Equal(t, uint256.MustFromBig(want), &got, "no replay credit")
+
+			// The refusal itself, straight from the EVM: the error, the 200,000-gas charge, no state change.
+			call := func(readOnly bool, caller common.Address, input []byte, gas uint64) error {
+				st, err := bc.StateAt(head.Root)
+				require.NoError(t, err)
+				before := st.IntermediateRoot(false)
+				evm := vm.NewEVM(NewEVMBlockContext(head, bc, nil), st, bc.Config(), vm.Config{})
+				if readOnly {
+					_, _, err = evm.StaticCall(caller, poaiAddr, poaiCall(0x0f000000, input), gas)
+				} else {
+					_, _, err = evm.Call(caller, poaiAddr, poaiCall(0x0f000000, input), gas, new(uint256.Int))
+				}
+				require.Equal(t, before, st.IntermediateRoot(false), "a refused claimReplay changes nothing")
+				return err
+			}
+			for name, in := range map[string][]byte{"well-formed": wellFormed, "empty": nil, "malformed": make([]byte, 65)} {
+				require.ErrorIs(t, call(false, recipient, in, ai.GasReplay), ai.ErrReplayInGenesis, name)
+				require.ErrorIs(t, call(false, sender, in, ai.GasReplay), ai.ErrReplayInGenesis, name+" by a stranger")
+				require.ErrorIs(t, call(true, recipient, in, ai.GasReplay), ai.ErrReplayInGenesis, name+" read-only")
+			}
+			require.ErrorIs(t, call(false, recipient, wellFormed, ai.GasReplay-1), ai.ErrOutOfGas, "one gas short of the charge")
+			require.Equal(t, uint64(200_000), ai.GasReplay)
 		})
 	}
 }
@@ -564,160 +559,6 @@ func TestPoAIHost_MintBeforeEpochEndRefused(t *testing.T) {
 	require.Equal(t, types.ReceiptStatusSuccessful, receipts[0][0].Status)
 	require.Equal(t, types.ReceiptStatusFailed, receipts[1][0].Status, "an epoch that has not ended cannot mint")
 	require.Equal(t, types.ReceiptStatusSuccessful, receipts[2][0].Status, "a closed epoch mints")
-}
-
-// GenesisClaim at its genesis address, against the real precompile: fund() pulls the whole
-// cap through claimReplay once the A-chain anchor names the one-leaf claims root. One run per
-// chain's genesis state file (36962, 36963, 36964).
-var (
-	//go:embed testdata/genesisclaim-36962.hex
-	genesisClaim36962 string
-	//go:embed testdata/genesisclaim-36963.hex
-	genesisClaim36963 string
-	//go:embed testdata/genesisclaim-36964.hex
-	genesisClaim36964 string
-
-	// Storage of the d1809ac GenesisClaim (pendingDelay, dailyLimit, signer) for 36962 and 36964;
-	// 36963 still carries the earlier layout (signer in slot 2) until its state file lands.
-	//go:embed testdata/genesisclaim-storage-36962.json
-	genesisClaimStorage36962 string
-	//go:embed testdata/genesisclaim-storage-36964.json
-	genesisClaimStorage36964 string
-
-	//go:embed testdata/governor-36962.hex
-	governor36962 string
-	//go:embed testdata/governor-36963.hex
-	governor36963 string
-	//go:embed testdata/governor-36964.hex
-	governor36964 string
-)
-
-var governorAddr = common.HexToAddress("0x97a6462572afbe1EfB95E1Ba45475b7417301621")
-
-func TestPoAIHost_GenesisClaimFund(t *testing.T) {
-	// The third value is the contract's storage as a JSON map, or the legacy IAM signer for slot 2.
-	for id, codes := range map[uint64][3]string{
-		36962: {genesisClaim36962, governor36962, genesisClaimStorage36962},
-		36963: {genesisClaim36963, governor36963, `{"0x0000000000000000000000000000000000000000000000000000000000000002":"0x00000000000000000000000056a1d77b94e75c58872503ccc355c7c78bdd5e6e"}`},
-		36964: {genesisClaim36964, governor36964, genesisClaimStorage36964},
-	} {
-		t.Run(fmt.Sprint(id), func(t *testing.T) {
-			saved := poaiChain
-			poaiChain = id
-			t.Cleanup(func() { poaiChain = saved })
-			genesisClaimFund(t, codes[0], codes[1], codes[2])
-		})
-	}
-}
-
-func genesisClaimFund(t *testing.T, codeHex, governorHex, storageJSON string) {
-	const (
-		claimRoot = "0x388a77f71d914121d2179aa9890f741f9d137a4852ac08f41301ded6c14c89f4"
-		cumulHex  = "81314000000000000000000"
-		capDec    = "64353800000000000000000"
-	)
-	gc := common.HexToAddress("0xA9936CB5a71838a2F1f4291434Be2d088E7aBD02")
-	cum, _ := new(big.Int).SetString(cumulHex, 10)
-	capWei, _ := new(big.Int).SetString(capDec, 10)
-
-	// The attested root is the one-leaf tree over (pad32(GenesisClaim), CAP): empty proof.
-	var key [32]byte
-	copy(key[12:], gc[:])
-	leaf := poai.ClaimLeaf(key, uint256.MustFromBig(capWei))
-	require.Equal(t, claimRoot, "0x"+hex.EncodeToString(leaf[:]), "claims root is the leaf of (GenesisClaim, CAP)")
-
-	sender, _ := headPinFixtures()
-	gspec := poaiGenesis(t, aiBody(t, "native", 0), sender)
-	code, err := hex.DecodeString(strings.TrimSpace(codeHex))
-	require.NoError(t, err)
-	var storage map[common.Hash]common.Hash
-	require.NoError(t, json.Unmarshal([]byte(storageJSON), &storage))
-	gspec.Alloc[gc] = types.Account{Code: code, Nonce: 1, Balance: new(big.Int), Storage: storage}
-	gov, err := hex.DecodeString(strings.TrimSpace(governorHex))
-	require.NoError(t, err)
-	gspec.Alloc[governorAddr] = types.Account{Code: gov, Nonce: 1, Balance: new(big.Int)}
-
-	var root [32]byte
-	copy(root[:], leaf[:])
-	att := poai.AnchorAttestation{ChainID: poaiChain, Generation: 1, AnchorDigest: [32]byte{0xD1}, SeqFloor: 1,
-		Era: 0, ReplayEpochs: 85, ClaimsRoot: root, Cumulative: *uint256.MustFromBig(cum)}
-	require.Len(t, att.Marshal(), 124)
-
-	// fund(bytes32[]) with an empty proof: selector || offset(0x20) || length(0)
-	fund := append(crypto.Keccak256([]byte("fund(bytes32[])"))[:4], make([]byte, 64)...)
-	fund[4+31] = 0x20
-	anchor := poaiCall(poaiAnchSel, poaiEnvelope(t, att.Marshal(), 3))
-
-	// The Governor's pure COUNTING_MODE() runs its dispatcher under Shanghai/Cancun rules.
-	counting := crypto.Keccak256([]byte("COUNTING_MODE()"))[:4]
-	to := []common.Address{gc, poaiAddr, gc, gc, governorAddr}
-	receipts, chain := poaiSeqTo(t, gspec, to, [][]byte{fund, anchor, fund, fund, counting})
-	want := []bool{false, true, true, false, true} // before anchor reverts; funds once; second reverts; Governor runs
-	for i, w := range want {
-		require.Equal(t, w, receipts[i][0].Status == types.ReceiptStatusSuccessful, "tx %d", i)
-	}
-	// 5M gas supplied: the contract forwards at most FUND_GAS (300k) to the precompile, so the
-	// refused call before the anchor costs about that, not the whole supply.
-	require.Less(t, receipts[0][0].GasUsed, uint64(400_000), "fund() before the anchor burns at most ~FUND_GAS")
-	require.Len(t, receipts[2][0].Logs, 2, "ReplayCredited from the precompile, Funded from the contract")
-	require.Less(t, receipts[3][0].GasUsed, uint64(100_000), "the second fund() reverts in the contract, before the precompile")
-
-	db := rawdb.NewMemoryDatabase()
-	bc, err := createBlockChain(db, headPinConfig(), gspec, common.Hash{})
-	require.NoError(t, err)
-	defer bc.Stop()
-	for _, b := range chain {
-		require.NoError(t, insertAccept(t, bc, b))
-	}
-	sdb, err := bc.StateAt(bc.CurrentHeader().Root)
-	require.NoError(t, err)
-	require.Equal(t, uint256.MustFromBig(capWei), sdb.GetBalance(gc), "GenesisClaim holds exactly CAP")
-}
-
-// An EOA cannot spend GenesisClaim's one-leaf replay claim at the precompile: claimReplay
-// requires the caller to be the recipient, so fund() still succeeds and GenesisClaim holds CAP.
-func TestPoAIHost_FrontRunFundRefused(t *testing.T) {
-	saved := poaiChain
-	poaiChain = 36963
-	t.Cleanup(func() { poaiChain = saved })
-	gc := common.HexToAddress("0xA9936CB5a71838a2F1f4291434Be2d088E7aBD02")
-	capWei, _ := new(big.Int).SetString("64353800000000000000000", 10)
-	cum, _ := new(big.Int).SetString("81314000000000000000000", 10)
-	var key [32]byte
-	copy(key[12:], gc[:])
-	leaf := poai.ClaimLeaf(key, uint256.MustFromBig(capWei))
-
-	sender, _ := headPinFixtures()
-	gspec := poaiGenesis(t, aiBody(t, "native", 0), sender)
-	code, err := hex.DecodeString(strings.TrimSpace(genesisClaim36963))
-	require.NoError(t, err)
-	gspec.Alloc[gc] = types.Account{Code: code, Nonce: 1, Balance: new(big.Int)}
-
-	att := poai.AnchorAttestation{ChainID: poaiChain, Generation: 1, AnchorDigest: [32]byte{0xD1}, SeqFloor: 1,
-		Era: 0, ReplayEpochs: 85, ClaimsRoot: leaf, Cumulative: *uint256.MustFromBig(cum)}
-	anchor := poaiCall(poaiAnchSel, poaiEnvelope(t, att.Marshal(), 3))
-	direct := binary.BigEndian.AppendUint32(nil, 0x0f000000)
-	direct = append(direct, key[:]...)
-	c := uint256.MustFromBig(capWei).Bytes32()
-	direct = append(direct, c[:]...)
-	fund := append(crypto.Keccak256([]byte("fund(bytes32[])"))[:4], make([]byte, 64)...)
-	fund[4+31] = 0x20
-
-	to := []common.Address{poaiAddr, poaiAddr, gc}
-	receipts, chain := poaiSeqTo(t, gspec, to, [][]byte{anchor, direct, fund})
-	for i, w := range []bool{true, false, true} { // the front-run is refused; fund() lands
-		require.Equal(t, w, receipts[i][0].Status == types.ReceiptStatusSuccessful, "tx %d", i)
-	}
-	db := rawdb.NewMemoryDatabase()
-	bc, err := createBlockChain(db, headPinConfig(), gspec, common.Hash{})
-	require.NoError(t, err)
-	defer bc.Stop()
-	for _, b := range chain {
-		require.NoError(t, insertAccept(t, bc, b))
-	}
-	sdb, err := bc.StateAt(bc.CurrentHeader().Root)
-	require.NoError(t, err)
-	require.Equal(t, uint256.MustFromBig(capWei), sdb.GetBalance(gc), "GenesisClaim holds CAP")
 }
 
 // Record v2 carries the fee the A-chain burned. A claim mints only if Fee >= Gross:
