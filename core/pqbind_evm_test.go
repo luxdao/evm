@@ -38,7 +38,7 @@ func TestPQBindThroughRealEVM(t *testing.T) {
 	zero, tl := uint64(0), uint64(60)
 	gspec.Config.PQAccountTime = &zero
 	gspec.Config.PQBindTimelock, gspec.Config.PQRecoveryTimelock = &tl, &tl
-	gspec.Config.PQInstance = gspec.ToBlock().Hash()
+	gspec.Config.PQInstance = common.Hash{0x31} // a blockchain id
 	params.GetExtra(gspec.Config).UpgradeConfig.PQAccount = &extras.PQAccount{AccountTime: &zero, BindTimelock: &tl, RecoveryTimelock: &tl}
 	require.NoError(t, params.GetExtra(gspec.Config).Verify())
 
@@ -134,7 +134,7 @@ func TestPQBindRefusedForAccountWithCode(t *testing.T) {
 	zero, tl := uint64(0), uint64(60)
 	gspec.Config.PQAccountTime = &zero
 	gspec.Config.PQBindTimelock, gspec.Config.PQRecoveryTimelock = &tl, &tl
-	gspec.Config.PQInstance = gspec.ToBlock().Hash()
+	gspec.Config.PQInstance = common.Hash{0x31} // a blockchain id
 	params.GetExtra(gspec.Config).UpgradeConfig.PQAccount = &extras.PQAccount{AccountTime: &zero, BindTimelock: &tl, RecoveryTimelock: &tl}
 	gspec.Alloc[other] = types.Account{Balance: big.NewInt(1), Code: append([]byte{0xef, 0x01, 0x00}, make([]byte, 20)...)}
 

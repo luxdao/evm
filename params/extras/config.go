@@ -207,15 +207,8 @@ func (p *PQAccount) timelocksValid() bool {
 	return ok(p.BindTimelock) && ok(p.RecoveryTimelock)
 }
 
-// PQTimelockFreeze is when the timelocks stop being changeable: the earlier of the
-// first pqbindConfig activation and accountTime. nil when neither is scheduled.
-func (c *ChainConfig) PQTimelockFreeze() *uint64 {
-	first := c.pqbindActiveFrom()
-	if p := c.UpgradeConfig.PQAccount; p != nil && p.AccountTime != nil && (first == nil || *p.AccountTime < *first) {
-		first = p.AccountTime
-	}
-	return first
-}
+// PQBindScheduled reports whether the binding precompile is scheduled to activate.
+func (c *ChainConfig) PQBindScheduled() bool { return c.pqbindActiveFrom() != nil }
 
 // PQAccount returns the migration schedule, or nil when none is set.
 func (c *ChainConfig) PQAccount() *PQAccount { return c.UpgradeConfig.PQAccount }

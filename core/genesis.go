@@ -153,18 +153,6 @@ func (e *GenesisMismatchError) Error() string {
 func SetupGenesisBlock(
 	db ethdb.Database, triedb *triedb.Database, genesis *Genesis, lastAcceptedHash common.Hash, skipChainConfigCheckCompatible bool,
 ) (*params.ChainConfig, common.Hash, error) {
-	cfg, hash, err := setupStoredGenesis(db, triedb, genesis, lastAcceptedHash, skipChainConfigCheckCompatible)
-	if cfg != nil && hash != (common.Hash{}) {
-		// PQ binding signatures are salted with the chain's own block 0, never with a
-		// hash recomputed from a genesis file that may differ from the stored chain.
-		cfg.PQInstance = hash
-	}
-	return cfg, hash, err
-}
-
-func setupStoredGenesis(
-	db ethdb.Database, triedb *triedb.Database, genesis *Genesis, lastAcceptedHash common.Hash, skipChainConfigCheckCompatible bool,
-) (*params.ChainConfig, common.Hash, error) {
 	// If no genesis is provided, try to use existing chain data
 	if genesis == nil {
 		// Check if we have a stored genesis block
@@ -341,9 +329,14 @@ func setupStoredGenesis(
 	if skipChainConfigCheckCompatible {
 		log.Info("skipping verifying activated network upgrades on chain config")
 	} else {
+		// CheckCompatible stops at its first conflict, so the PQ schedule is checked on its
+		// own: a changed PQ fork time is fatal whatever else differs.
+		if pqErr := storedcfg.CheckPQCompatible(newcfg, timestamp); pqErr != nil {
+			log.Error("PQ account schedule differs from the stored chain config", "err", pqErr)
+			return newcfg, stored, pqErr
+		}
 		compatErr := storedcfg.CheckCompatible(newcfg, height, timestamp)
-		if compatErr != nil && (compatErr.What == ethparams.PQTimelocksFrozen ||
-			(height != 0 && compatErr.RewindToBlock != 0) || (timestamp != 0 && compatErr.RewindToTime != 0)) {
+		if compatErr != nil && ((height != 0 && compatErr.RewindToBlock != 0) || (timestamp != 0 && compatErr.RewindToTime != 0)) {
 			storedData, _ := params.ToWithUpgradesJSON(storedcfg).MarshalJSON()
 			newData, _ := params.ToWithUpgradesJSON(newcfg).MarshalJSON()
 			log.Error("found mismatch between config on database vs. new config", "storedConfig", string(storedData), "newConfig", string(newData), "err", compatErr)

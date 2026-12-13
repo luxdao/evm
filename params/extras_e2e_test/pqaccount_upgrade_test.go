@@ -63,14 +63,3 @@ func TestPQAccountScheduleVerify(t *testing.T) {
 
 // The timelocks freeze at the earlier of the first pqbind activation and the
 // account fork, including a schedule that sets timelocks and no times.
-func TestPQTimelockFreezeTime(t *testing.T) {
-	freeze := func(body string) *uint64 {
-		var up extras.UpgradeConfig
-		require.NoError(t, json.Unmarshal([]byte(body), &up))
-		return (&extras.ChainConfig{UpgradeConfig: up}).PQTimelockFreeze()
-	}
-	require.EqualValues(t, 100, *freeze(`{"precompileUpgrades":[{"pqbindConfig":{"blockTimestamp":100}}],"pqAccount":{"accountTime":300,"bindTimelock":60,"recoveryTimelock":60}}`), "precompile first")
-	require.EqualValues(t, 50, *freeze(`{"precompileUpgrades":[{"pqbindConfig":{"blockTimestamp":100}}],"pqAccount":{"accountTime":50,"bindTimelock":60,"recoveryTimelock":60}}`), "account fork first")
-	require.EqualValues(t, 100, *freeze(`{"precompileUpgrades":[{"pqbindConfig":{"blockTimestamp":100}}],"pqAccount":{"bindTimelock":60,"recoveryTimelock":60}}`), "timelocks only")
-	require.Nil(t, freeze(`{"pqAccount":{"bindTimelock":60,"recoveryTimelock":60}}`), "nothing scheduled, nothing frozen")
-}

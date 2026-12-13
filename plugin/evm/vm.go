@@ -786,6 +786,10 @@ func parseGenesis(ctx context.Context, genesisBytes []byte, upgradeBytes []byte,
 				}
 			}
 
+			if pqScheduleSet(g.Config) {
+				return nil, errors.New("a database replay genesis cannot carry a PQ account schedule")
+			}
+
 			// Note: Database replay fields are not present in our ChainConfig
 			// These would need to be added if database replay functionality is needed
 
@@ -1014,16 +1018,8 @@ func parseGenesis(ctx context.Context, genesisBytes []byte, upgradeBytes []byte,
 			g.Config.PQRecoveryTimelock = pq.RecoveryTimelock
 		}
 	}
-	// A schedule carried only by the genesis config is verified like one from upgrade.json.
-	if gc := g.Config; configExtra.UpgradeConfig.PQAccount == nil &&
-		(gc.PQAccountTime != nil || gc.PQLegacyCutoffTime != nil || gc.PQEcrecoverTime != nil || gc.PQBindTimelock != nil || gc.PQRecoveryTimelock != nil) {
-		configExtra.UpgradeConfig.PQAccount = &extras.PQAccount{AccountTime: gc.PQAccountTime, LegacyCutoffTime: gc.PQLegacyCutoffTime,
-			EcrecoverTime: gc.PQEcrecoverTime, BindTimelock: gc.PQBindTimelock, RecoveryTimelock: gc.PQRecoveryTimelock}
-	}
-	// Whether the schedule came from upgrade.json or the genesis config, the timelocks
-	// freeze with it. The salt (PQInstance) is set from the stored block 0 at chain setup.
-	if freeze := configExtra.PQTimelockFreeze(); freeze != nil || g.Config.PQAccountTime != nil || g.Config.PQBindTimelock != nil {
-		g.Config.PQTimelockTime = freeze
+	if err := applyPQInstance(ctx, g.Config, configExtra); err != nil {
+		return nil, err
 	}
 
 	if configExtra.NetworkUpgradeOverrides != nil {
@@ -2449,4 +2445,29 @@ type warpVerifierAdapter struct {
 // Verify implements warp.Verifier interface
 func (w *warpVerifierAdapter) Verify(ctx context.Context, core *luxwarp.Message, justification []byte) error {
 	return w.backend.Verify(ctx, core, justification)
+}
+
+// pqScheduleSet reports whether the config carries any PQ account field.
+func pqScheduleSet(c *params.ChainConfig) bool {
+	return c.PQAccountTime != nil || c.PQLegacyCutoffTime != nil || c.PQEcrecoverTime != nil ||
+		c.PQBindTimelock != nil || c.PQRecoveryTimelock != nil
+}
+
+// applyPQInstance makes the PQ schedule one value whichever file carried it: a schedule
+// given only in the genesis config is mirrored into the upgrade config so it is verified
+// like one from upgrade.json. The binding salt is the blockchain id, which every node
+// derives identically from the chain's creation; the precompile copies it into state
+// when it activates, so an activation without it is refused here, at start.
+func applyPQInstance(ctx context.Context, c *params.ChainConfig, configExtra *extras.ChainConfig) error {
+	if configExtra.UpgradeConfig.PQAccount == nil && pqScheduleSet(c) {
+		configExtra.UpgradeConfig.PQAccount = &extras.PQAccount{AccountTime: c.PQAccountTime, LegacyCutoffTime: c.PQLegacyCutoffTime,
+			EcrecoverTime: c.PQEcrecoverTime, BindTimelock: c.PQBindTimelock, RecoveryTimelock: c.PQRecoveryTimelock}
+	}
+	if rt := runtime.FromContext(ctx); rt != nil && rt.ChainID != ids.Empty {
+		c.PQInstance = common.Hash(rt.ChainID)
+	}
+	if configExtra.PQBindScheduled() && c.PQInstance == (common.Hash{}) {
+		return errors.New("the binding precompile is scheduled but the blockchain id is unknown")
+	}
+	return nil
 }
