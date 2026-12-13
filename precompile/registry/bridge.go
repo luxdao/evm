@@ -13,6 +13,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/luxfi/geth/core/pqbind"
 	"math/big"
 
 	"github.com/holiman/uint256"
@@ -459,6 +460,16 @@ func (s *stateDBBridge) GetCodeSize(addr common.Address) int {
 	return -1
 }
 
+// GetCode forwards the account's code so the binding precompile can refuse an
+// account that has any. A host that cannot report code answers with one byte, so
+// the binding fails closed rather than binding an account it cannot inspect.
+func (s *stateDBBridge) GetCode(addr common.Address) []byte {
+	if c, ok := s.internal.(interface{ GetCode(common.Address) []byte }); ok {
+		return c.GetCode(addr)
+	}
+	return []byte{0}
+}
+
 func (s *stateDBBridge) GetPredicateStorageSlots(addr common.Address, index int) ([]byte, bool) {
 	return s.internal.GetPredicateStorageSlots(addr, index)
 }
@@ -504,13 +515,18 @@ type extChainConfigBridge struct {
 }
 
 // PQParams forwards the binding precompile's capability when the host provides it.
-func (c *extChainConfigBridge) PQParams() (*big.Int, *uint64, *uint64) {
-	if p, ok := c.internal.(interface {
-		PQParams() (*big.Int, *uint64, *uint64)
-	}); ok {
+func (c *extChainConfigBridge) PQTimelocks() (*uint64, *uint64) {
+	if p, ok := c.internal.(interface{ PQTimelocks() (*uint64, *uint64) }); ok {
+		return p.PQTimelocks()
+	}
+	return nil, nil
+}
+
+func (c *extChainConfigBridge) PQParams() pqbind.Params {
+	if p, ok := c.internal.(interface{ PQParams() pqbind.Params }); ok {
 		return p.PQParams()
 	}
-	return nil, nil, nil
+	return pqbind.Params{}
 }
 
 func (c *extChainConfigBridge) IsDurango(time uint64) bool {

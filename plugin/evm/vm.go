@@ -1009,8 +1009,10 @@ func parseGenesis(ctx context.Context, genesisBytes []byte, upgradeBytes []byte,
 		if pq := upgradeConfig.PQAccount; pq != nil {
 			g.Config.PQAccountTime = pq.AccountTime
 			g.Config.PQLegacyCutoffTime = pq.LegacyCutoffTime
+			g.Config.PQEcrecoverTime = pq.EcrecoverTime
 			g.Config.PQBindTimelock = pq.BindTimelock
 			g.Config.PQRecoveryTimelock = pq.RecoveryTimelock
+			g.Config.PQInstance = g.ToBlock().Hash()
 		}
 	}
 

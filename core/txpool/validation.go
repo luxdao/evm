@@ -274,7 +274,7 @@ func ValidateTransactionWithState(tx *types.Transaction, signer types.Signer, op
 		if err := pqbind.Check(opts.State, pqbind.Rules{
 			PQAccount:    opts.Config.IsPQAccount(opts.Head.Time),
 			LegacyCutoff: opts.Config.IsPQLegacyCutoff(opts.Head.Time),
-		}, opts.Head.Number.Uint64()+1, pqbind.Tx{
+		}, opts.Head.Time, pqbind.Tx{
 			From: from, PQKeyHash: tx.PQKeyHash(), To: tx.To(), Value: tx.Value(),
 			DataLen: len(tx.Data()), Authorities: tx.SetCodeAuthorities(),
 		}); err != nil {

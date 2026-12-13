@@ -2162,7 +2162,7 @@ func (pool *LegacyPool) evictPQRefused() {
 		if err != nil {
 			return true
 		}
-		return pqbind.Check(pool.currentState, rules, head.Number.Uint64()+1, pqbind.Tx{
+		return pqbind.Check(pool.currentState, rules, head.Time, pqbind.Tx{
 			From: from, PQKeyHash: tx.PQKeyHash(), To: tx.To(), Value: tx.Value(),
 			DataLen: len(tx.Data()), Authorities: tx.SetCodeAuthorities(),
 		}) != nil

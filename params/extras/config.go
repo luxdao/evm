@@ -6,6 +6,7 @@ package extras
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"math/big"
 	"time"
@@ -15,6 +16,7 @@ import (
 	"github.com/luxfi/evm/precompile/precompileconfig"
 	"github.com/luxfi/evm/utils"
 	"github.com/luxfi/geth/common"
+	"github.com/luxfi/geth/core/pqbind"
 	ethparams "github.com/luxfi/geth/params"
 	"github.com/luxfi/upgrade"
 )
@@ -152,12 +154,82 @@ type UpgradeConfig struct {
 }
 
 // PQAccount carries the migration switches that the geth chain config reads.
-// Times are block timestamps; timelocks are block counts.
+// Times and timelocks are in seconds of block time.
 type PQAccount struct {
 	AccountTime      *uint64 `json:"accountTime,omitempty"`      // 0x43 txs + bound accounts must use ML-DSA
 	LegacyCutoffTime *uint64 `json:"legacyCutoffTime,omitempty"` // unbound classical accounts restricted
-	BindTimelock     *uint64 `json:"bindTimelock,omitempty"`     // blocks before a binding is enforced
-	RecoveryTimelock *uint64 `json:"recoveryTimelock,omitempty"` // blocks before a recovery takes effect
+	EcrecoverTime    *uint64 `json:"ecrecoverTime,omitempty"`    // ecrecover returns empty for bound accounts
+	BindTimelock     *uint64 `json:"bindTimelock,omitempty"`     // seconds before a binding is enforced
+	RecoveryTimelock *uint64 `json:"recoveryTimelock,omitempty"` // seconds before a key change takes effect
+}
+
+// pqbindKey is the config key of the binding precompile.
+const pqbindKey = "pqbindConfig"
+
+// Verify refuses a schedule that would leave accounts stranded or a switch inert:
+// timelocks at least pqbind.MinTimelock whenever any time is set, the cutoff and
+// the ecrecover switch no earlier than the account fork, and the binding
+// precompile active by the time the first of them fires.
+func (p *PQAccount) Verify(c *ChainConfig) error {
+	if p == nil || (p.AccountTime == nil && p.LegacyCutoffTime == nil && p.EcrecoverTime == nil) {
+		return nil
+	}
+	if !p.timelocksValid() {
+		return fmt.Errorf("pqAccount: bindTimelock and recoveryTimelock must be set and at least %d seconds", pqbind.MinTimelock)
+	}
+	if p.AccountTime == nil {
+		return errors.New("pqAccount: legacyCutoffTime and ecrecoverTime need accountTime")
+	}
+	for name, t := range map[string]*uint64{"legacyCutoffTime": p.LegacyCutoffTime, "ecrecoverTime": p.EcrecoverTime} {
+		if t != nil && *t < *p.AccountTime {
+			return fmt.Errorf("pqAccount: %s precedes accountTime", name)
+		}
+	}
+	active := c.pqbindActiveFrom()
+	if active == nil {
+		return errors.New("pqAccount: the pqbindConfig precompile is not scheduled")
+	}
+	if *active > *p.AccountTime {
+		return errors.New("pqAccount: pqbindConfig must be active no later than accountTime")
+	}
+	return nil
+}
+
+func (p *PQAccount) timelocksValid() bool {
+	ok := func(t *uint64) bool { return t != nil && *t >= pqbind.MinTimelock }
+	return ok(p.BindTimelock) && ok(p.RecoveryTimelock)
+}
+
+// PQAccount returns the migration schedule, or nil when none is set.
+func (c *ChainConfig) PQAccount() *PQAccount { return c.UpgradeConfig.PQAccount }
+
+// PQTimelocks lets the binding precompile validate its timelocks against the
+// scheduled config when it is activated.
+func (c *ChainConfig) PQTimelocks() (bind, recovery *uint64) {
+	if p := c.UpgradeConfig.PQAccount; p != nil {
+		return p.BindTimelock, p.RecoveryTimelock
+	}
+	return nil, nil
+}
+
+// pqbindActiveFrom is the earliest enabled activation of the binding precompile.
+func (c *ChainConfig) pqbindActiveFrom() *uint64 {
+	var first *uint64
+	note := func(cfg precompileconfig.Config) {
+		if cfg == nil || cfg.Key() != pqbindKey || cfg.IsDisabled() {
+			return
+		}
+		if ts := cfg.Timestamp(); ts != nil && (first == nil || *ts < *first) {
+			first = ts
+		}
+	}
+	for _, cfg := range c.GenesisPrecompiles {
+		note(cfg)
+	}
+	for _, u := range c.PrecompileUpgrades {
+		note(u.Config)
+	}
+	return first
 }
 
 // LuxContext provides Lux specific context directly into the EVM.
@@ -503,6 +575,9 @@ func (c *ChainConfig) Verify() error {
 	// Verify the precompile upgrades are internally consistent given the existing chainConfig.
 	if err := c.verifyPrecompileUpgrades(); err != nil {
 		return fmt.Errorf("invalid precompile upgrades: %w", err)
+	}
+	if err := c.UpgradeConfig.PQAccount.Verify(c); err != nil {
+		return err
 	}
 	// Verify the state upgrades are internally consistent given the existing chainConfig.
 	if err := c.verifyStateUpgrades(); err != nil {

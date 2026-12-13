@@ -54,7 +54,7 @@ func (e *pqEnv) apply(t *testing.T, msg *Message, block uint64) (*ExecutionResul
 	bc := vm.BlockContext{
 		CanTransfer: CanTransfer, Transfer: Transfer,
 		GetHash:     func(uint64) common.Hash { return common.Hash{} },
-		BlockNumber: new(big.Int).SetUint64(block), Time: 1, Difficulty: new(big.Int),
+		BlockNumber: new(big.Int).SetUint64(block), Time: block, Difficulty: new(big.Int),
 		GasLimit: 30_000_000, BaseFee: new(big.Int),
 	}
 	evm := vm.NewEVM(bc, e.db, e.cfg, vm.Config{NoBaseFee: true})
