@@ -27,13 +27,13 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// GenesisClaim (hanzoai/contracts genesis-v1.16 b72fe28) behaviour on the real host: a leaf above
+// GenesisClaim (hanzoai/contracts genesis-v1.16 d1809ac) behaviour on the real host: a leaf above
 // the day's remainder goes pending and executes after the delay, a Guardian pause blocks execution,
 // and a signer rotation invalidates pending claims. The contract is compiled from that source with
 // the test's own Timelock (an account), signer and Guardian, since the state file's immutables name
 // the production Timelock; the state-file code itself is covered by TestPoAIHost_GenesisClaimFund.
 
-//go:embed testdata/genesisclaim-src-b72fe28.hex
+//go:embed testdata/genesisclaim-src-d1809ac.hex
 var genesisClaimSrcHex string
 
 type gcWorld struct {
@@ -136,13 +136,13 @@ func (w *gcWorld) attest(by *ecdsa.PrivateKey, i int, recipient common.Address, 
 	return sig
 }
 
-func (w *gcWorld) guardianPause() []byte {
+func (w *gcWorld) guardianPause(nonce int64) []byte {
 	b32, _ := abi.NewType("bytes32", "", nil)
 	u256, _ := abi.NewType("uint256", "", nil)
 	addrTy, _ := abi.NewType("address", "", nil)
 	u8, _ := abi.NewType("uint8", "", nil)
 	enc, err := abi.Arguments{{Type: b32}, {Type: u256}, {Type: addrTy}, {Type: addrTy}, {Type: u256}, {Type: u8}, {Type: b32}}.Pack(
-		[32]byte(crypto.Keccak256([]byte("lux.guardian.v1"))), new(big.Int).SetUint64(poaiChain), w.guardian, w.gc, big.NewInt(0), uint8(2),
+		[32]byte(crypto.Keccak256([]byte("lux.guardian.v1"))), new(big.Int).SetUint64(poaiChain), w.guardian, w.gc, big.NewInt(nonce), uint8(2),
 		[32]byte(crypto.Keccak256(nil)))
 	require.NoError(w.t, err)
 	d := crypto.Keccak256(enc)
@@ -296,18 +296,59 @@ func TestGenesisClaimHost_PendingExecutesAfterDelay(t *testing.T) {
 	require.Equal(t, uint64(1), w.word(bc, "claimed(bytes32)", w.keys[1]).Uint64())
 }
 
-func TestGenesisClaimHost_GuardianPauseBlocksExecution(t *testing.T) {
+// A stolen IAM signer files a large claim at F. The Guardian pauses an hour later: the pending claim's whole
+// delay restarts at the pause, so nothing pays at F+14d, and it pays once pauseStart+14d has passed.
+func TestGenesisClaimHost_GuardianPauseRestartsPendingDelay(t *testing.T) {
 	w := newGCWorld(t)
 	dl := poaiT0 + 365*uint64(gcDay)
 	steps := append(w.setup(), []gcStep{
-		{"large claim goes pending", w.senderK, &w.gc, w.claim(2, w.holders[2], w.signer, dl), 0, true},
-		{"guardian pauses at +12d", w.senderK, &w.gc, w.guardianPause(), 12 * gcDay, true},
-		{"execution blocked by the pause once ready", w.holders[2], &w.gc, w.execPending(2), 2*gcDay + 1, false},
-		{"new claims blocked too", w.senderK, &w.gc, w.claim(3, w.holders[3], w.signer, dl), 0, false},
-		{"executes after the pause lapses", w.holders[2], &w.gc, w.execPending(2), 6 * gcDay, true},
+		{"stolen signer files a large claim (F)", w.senderK, &w.gc, w.claim(2, w.holders[2], w.signer, dl), 0, true},
+		{"guardian pauses at F+1h", w.senderK, &w.gc, w.guardianPause(0), 3600, true},
+		{"claims blocked while paused", w.senderK, &w.gc, w.claim(3, w.holders[3], w.signer, dl), 0, false},
+		{"execution blocked while paused", w.holders[2], &w.gc, w.execPending(2), gcDay, false},
+		{"nothing pays at F+14d: the pause lapsed, the restarted delay has not", w.holders[2], &w.gc, w.execPending(2), 14*gcDay - 3600 - gcDay - 40, false},
+		{"pays at F+14d+1h", w.holders[2], &w.gc, w.execPending(2), 3600, true},
 	}...)
 	_, bc := w.run(steps)
 	require.Equal(t, new(big.Int).Mul(big.NewInt(50), big.NewInt(1e18)), w.word(bc, "paid()"))
+	require.Zero(t, w.word(bc, "reserved()").Sign())
+}
+
+// unpause lifts the pause and nothing else: pauseStart (the restart of every earlier pending claim) and the
+// guardian's cooldown both stand, so a lifted pause cannot be followed by a second one before nextPauseAt.
+func TestGenesisClaimHost_UnpauseLeavesCooldownAndRestart(t *testing.T) {
+	w := newGCWorld(t)
+	dl := poaiT0 + 365*uint64(gcDay)
+	steps := append(w.setup(), []gcStep{
+		{"large claim goes pending (F)", w.senderK, &w.gc, w.claim(1, w.holders[1], w.signer, dl), 0, true},
+		{"guardian pauses at F+1h", w.senderK, &w.gc, w.guardianPause(0), 3600, true},
+		{"timelock unpauses", w.timelock, &w.gc, w.call("unpause()", nil), 60, true},
+		{"claims flow again", w.senderK, &w.gc, w.claim(0, w.holders[0], w.signer, dl), 0, true},
+		{"second pause refused inside the cooldown", w.senderK, &w.gc, w.guardianPause(1), 3600, false},
+		{"pending claim still waits for the restarted delay", w.holders[1], &w.gc, w.execPending(1), 14*gcDay - 2*3600 - 100, false},
+		{"pays at pauseStart+14d", w.holders[1], &w.gc, w.execPending(1), 3600, true},
+	}...)
+	_, bc := w.run(steps)
+	pauseStart, nextPauseAt := w.word(bc, "pauseStart()"), w.word(bc, "nextPauseAt()")
+	require.Equal(t, new(big.Int).Add(pauseStart, big.NewInt(14*gcDay)), nextPauseAt, "cooldown runs from the original expiry, not the unpause")
+	require.Equal(t, new(big.Int).Mul(big.NewInt(105), big.NewInt(1e18)), w.word(bc, "paid()"))
+}
+
+// Lowering the daily limit below what has already paid today must not revert claims (the subtraction
+// saturates): a claim that no longer fits goes pending instead.
+func TestGenesisClaimHost_LoweredDailyLimitSendsClaimsPending(t *testing.T) {
+	w := newGCWorld(t)
+	dl := poaiT0 + 365*uint64(gcDay)
+	e18 := func(n int64) *big.Int { return new(big.Int).Mul(big.NewInt(n), big.NewInt(1e18)) }
+	steps := append(w.setup(), []gcStep{
+		{"5 AI fits the 10 AI limit and pays", w.senderK, &w.gc, w.claim(0, w.holders[0], w.signer, dl), 0, true},
+		{"timelock lowers the limit to 3 AI, under what paid today", w.timelock, &w.gc, w.call("setDailyLimit(uint256)", []abi.Type{mustU256Ty()}, e18(3)), 0, true},
+		{"a claim after the drop goes pending, no underflow", w.senderK, &w.gc, w.claim(1, w.holders[1], w.signer, dl), 0, true},
+	}...)
+	_, bc := w.run(steps)
+	require.Equal(t, e18(5), w.word(bc, "paid()"), "only the first claim paid")
+	require.Equal(t, e18(100), w.word(bc, "reserved()"), "the second is reserved and waits")
+	require.Equal(t, e18(3), w.word(bc, "dailyLimit()"))
 }
 
 func TestGenesisClaimHost_SignerRotationInvalidatesPending(t *testing.T) {

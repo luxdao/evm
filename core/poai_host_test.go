@@ -577,7 +577,7 @@ var (
 	//go:embed testdata/genesisclaim-36964.hex
 	genesisClaim36964 string
 
-	// Storage of the v1.16.4 GenesisClaim (pendingDelay, dailyLimit, signer) for 36962 and 36964;
+	// Storage of the d1809ac GenesisClaim (pendingDelay, dailyLimit, signer) for 36962 and 36964;
 	// 36963 still carries the earlier layout (signer in slot 2) until its state file lands.
 	//go:embed testdata/genesisclaim-storage-36962.json
 	genesisClaimStorage36962 string
