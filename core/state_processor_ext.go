@@ -79,7 +79,7 @@ func ApplyPrecompileActivations(c *params.ChainConfig, parentTimestamp *uint64, 
 			_ = statedb.SetCode(module.Address, []byte{0x1}, tracing.CodeChangeUnspecified)
 			extstatedb := extstate.New(statedb)
 			adapter := extstate.NewPrecompileAdapter(extstatedb)
-			if err := module.Configure(params.GetExtra(c), activatingConfig, adapter, blockContext); err != nil {
+			if err := module.Configure(&chainConfigAdapter{config: c}, activatingConfig, adapter, blockContext); err != nil {
 				return fmt.Errorf("could not configure precompile, name: %s, reason: %w", module.ConfigKey, err)
 			}
 		}

@@ -329,6 +329,12 @@ func SetupGenesisBlock(
 	if skipChainConfigCheckCompatible {
 		log.Info("skipping verifying activated network upgrades on chain config")
 	} else {
+		// CheckCompatible stops at its first conflict, so the PQ schedule is checked on its
+		// own: a changed PQ fork time is fatal whatever else differs.
+		if pqErr := storedcfg.CheckPQCompatible(newcfg, timestamp); pqErr != nil {
+			log.Error("PQ account schedule differs from the stored chain config", "err", pqErr)
+			return newcfg, stored, pqErr
+		}
 		compatErr := storedcfg.CheckCompatible(newcfg, height, timestamp)
 		if compatErr != nil && ((height != 0 && compatErr.RewindToBlock != 0) || (timestamp != 0 && compatErr.RewindToTime != 0)) {
 			storedData, _ := params.ToWithUpgradesJSON(storedcfg).MarshalJSON()

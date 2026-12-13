@@ -39,6 +39,7 @@ import (
 	"github.com/luxfi/evm/plugin/evm/vmerrors"
 	"github.com/luxfi/evm/precompile/contracts/txallowlist"
 	"github.com/luxfi/geth/common"
+	"github.com/luxfi/geth/core/pqbind"
 	"github.com/luxfi/geth/core/types"
 	"github.com/luxfi/geth/core/vm"
 	ethparams "github.com/luxfi/geth/params"
@@ -87,6 +88,11 @@ func ValidateTransaction(tx *types.Transaction, head *types.Header, signer types
 	if tx.Type() == types.MLDSATxType {
 		if !opts.AcceptMLDSA {
 			return fmt.Errorf("%w: tx type 0x%02x (MLDSA) not supported by this pool",
+				core.ErrTxTypeNotSupported, tx.Type())
+		}
+	} else if tx.Type() == types.PQAccountTxType {
+		if !opts.Config.IsPQAccount(head.Time) {
+			return fmt.Errorf("%w: tx type 0x%02x (PQAccount) before its fork",
 				core.ErrTxTypeNotSupported, tx.Type())
 		}
 	} else if opts.Accept&(1<<tx.Type()) == 0 {
@@ -147,6 +153,9 @@ func ValidateTransaction(tx *types.Transaction, head *types.Header, signer types
 	intrGas, err := core.IntrinsicGas(tx.Data(), tx.AccessList(), tx.To() == nil, opts.Config.Rules(head.Number, params.IsMergeTODO, head.Time))
 	if err != nil {
 		return err
+	}
+	if tx.Type() == types.PQAccountTxType {
+		intrGas += pqbind.TxGas
 	}
 	if txGas := tx.Gas(); txGas < intrGas {
 		return fmt.Errorf("%w: address %v tx gas (%v), minimum needed %v", core.ErrIntrinsicGas, from.Hex(), txGas, intrGas)
@@ -215,6 +224,11 @@ func validateBlobSidecar(hashes []common.Hash, sidecar *types.BlobTxSidecar) err
 type ValidationOptionsWithState struct {
 	State *state.StateDB // State database to check nonces and balances against
 
+	// Config and Head let the pool apply the same account-binding rules the state
+	// transition applies to the next block.
+	Config *params.ChainConfig
+	Head   *types.Header
+
 	// FirstNonceGap is an optional callback to retrieve the first nonce gap in
 	// the list of pooled transactions of a specific account. If this method is
 	// set, nonce gaps will be checked and forbidden. If this method is not set,
@@ -254,6 +268,18 @@ func ValidateTransactionWithState(tx *types.Transaction, signer types.Signer, op
 	// Drop the transaction if the gas fee cap is below the pool's minimum fee
 	if opts.MinimumFee != nil && tx.GasFeeCapIntCmp(opts.MinimumFee) < 0 {
 		return fmt.Errorf("%w: address %s have gas fee cap (%d) < pool minimum fee cap (%d)", ErrUnderpriced, from.Hex(), tx.GasFeeCap(), opts.MinimumFee)
+	}
+
+	if opts.Config != nil && opts.Head != nil {
+		if err := pqbind.Check(opts.State, pqbind.Rules{
+			PQAccount:    opts.Config.IsPQAccount(opts.Head.Time),
+			LegacyCutoff: opts.Config.IsPQLegacyCutoff(opts.Head.Time),
+		}, opts.Head.Time, pqbind.Tx{
+			From: from, PQKeyHash: tx.PQKeyHash(), To: tx.To(), Value: tx.Value(),
+			DataLen: len(tx.Data()), Authorities: tx.SetCodeAuthorities(),
+		}); err != nil {
+			return fmt.Errorf("%w: address %s", err, from.Hex())
+		}
 	}
 
 	next := opts.State.GetNonce(from)

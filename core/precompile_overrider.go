@@ -5,6 +5,7 @@ package core
 
 import (
 	"context"
+	"github.com/luxfi/geth/core/pqbind"
 	"math/big"
 
 	"github.com/holiman/uint256"
@@ -297,6 +298,11 @@ func (s *stateDBAdapter) SetNonce(addr common.Address, nonce uint64) {
 	s.stateDB.SetNonce(addr, nonce, tracing.NonceChangeUnspecified)
 }
 
+// GetCode lets the binding precompile refuse an account that carries code.
+func (s *stateDBAdapter) GetCode(addr common.Address) []byte {
+	return s.stateDB.GetCode(addr)
+}
+
 func (s *stateDBAdapter) GetNonce(addr common.Address) uint64 {
 	return s.stateDB.GetNonce(addr)
 }
@@ -396,6 +402,12 @@ func (c *chainConfigAdapter) GetFeeConfig() commontype.FeeConfig {
 func (c *chainConfigAdapter) AllowedFeeRecipients() bool {
 	extra := params.GetExtra(c.config)
 	return extra.AllowFeeRecipients
+}
+
+// PQParams hands the binding precompile its chain identity and timelocks.
+func (c *chainConfigAdapter) PQParams() pqbind.Params {
+	return pqbind.Params{ChainID: c.config.ChainID, Instance: c.config.PQInstance,
+		BindTimelock: c.config.PQBindTimelock, RecoveryTimelock: c.config.PQRecoveryTimelock}
 }
 
 func (c *chainConfigAdapter) IsDurango(time uint64) bool {

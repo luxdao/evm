@@ -445,7 +445,7 @@ func (vm *VM) Initialize(ctx context.Context, init block.Init) error {
 	if len(upgradeBytes) > 0 {
 		debugLog("upgradeBytes content: %s", string(upgradeBytes))
 	}
-	g, err := parseGenesis(vm.ctx, genesisBytes, upgradeBytes, vm.config.AirdropFile, vm.config.GenesisAllocFile)
+	g, err := parseGenesis(vm.ctx, vm.chainID(), genesisBytes, upgradeBytes, vm.config.AirdropFile, vm.config.GenesisAllocFile)
 	if err != nil {
 		debugLog("parseGenesis failed: %v", err)
 		return err
@@ -763,7 +763,7 @@ func isNothingToImportError(err error, curHead uint64) bool {
 	return strings.Contains(m, "no blocks imported") || strings.Contains(m, "no blocks found in file")
 }
 
-func parseGenesis(ctx context.Context, genesisBytes []byte, upgradeBytes []byte, airdropFile string, genesisAllocFile string) (*core.Genesis, error) {
+func parseGenesis(ctx context.Context, chainID ids.ID, genesisBytes []byte, upgradeBytes []byte, airdropFile string, genesisAllocFile string) (*core.Genesis, error) {
 	// First check if this is a database replay genesis
 	var genesisMap map[string]interface{}
 	if err := json.Unmarshal(genesisBytes, &genesisMap); err == nil {
@@ -784,6 +784,10 @@ func parseGenesis(ctx context.Context, genesisBytes []byte, upgradeBytes []byte,
 				if err := json.Unmarshal(configBytes, g.Config); err != nil {
 					return nil, fmt.Errorf("failed to parse chain config: %w", err)
 				}
+			}
+
+			if pqScheduleSet(g.Config) {
+				return nil, errors.New("a database replay genesis cannot carry a PQ account schedule")
 			}
 
 			// Note: Database replay fields are not present in our ChainConfig
@@ -1006,6 +1010,16 @@ func parseGenesis(ctx context.Context, genesisBytes []byte, upgradeBytes []byte,
 			}
 		}
 		configExtra.UpgradeConfig = upgradeConfig
+		if pq := upgradeConfig.PQAccount; pq != nil {
+			g.Config.PQAccountTime = pq.AccountTime
+			g.Config.PQLegacyCutoffTime = pq.LegacyCutoffTime
+			g.Config.PQEcrecoverTime = pq.EcrecoverTime
+			g.Config.PQBindTimelock = pq.BindTimelock
+			g.Config.PQRecoveryTimelock = pq.RecoveryTimelock
+		}
+	}
+	if err := applyPQInstance(chainID, g.Config, configExtra); err != nil {
+		return nil, err
 	}
 
 	if configExtra.NetworkUpgradeOverrides != nil {
@@ -2431,4 +2445,37 @@ type warpVerifierAdapter struct {
 // Verify implements warp.Verifier interface
 func (w *warpVerifierAdapter) Verify(ctx context.Context, core *luxwarp.Message, justification []byte) error {
 	return w.backend.Verify(ctx, core, justification)
+}
+
+// pqScheduleSet reports whether the config carries any PQ account field.
+func pqScheduleSet(c *params.ChainConfig) bool {
+	return c.PQAccountTime != nil || c.PQLegacyCutoffTime != nil || c.PQEcrecoverTime != nil ||
+		c.PQBindTimelock != nil || c.PQRecoveryTimelock != nil
+}
+
+// applyPQInstance makes the PQ schedule one value whichever file carried it: a schedule
+// given only in the genesis config is mirrored into the upgrade config so it is verified
+// like one from upgrade.json. The binding salt is the blockchain id, which every node
+// derives identically from the chain's creation; the precompile copies it into state
+// when it activates, so an activation without it is refused here, at start.
+func applyPQInstance(chainID ids.ID, c *params.ChainConfig, configExtra *extras.ChainConfig) error {
+	if configExtra.UpgradeConfig.PQAccount == nil && pqScheduleSet(c) {
+		configExtra.UpgradeConfig.PQAccount = &extras.PQAccount{AccountTime: c.PQAccountTime, LegacyCutoffTime: c.PQLegacyCutoffTime,
+			EcrecoverTime: c.PQEcrecoverTime, BindTimelock: c.PQBindTimelock, RecoveryTimelock: c.PQRecoveryTimelock}
+	}
+	if chainID != ids.Empty {
+		c.PQInstance = common.Hash(chainID)
+	}
+	if configExtra.PQBindScheduled() && c.PQInstance == (common.Hash{}) {
+		return errors.New("the binding precompile is scheduled but the blockchain id is unknown")
+	}
+	return nil
+}
+
+// chainID is the blockchain id the VM was created under, or ids.Empty when unknown.
+func (vm *VM) chainID() ids.ID {
+	if vm.runtime == nil {
+		return ids.Empty
+	}
+	return vm.runtime.ChainID
 }

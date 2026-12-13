@@ -45,6 +45,9 @@ func (g *gpuBridge) BatchEcrecover(txs []*types.Transaction) (map[common.Hash]co
 	valid := make([]bool, n)
 
 	for i, tx := range txs {
+		if tx.Type() == types.PQAccountTxType {
+			continue // ML-DSA, not secp256k1: its sender is the declared From, verified on the CPU path
+		}
 		v, r, s := tx.RawSignatureValues()
 		if r == nil || s == nil {
 			continue

@@ -63,6 +63,7 @@ import (
 	"github.com/luxfi/geth/event"
 	"github.com/luxfi/geth/metrics"
 	"github.com/luxfi/geth/triedb"
+	"github.com/luxfi/ids"
 	log "github.com/luxfi/log"
 	"github.com/luxfi/runtime"
 
@@ -449,6 +450,9 @@ func NewBlockChain(
 	// before network upgrades take effect.
 	chainConfig, _, err := SetupGenesisBlock(db, triedb, genesis, lastAcceptedHash, skipChainConfigCheckCompatible)
 	if err != nil {
+		return nil, err
+	}
+	if err := bindPQInstance(chainConfig, chainRuntime); err != nil {
 		return nil, err
 	}
 	log.Info("")
@@ -2861,6 +2865,20 @@ func (bc *BlockChain) repairTxIndexTail(newTail uint64) error {
 	if curr := rawdb.ReadTxIndexTail(bc.db); curr == nil || *curr < newTail {
 		log.Info("Repairing tx index tail", "old", curr, "new", newTail)
 		rawdb.WriteTxIndexTail(bc.db, newTail)
+	}
+	return nil
+}
+
+// bindPQInstance gives a chain config loaded without a genesis file (tools that open an
+// existing database) the blockchain id the binding precompile stores when it activates,
+// and refuses a scheduled precompile that has none: the failure belongs at load, not at
+// the activation block.
+func bindPQInstance(c *params.ChainConfig, rt *runtime.Runtime) error {
+	if c.PQInstance == (common.Hash{}) && rt != nil && rt.ChainID != ids.Empty {
+		c.PQInstance = common.Hash(rt.ChainID)
+	}
+	if c.PQInstance == (common.Hash{}) && params.GetExtra(c).PQBindScheduled() {
+		return errors.New("the binding precompile is scheduled but the blockchain id is unknown")
 	}
 	return nil
 }

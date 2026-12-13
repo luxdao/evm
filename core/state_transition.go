@@ -39,6 +39,7 @@ import (
 	"github.com/luxfi/evm/precompile/contracts/txallowlist"
 	"github.com/luxfi/evm/utils"
 	"github.com/luxfi/geth/common"
+	"github.com/luxfi/geth/core/pqbind"
 	"github.com/luxfi/geth/core/tracing"
 	"github.com/luxfi/geth/core/types"
 	"github.com/luxfi/geth/core/vm"
@@ -208,6 +209,11 @@ type Message struct {
 	// account nonce in state. It also disables checking that the sender is an EOA.
 	// This field will be set to true for operations like RPC eth_call.
 	SkipAccountChecks bool
+
+	// PQKeyHash is the sha256 of the ML-DSA key of a PQAccountTx (zero = classical)
+	// and Authorities the EIP-7702 authorities; both feed pqbind.Check.
+	PQKeyHash   common.Hash
+	Authorities []common.Address
 }
 
 // TransactionToMessage converts a transaction into a Message.
@@ -225,6 +231,8 @@ func TransactionToMessage(tx *types.Transaction, s types.Signer, baseFee *big.In
 		SkipAccountChecks: false,
 		BlobHashes:        tx.BlobHashes(),
 		BlobGasFeeCap:     tx.BlobGasFeeCap(),
+		PQKeyHash:         tx.PQKeyHash(),
+		Authorities:       tx.SetCodeAuthorities(),
 	}
 	// If baseFee provided, set gasPrice to effectiveGasPrice.
 	if baseFee != nil {
@@ -347,6 +355,13 @@ func (st *StateTransition) buyGas() error {
 func (st *StateTransition) preCheck() error {
 	// Only check transactions that are not fake
 	msg := st.msg
+	if msg.SkipAccountChecks && msg.PQKeyHash != (common.Hash{}) {
+		// A simulated 0x43 call is held to the same binding rules as a real one.
+		// A classical simulation (eth_call, estimateGas) stays a sender override.
+		if err := st.checkPQAccount(msg); err != nil {
+			return err
+		}
+	}
 	if !msg.SkipAccountChecks {
 		// Check if state is nil
 		if st.state == nil {
@@ -369,6 +384,10 @@ func (st *StateTransition) preCheck() error {
 		if codeHash != (common.Hash{}) && codeHash != types.EmptyCodeHash {
 			return fmt.Errorf("%w: address %v, codehash: %s", ErrSenderNoEOA,
 				msg.From.Hex(), codeHash)
+		}
+
+		if err := st.checkPQAccount(msg); err != nil {
+			return err
 		}
 
 		// Check that the sender is on the tx allow list if enabled
@@ -499,6 +518,9 @@ func (st *StateTransition) TransitionDb() (*ExecutionResult, error) {
 	if err != nil {
 		return nil, err
 	}
+	if msg.PQKeyHash != (common.Hash{}) {
+		gas += pqbind.TxGas
+	}
 	if st.gasRemaining < gas {
 		return nil, fmt.Errorf("%w: have %d, want %d", ErrIntrinsicGas, st.gasRemaining, gas)
 	}
@@ -585,4 +607,20 @@ func (st *StateTransition) gasUsed() uint64 {
 // blobGasUsed returns the amount of blob gas used by the message.
 func (st *StateTransition) blobGasUsed() uint64 {
 	return uint64(len(st.msg.BlobHashes) * ethparams.BlobTxBlobGasPerBlob)
+}
+
+// checkPQAccount applies the binding rules to msg: a bound account transacts only
+// with its ML-DSA key.
+func (st *StateTransition) checkPQAccount(msg *Message) error {
+	cfg := st.evm.ChainConfig()
+	if err := pqbind.Check(st.state, pqbind.Rules{
+		PQAccount:    cfg.IsPQAccount(st.evm.Context.Time),
+		LegacyCutoff: cfg.IsPQLegacyCutoff(st.evm.Context.Time),
+	}, st.evm.Context.Time, pqbind.Tx{
+		From: msg.From, PQKeyHash: msg.PQKeyHash, To: msg.To, Value: msg.Value,
+		DataLen: len(msg.Data), Authorities: msg.Authorities,
+	}); err != nil {
+		return fmt.Errorf("%w: address %v", err, msg.From.Hex())
+	}
+	return nil
 }
