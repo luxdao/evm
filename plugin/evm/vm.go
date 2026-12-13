@@ -1014,11 +1014,16 @@ func parseGenesis(ctx context.Context, genesisBytes []byte, upgradeBytes []byte,
 			g.Config.PQRecoveryTimelock = pq.RecoveryTimelock
 		}
 	}
-	// Whether the schedule came from upgrade.json or the genesis config, the binding
-	// signatures are salted with the genesis hash and the timelocks freeze with it.
+	// A schedule carried only by the genesis config is verified like one from upgrade.json.
+	if gc := g.Config; configExtra.UpgradeConfig.PQAccount == nil &&
+		(gc.PQAccountTime != nil || gc.PQLegacyCutoffTime != nil || gc.PQEcrecoverTime != nil || gc.PQBindTimelock != nil || gc.PQRecoveryTimelock != nil) {
+		configExtra.UpgradeConfig.PQAccount = &extras.PQAccount{AccountTime: gc.PQAccountTime, LegacyCutoffTime: gc.PQLegacyCutoffTime,
+			EcrecoverTime: gc.PQEcrecoverTime, BindTimelock: gc.PQBindTimelock, RecoveryTimelock: gc.PQRecoveryTimelock}
+	}
+	// Whether the schedule came from upgrade.json or the genesis config, the timelocks
+	// freeze with it. The salt (PQInstance) is set from the stored block 0 at chain setup.
 	if freeze := configExtra.PQTimelockFreeze(); freeze != nil || g.Config.PQAccountTime != nil || g.Config.PQBindTimelock != nil {
 		g.Config.PQTimelockTime = freeze
-		g.Config.PQInstance = g.ToBlock().Hash()
 	}
 
 	if configExtra.NetworkUpgradeOverrides != nil {
