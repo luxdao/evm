@@ -116,3 +116,25 @@ func TestFilterRoutesPQAccountTxToThePool(t *testing.T) {
 		t.Fatal("0x43 never reaches the pool: the subpool router filters it out")
 	}
 }
+
+func TestPoolEvictsClassicalTxWhenBindingActivates(t *testing.T) {
+	cfg := params.Copy(params.TestChainConfig)
+	zero := uint64(0)
+	cfg.PQAccountTime = &zero
+	p, k := setupPoolWithConfig(cfg)
+	defer func() { _ = p.Close() }()
+	from := common.Address(crypto.PubkeyToAddress(k.PublicKey))
+	testAddBalance(p, from, big.NewInt(1e18))
+	tx := dynamicFeeTx(0, 100000, big.NewInt(1e12), big.NewInt(1), k)
+	if err := p.addRemoteSync(tx); err != nil {
+		t.Fatal(err)
+	}
+	p.mu.Lock()
+	p.currentState.SetCode(pqbind.Address, []byte{1}, tracing.CodeChangeUnspecified)
+	pqbind.Write(p.currentState, from, pqbind.Binding{PubKeyHash: common.Hash{1}, ActiveFrom: 0, Nonce: 1})
+	p.demoteUnexecutables()
+	p.mu.Unlock()
+	if p.Has(tx.Hash()) {
+		t.Fatal("clause: a pooled classical tx must be evicted once its sender's binding is active")
+	}
+}

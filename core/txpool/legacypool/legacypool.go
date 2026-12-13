@@ -30,6 +30,7 @@ package legacypool
 
 import (
 	"errors"
+	"github.com/luxfi/geth/core/pqbind"
 	"math"
 	"math/big"
 	"sort"
@@ -1766,6 +1767,7 @@ func (pool *LegacyPool) truncateQueue() {
 // is always explicitly triggered by SetBaseFee and it would be unnecessary and wasteful
 // to trigger a re-heap is this function
 func (pool *LegacyPool) demoteUnexecutables() {
+	pool.evictPQRefused()
 	// Iterate over all accounts and demote any non-executable transactions
 	gasLimit := pool.currentHead.Load().GasLimit
 	for addr, list := range pool.pending {
@@ -2145,4 +2147,31 @@ func (t *lookup) RemotesBelowTip(threshold *big.Int) types.Transactions {
 // numSlots calculates the number of slots needed for a single transaction.
 func numSlots(tx *types.Transaction) int {
 	return int((tx.Size() + txSlotSize - 1) / txSlotSize)
+}
+
+// evictPQRefused drops pooled transactions the next block would refuse under the
+// PQ account rules, e.g. a classical tx whose sender's binding just became active.
+func (pool *LegacyPool) evictPQRefused() {
+	head := pool.currentHead.Load()
+	if pool.chainconfig == nil || head == nil || !pool.chainconfig.IsPQAccount(head.Time) {
+		return
+	}
+	rules := pqbind.Rules{PQAccount: true, LegacyCutoff: pool.chainconfig.IsPQLegacyCutoff(head.Time)}
+	refused := func(tx *types.Transaction) bool {
+		from, err := types.Sender(pool.signer, tx)
+		if err != nil {
+			return true
+		}
+		return pqbind.Check(pool.currentState, rules, head.Number.Uint64()+1, pqbind.Tx{
+			From: from, PQKeyHash: tx.PQKeyHash(), To: tx.To(), Value: tx.Value(),
+			DataLen: len(tx.Data()), Authorities: tx.SetCodeAuthorities(),
+		}) != nil
+	}
+	for _, set := range []map[common.Address]*list{pool.pending, pool.queue} {
+		for _, l := range set {
+			for _, tx := range l.txs.Filter(refused) {
+				pool.all.Remove(tx.Hash())
+			}
+		}
+	}
 }

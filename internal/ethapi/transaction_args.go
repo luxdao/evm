@@ -71,6 +71,10 @@ type TransactionArgs struct {
 	Data  *hexutil.Bytes `json:"data"`
 	Input *hexutil.Bytes `json:"input"`
 
+	// PQPublicKey, when set, estimates and calls as a 0x43 transaction signed by
+	// that ML-DSA key, so the verify gas is included.
+	PQPublicKey *hexutil.Bytes `json:"pqPublicKey,omitempty"`
+
 	// Introduced by AccessListTxType transaction.
 	AccessList *types.AccessList `json:"accessList,omitempty"`
 	ChainID    *hexutil.Big      `json:"chainId,omitempty"`
@@ -454,7 +458,12 @@ func (args *TransactionArgs) ToMessage(globalGasCap uint64, baseFee *big.Int) (*
 	if args.AccessList != nil {
 		accessList = *args.AccessList
 	}
+	var pqKeyHash common.Hash
+	if args.PQPublicKey != nil {
+		pqKeyHash = sha256.Sum256(*args.PQPublicKey)
+	}
 	msg := &core.Message{
+		PQKeyHash:         pqKeyHash,
 		From:              addr,
 		To:                args.To,
 		Value:             value,
