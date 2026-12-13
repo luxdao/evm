@@ -521,20 +521,33 @@ var (
 	genesisClaim36963 string
 	//go:embed testdata/genesisclaim-36964.hex
 	genesisClaim36964 string
+
+	//go:embed testdata/governor-36962.hex
+	governor36962 string
+	//go:embed testdata/governor-36963.hex
+	governor36963 string
+	//go:embed testdata/governor-36964.hex
+	governor36964 string
 )
 
+var governorAddr = common.HexToAddress("0x97a6462572afbe1EfB95E1Ba45475b7417301621")
+
 func TestPoAIHost_GenesisClaimFund(t *testing.T) {
-	for id, codeHex := range map[uint64]string{36962: genesisClaim36962, 36963: genesisClaim36963, 36964: genesisClaim36964} {
+	for id, codes := range map[uint64][2]string{
+		36962: {genesisClaim36962, governor36962},
+		36963: {genesisClaim36963, governor36963},
+		36964: {genesisClaim36964, governor36964},
+	} {
 		t.Run(fmt.Sprint(id), func(t *testing.T) {
 			saved := poaiChain
 			poaiChain = id
 			t.Cleanup(func() { poaiChain = saved })
-			genesisClaimFund(t, codeHex)
+			genesisClaimFund(t, codes[0], codes[1])
 		})
 	}
 }
 
-func genesisClaimFund(t *testing.T, codeHex string) {
+func genesisClaimFund(t *testing.T, codeHex, governorHex string) {
 	const (
 		claimRoot = "0x388a77f71d914121d2179aa9890f741f9d137a4852ac08f41301ded6c14c89f4"
 		cumulHex  = "81314000000000000000000"
@@ -555,6 +568,9 @@ func genesisClaimFund(t *testing.T, codeHex string) {
 	code, err := hex.DecodeString(strings.TrimSpace(codeHex))
 	require.NoError(t, err)
 	gspec.Alloc[gc] = types.Account{Code: code, Nonce: 1, Balance: new(big.Int)}
+	gov, err := hex.DecodeString(strings.TrimSpace(governorHex))
+	require.NoError(t, err)
+	gspec.Alloc[governorAddr] = types.Account{Code: gov, Nonce: 1, Balance: new(big.Int)}
 
 	var root [32]byte
 	copy(root[:], leaf[:])
@@ -567,9 +583,11 @@ func genesisClaimFund(t *testing.T, codeHex string) {
 	fund[4+31] = 0x20
 	anchor := poaiCall(poaiAnchSel, poaiEnvelope(t, att.Marshal(), 3))
 
-	to := []common.Address{gc, poaiAddr, gc, gc}
-	receipts, chain := poaiSeqTo(t, gspec, to, [][]byte{fund, anchor, fund, fund})
-	want := []bool{false, true, true, false} // before anchor reverts; funds once; second reverts
+	// The Governor's pure COUNTING_MODE() runs its dispatcher under Shanghai/Cancun rules.
+	counting := crypto.Keccak256([]byte("COUNTING_MODE()"))[:4]
+	to := []common.Address{gc, poaiAddr, gc, gc, governorAddr}
+	receipts, chain := poaiSeqTo(t, gspec, to, [][]byte{fund, anchor, fund, fund, counting})
+	want := []bool{false, true, true, false, true} // before anchor reverts; funds once; second reverts; Governor runs
 	for i, w := range want {
 		require.Equal(t, w, receipts[i][0].Status == types.ReceiptStatusSuccessful, "tx %d", i)
 	}
