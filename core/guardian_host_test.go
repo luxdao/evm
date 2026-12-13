@@ -23,13 +23,13 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// Guardian (luxfi/standard v1.16.1, 96e59f45) on the real host: a 3-of-5 ML-DSA-65 multisig
+// Guardian (luxfi/standard v1.16.2, 3865489) on the real host: a 3-of-5 ML-DSA-65 multisig
 // that verifies through the mldsa precompile at 0x…012202. Its creation code is the forge
 // artifact (solc 0.8.31, via_ir, optimizer 200, cancun). Signers sign the 32-byte digest
 // with the FIPS 204 context "lux-evm-precompile-mldsa-v1"; keys are 1952 bytes and
 // signatures 3309 bytes, as the precompile expects.
 
-//go:embed testdata/guardian-v1.16.1.hex
+//go:embed testdata/guardian-v1.16.2.hex
 var guardianCreationHex string
 
 const guardianCtx = "lux-evm-precompile-mldsa-v1"
