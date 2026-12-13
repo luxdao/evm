@@ -6,6 +6,7 @@
 package core
 
 import (
+	"crypto/ecdsa"
 	_ "embed"
 	"encoding/binary"
 	"encoding/hex"
@@ -42,7 +43,7 @@ import (
 const (
 	poaiNet     = uint32(7)
 	poaiT0      = uint64(1_795_000_000) // genesis time: past, after era 0 epoch 0 closed
-	poaiEra0    = uint64(1_789_776_000)
+	poaiEra0    = uint64(1_780_000_000) // era 0 start: the first anchor needs epoch 84 closed by block time
 	poaiToken   = "0x00000000000000000000000000000000000a1a1a"
 	poaiAttPk0  = "0x0a50fc80e5b73848e5cd5ba7b01846d3109da00868211d6e2b44f033e3e9ecc6"
 	poaiGasPx   = 300_000_000_000
@@ -390,9 +391,20 @@ func poaiSeq(t *testing.T, gspec *Genesis, txs [][]byte) ([]types.Receipts, []*t
 // poaiSeqTo is poaiSeq with a destination per transaction.
 func poaiSeqTo(t *testing.T, gspec *Genesis, to []common.Address, txs [][]byte) ([]types.Receipts, []*types.Block) {
 	k, _ := crypto.HexToECDSA(senderHexKey)
+	from := make([]*ecdsa.PrivateKey, len(txs))
+	for i := range from {
+		from[i] = k
+	}
+	return poaiSeqAs(t, gspec, from, to, txs)
+}
+
+// poaiSeqAs is poaiSeqTo with a signer per transaction; the caller of a claimReplay
+// must be its recipient.
+func poaiSeqAs(t *testing.T, gspec *Genesis, from []*ecdsa.PrivateKey, to []common.Address, txs [][]byte) ([]types.Receipts, []*types.Block) {
 	signer := types.NewLondonSigner(new(big.Int).SetUint64(poaiChain))
-	sender, _ := headPinFixtures()
 	_, chain, receipts, err := GenerateChainWithGenesis(gspec, dummy.NewCoinbaseFaker(), len(txs), 10, func(i int, gen *BlockGen) {
+		k := from[i]
+		sender := common.Address(crypto.PubkeyToAddress(k.PublicKey))
 		tx, err := types.SignTx(types.NewTransaction(gen.TxNonce(sender), to[i], big.NewInt(0), poaiTxGas,
 			big.NewInt(poaiGasPx), txs[i]), signer, k)
 		require.NoError(t, err)
@@ -432,7 +444,16 @@ func TestPoAIHost_ReplayClaims(t *testing.T) {
 			sender, _ := headPinFixtures()
 			gspec := poaiGenesis(t, aiBody(t, asset, 0), sender)
 
-			addrs := []common.Address{{0xC1}, {0xC2}, {0xC3}}
+			// A claim's key is its recipient; the recipient itself must submit it.
+			var keys []*ecdsa.PrivateKey
+			var addrs []common.Address
+			start := new(big.Int).Mul(big.NewInt(1_000), big.NewInt(1e18))
+			for i := range 3 {
+				k, err := crypto.HexToECDSA(fmt.Sprintf("%064x", 0xC0FFEE+i))
+				require.NoError(t, err)
+				keys, addrs = append(keys, k), append(addrs, common.Address(crypto.PubkeyToAddress(k.PublicKey)))
+				gspec.Alloc[addrs[i]] = types.Account{Balance: new(big.Int).Set(start)}
+			}
 			amts := []*uint256.Int{uint256.NewInt(100), uint256.NewInt(250), uint256.NewInt(50)}
 			var key [3][32]byte
 			var leaf [3][32]byte
@@ -457,18 +478,39 @@ func TestPoAIHost_ReplayClaims(t *testing.T) {
 				}
 				return poaiCall(0x0f000000, in)
 			}
-			txs := [][]byte{
-				poaiCall(poaiAnchSel, poaiEnvelope(t, att.Marshal(), 3)),
-				claim(0, proof[0]), // good
-				claim(0, proof[0]), // double claim
-				claim(1, proof[0]), // another claim's proof
-				claim(1, proof[1]), // good
-				claim(2, proof[2]), // valid proof, but 100+250+50 passes the 350 cap
+			senderKey, _ := crypto.HexToECDSA(senderHexKey)
+			type step struct {
+				from *ecdsa.PrivateKey
+				data []byte
+				ok   bool
 			}
-			want := []bool{true, true, false, false, true, false}
-			receipts, chain := poaiSeq(t, gspec, txs)
-			for i, w := range want {
-				require.Equal(t, w, receipts[i][0].Status == types.ReceiptStatusSuccessful, "tx %d", i)
+			steps := []step{
+				{senderKey, poaiCall(poaiAnchSel, poaiEnvelope(t, att.Marshal(), 3)), true},
+				{keys[0], claim(0, proof[0]), true},  // good
+				{keys[0], claim(0, proof[0]), false}, // double claim
+				{keys[1], claim(1, proof[0]), false}, // another claim's proof
+				{keys[0], claim(1, proof[1]), false}, // a valid claim submitted by a stranger
+				{keys[1], claim(1, proof[1]), true},  // good
+				{keys[2], claim(2, proof[2]), false}, // valid proof, but 100+250+50 passes the 350 cap
+			}
+			var from []*ecdsa.PrivateKey
+			var to []common.Address
+			var data [][]byte
+			for _, st := range steps {
+				from, to, data = append(from, st.from), append(to, poaiAddr), append(data, st.data)
+			}
+			receipts, chain := poaiSeqAs(t, gspec, from, to, data)
+			fees := make([]*big.Int, 3)
+			for i := range fees {
+				fees[i] = new(big.Int)
+			}
+			for i, st := range steps {
+				require.Equal(t, st.ok, receipts[i][0].Status == types.ReceiptStatusSuccessful, "tx %d", i)
+				for j, k := range keys {
+					if st.from == k {
+						fees[j].Add(fees[j], new(big.Int).Mul(new(big.Int).SetUint64(receipts[i][0].GasUsed), big.NewInt(poaiGasPx)))
+					}
+				}
 			}
 
 			db := rawdb.NewMemoryDatabase()
@@ -480,9 +522,13 @@ func TestPoAIHost_ReplayClaims(t *testing.T) {
 			}
 			sdb, err := bc.StateAt(bc.CurrentHeader().Root)
 			require.NoError(t, err)
-			for i, wantAmt := range []uint64{100, 250, 0} {
+			for i, credited := range []uint64{100, 250, 0} {
 				got := poaiBalance(sdb, asset, addrs[i])
-				require.Equal(t, *uint256.NewInt(wantAmt), got, "claim %d", i)
+				want := new(big.Int).SetUint64(credited)
+				if asset == "native" { // the start balance less the gas the recipient paid
+					want.Add(want, start).Sub(want, fees[i])
+				}
+				require.Equal(t, uint256.MustFromBig(want), &got, "claim %d", i)
 			}
 		})
 	}
@@ -496,9 +542,9 @@ func TestPoAIHost_MintBeforeEpochEndRefused(t *testing.T) {
 	p := poai.Default(poaiEra0)
 	early := poaiRecord(p)
 	early.ClaimID = [32]byte{2}
-	early.Epoch = 100 // epoch 100 of era 0 ends at start+101 days, after the block time
+	early.Epoch = 400 // epoch 400 of era 0 ends at start+401 days, after the block time
 	early.Seq = 2
-	require.Greater(t, poaiEra0+101*86_400, poaiT0+100)
+	require.Greater(t, poaiEra0+401*86_400, poaiT0+100)
 	ok := poaiRecord(p)
 	att := poai.AnchorAttestation{ChainID: poaiChain, Generation: 1, AnchorDigest: [32]byte{0xD1}, SeqFloor: 1}
 	receipts, _ := poaiSeq(t, gspec, [][]byte{
@@ -533,21 +579,22 @@ var (
 var governorAddr = common.HexToAddress("0x97a6462572afbe1EfB95E1Ba45475b7417301621")
 
 func TestPoAIHost_GenesisClaimFund(t *testing.T) {
-	for id, codes := range map[uint64][2]string{
-		36962: {genesisClaim36962, governor36962},
-		36963: {genesisClaim36963, governor36963},
-		36964: {genesisClaim36964, governor36964},
+	// The third value is the IAM signer the state file pins in slot 2.
+	for id, codes := range map[uint64][3]string{
+		36962: {genesisClaim36962, governor36962, "0xe5f77c900d3f119c7e4accd92c43a3656638d220"},
+		36963: {genesisClaim36963, governor36963, "0x56a1d77b94e75c58872503ccc355c7c78bdd5e6e"},
+		36964: {genesisClaim36964, governor36964, "0xc1f3062694fbc2580e86315519262d5d577e6828"},
 	} {
 		t.Run(fmt.Sprint(id), func(t *testing.T) {
 			saved := poaiChain
 			poaiChain = id
 			t.Cleanup(func() { poaiChain = saved })
-			genesisClaimFund(t, codes[0], codes[1])
+			genesisClaimFund(t, codes[0], codes[1], codes[2])
 		})
 	}
 }
 
-func genesisClaimFund(t *testing.T, codeHex, governorHex string) {
+func genesisClaimFund(t *testing.T, codeHex, governorHex, signer string) {
 	const (
 		claimRoot = "0x388a77f71d914121d2179aa9890f741f9d137a4852ac08f41301ded6c14c89f4"
 		cumulHex  = "81314000000000000000000"
@@ -567,7 +614,8 @@ func genesisClaimFund(t *testing.T, codeHex, governorHex string) {
 	gspec := poaiGenesis(t, aiBody(t, "native", 0), sender)
 	code, err := hex.DecodeString(strings.TrimSpace(codeHex))
 	require.NoError(t, err)
-	gspec.Alloc[gc] = types.Account{Code: code, Nonce: 1, Balance: new(big.Int)}
+	gspec.Alloc[gc] = types.Account{Code: code, Nonce: 1, Balance: new(big.Int),
+		Storage: map[common.Hash]common.Hash{common.BigToHash(big.NewInt(2)): common.HexToHash(signer)}}
 	gov, err := hex.DecodeString(strings.TrimSpace(governorHex))
 	require.NoError(t, err)
 	gspec.Alloc[governorAddr] = types.Account{Code: gov, Nonce: 1, Balance: new(big.Int)}
@@ -607,4 +655,50 @@ func genesisClaimFund(t *testing.T, codeHex, governorHex string) {
 	sdb, err := bc.StateAt(bc.CurrentHeader().Root)
 	require.NoError(t, err)
 	require.Equal(t, uint256.MustFromBig(capWei), sdb.GetBalance(gc), "GenesisClaim holds exactly CAP")
+}
+
+// An EOA cannot spend GenesisClaim's one-leaf replay claim at the precompile: claimReplay
+// requires the caller to be the recipient, so fund() still succeeds and GenesisClaim holds CAP.
+func TestPoAIHost_FrontRunFundRefused(t *testing.T) {
+	saved := poaiChain
+	poaiChain = 36963
+	t.Cleanup(func() { poaiChain = saved })
+	gc := common.HexToAddress("0xA9936CB5a71838a2F1f4291434Be2d088E7aBD02")
+	capWei, _ := new(big.Int).SetString("64353800000000000000000", 10)
+	cum, _ := new(big.Int).SetString("81314000000000000000000", 10)
+	var key [32]byte
+	copy(key[12:], gc[:])
+	leaf := poai.ClaimLeaf(key, uint256.MustFromBig(capWei))
+
+	sender, _ := headPinFixtures()
+	gspec := poaiGenesis(t, aiBody(t, "native", 0), sender)
+	code, err := hex.DecodeString(strings.TrimSpace(genesisClaim36963))
+	require.NoError(t, err)
+	gspec.Alloc[gc] = types.Account{Code: code, Nonce: 1, Balance: new(big.Int)}
+
+	att := poai.AnchorAttestation{ChainID: poaiChain, Generation: 1, AnchorDigest: [32]byte{0xD1}, SeqFloor: 1,
+		Era: 0, ReplayEpochs: 85, ClaimsRoot: leaf, Cumulative: *uint256.MustFromBig(cum)}
+	anchor := poaiCall(poaiAnchSel, poaiEnvelope(t, att.Marshal(), 3))
+	direct := binary.BigEndian.AppendUint32(nil, 0x0f000000)
+	direct = append(direct, key[:]...)
+	c := uint256.MustFromBig(capWei).Bytes32()
+	direct = append(direct, c[:]...)
+	fund := append(crypto.Keccak256([]byte("fund(bytes32[])"))[:4], make([]byte, 64)...)
+	fund[4+31] = 0x20
+
+	to := []common.Address{poaiAddr, poaiAddr, gc}
+	receipts, chain := poaiSeqTo(t, gspec, to, [][]byte{anchor, direct, fund})
+	for i, w := range []bool{true, false, true} { // the front-run is refused; fund() lands
+		require.Equal(t, w, receipts[i][0].Status == types.ReceiptStatusSuccessful, "tx %d", i)
+	}
+	db := rawdb.NewMemoryDatabase()
+	bc, err := createBlockChain(db, headPinConfig(), gspec, common.Hash{})
+	require.NoError(t, err)
+	defer bc.Stop()
+	for _, b := range chain {
+		require.NoError(t, insertAccept(t, bc, b))
+	}
+	sdb, err := bc.StateAt(bc.CurrentHeader().Root)
+	require.NoError(t, err)
+	require.Equal(t, uint256.MustFromBig(capWei), sdb.GetBalance(gc), "GenesisClaim holds CAP")
 }
