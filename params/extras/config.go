@@ -185,7 +185,7 @@ func (p *PQAccount) Verify(c *ChainConfig) error {
 		if p.LegacyCutoffTime != nil || p.EcrecoverTime != nil {
 			return errors.New("pqAccount: legacyCutoffTime and ecrecoverTime need accountTime")
 		}
-		return nil // timelocks only: valid, and frozen from the first pqbindConfig activation
+		return nil // timelocks only: valid; the precompile copies them into state when it activates
 	}
 	for name, t := range map[string]*uint64{"legacyCutoffTime": p.LegacyCutoffTime, "ecrecoverTime": p.EcrecoverTime} {
 		if t != nil && *t < *p.AccountTime {

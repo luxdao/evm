@@ -1,6 +1,11 @@
 package core
 
 import (
+	"encoding/json"
+	"github.com/luxfi/evm/params/extras"
+	_ "github.com/luxfi/evm/precompile/registry"
+	"github.com/luxfi/ids"
+	"github.com/luxfi/runtime"
 	"math/big"
 	"testing"
 
@@ -55,4 +60,21 @@ func TestPQScheduleChangeRefusesToStart(t *testing.T) {
 	_, _, err = SetupGenesisBlock(db, tdb, masked, head.Hash(), false)
 	require.ErrorAs(t, err, &ce, "clause the PQ change is not hidden by another fork conflict")
 	require.Equal(t, "PQAccount fork timestamp", ce.What)
+}
+
+// A chain config opened from a database (no genesis file) takes the blockchain id from the
+// runtime, and one that schedules the binding precompile without an id is refused at load.
+func TestBindPQInstanceAtLoad(t *testing.T) {
+	c := params.Copy(params.TestChainConfig)
+	id := ids.ID{5}
+	require.NoError(t, bindPQInstance(c, &runtime.Runtime{ChainID: id}))
+	require.Equal(t, common.Hash(id), c.PQInstance)
+
+	var up extras.UpgradeConfig
+	require.NoError(t, json.Unmarshal([]byte(`{"precompileUpgrades":[{"pqbindConfig":{"blockTimestamp":100}}]}`), &up))
+	s := params.Copy(params.TestChainConfig)
+	params.GetExtra(s).UpgradeConfig.PrecompileUpgrades = up.PrecompileUpgrades
+	require.Error(t, bindPQInstance(s, nil), "clause scheduled binding, no blockchain id")
+	require.Error(t, bindPQInstance(s, &runtime.Runtime{}), "clause scheduled binding, empty blockchain id")
+	require.NoError(t, bindPQInstance(params.Copy(params.TestChainConfig), nil), "clause no binding scheduled: nothing to bind")
 }
