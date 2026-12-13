@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/luxfi/evm/params"
+	"github.com/luxfi/ids"
 	"github.com/stretchr/testify/require"
 )
 
@@ -59,7 +60,7 @@ func feeSplitGenesis(feeSplit uint64, withRewardManager bool) string {
 func TestParseGenesisReadsFeeSplitTimestamp(t *testing.T) {
 	const feeSplit = uint64(1_789_430_400) // 2026-09-15 00:00 UTC
 
-	g, err := parseGenesis(context.Background(), []byte(feeSplitGenesis(feeSplit, true)), nil, "", "")
+	g, err := parseGenesis(context.Background(), ids.Empty, []byte(feeSplitGenesis(feeSplit, true)), nil, "", "")
 	require.NoError(t, err, "split + RewardManager at genesis is a config a node starts on")
 
 	extra := params.GetExtra(g.Config)
@@ -76,6 +77,6 @@ func TestParseGenesisReadsFeeSplitTimestamp(t *testing.T) {
 func TestParseGenesisRefusesSplitWithoutRewardManager(t *testing.T) {
 	const feeSplit = uint64(1_789_430_400)
 
-	_, err := parseGenesis(context.Background(), []byte(feeSplitGenesis(feeSplit, false)), nil, "", "")
+	_, err := parseGenesis(context.Background(), ids.Empty, []byte(feeSplitGenesis(feeSplit, false)), nil, "", "")
 	require.Error(t, err, "split without RewardManager must be refused at parse")
 }

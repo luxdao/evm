@@ -445,7 +445,7 @@ func (vm *VM) Initialize(ctx context.Context, init block.Init) error {
 	if len(upgradeBytes) > 0 {
 		debugLog("upgradeBytes content: %s", string(upgradeBytes))
 	}
-	g, err := parseGenesis(vm.ctx, genesisBytes, upgradeBytes, vm.config.AirdropFile, vm.config.GenesisAllocFile)
+	g, err := parseGenesis(vm.ctx, vm.chainID(), genesisBytes, upgradeBytes, vm.config.AirdropFile, vm.config.GenesisAllocFile)
 	if err != nil {
 		debugLog("parseGenesis failed: %v", err)
 		return err
@@ -763,7 +763,7 @@ func isNothingToImportError(err error, curHead uint64) bool {
 	return strings.Contains(m, "no blocks imported") || strings.Contains(m, "no blocks found in file")
 }
 
-func parseGenesis(ctx context.Context, genesisBytes []byte, upgradeBytes []byte, airdropFile string, genesisAllocFile string) (*core.Genesis, error) {
+func parseGenesis(ctx context.Context, chainID ids.ID, genesisBytes []byte, upgradeBytes []byte, airdropFile string, genesisAllocFile string) (*core.Genesis, error) {
 	// First check if this is a database replay genesis
 	var genesisMap map[string]interface{}
 	if err := json.Unmarshal(genesisBytes, &genesisMap); err == nil {
@@ -1018,7 +1018,7 @@ func parseGenesis(ctx context.Context, genesisBytes []byte, upgradeBytes []byte,
 			g.Config.PQRecoveryTimelock = pq.RecoveryTimelock
 		}
 	}
-	if err := applyPQInstance(ctx, g.Config, configExtra); err != nil {
+	if err := applyPQInstance(chainID, g.Config, configExtra); err != nil {
 		return nil, err
 	}
 
@@ -2458,16 +2458,24 @@ func pqScheduleSet(c *params.ChainConfig) bool {
 // like one from upgrade.json. The binding salt is the blockchain id, which every node
 // derives identically from the chain's creation; the precompile copies it into state
 // when it activates, so an activation without it is refused here, at start.
-func applyPQInstance(ctx context.Context, c *params.ChainConfig, configExtra *extras.ChainConfig) error {
+func applyPQInstance(chainID ids.ID, c *params.ChainConfig, configExtra *extras.ChainConfig) error {
 	if configExtra.UpgradeConfig.PQAccount == nil && pqScheduleSet(c) {
 		configExtra.UpgradeConfig.PQAccount = &extras.PQAccount{AccountTime: c.PQAccountTime, LegacyCutoffTime: c.PQLegacyCutoffTime,
 			EcrecoverTime: c.PQEcrecoverTime, BindTimelock: c.PQBindTimelock, RecoveryTimelock: c.PQRecoveryTimelock}
 	}
-	if rt := runtime.FromContext(ctx); rt != nil && rt.ChainID != ids.Empty {
-		c.PQInstance = common.Hash(rt.ChainID)
+	if chainID != ids.Empty {
+		c.PQInstance = common.Hash(chainID)
 	}
 	if configExtra.PQBindScheduled() && c.PQInstance == (common.Hash{}) {
 		return errors.New("the binding precompile is scheduled but the blockchain id is unknown")
 	}
 	return nil
+}
+
+// chainID is the blockchain id the VM was created under, or ids.Empty when unknown.
+func (vm *VM) chainID() ids.ID {
+	if vm.runtime == nil {
+		return ids.Empty
+	}
+	return vm.runtime.ChainID
 }
