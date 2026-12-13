@@ -40,7 +40,6 @@ import (
 // poai/testdata/attesters.json.
 
 const (
-	poaiChain   = uint64(36963)
 	poaiNet     = uint32(7)
 	poaiT0      = uint64(1_795_000_000) // genesis time: past, after era 0 epoch 0 closed
 	poaiEra0    = uint64(1_789_776_000)
@@ -53,6 +52,8 @@ const (
 )
 
 var (
+	// poaiChain is the EVM chain id under test; the GenesisClaim test sets it per chain.
+	poaiChain  = uint64(36963)
 	poaiAddr   = common.HexToAddress("0x0300000000000000000000000000000000000000")
 	poaiAChain = ids.ID{0xAC, 1}
 )
@@ -511,12 +512,29 @@ func TestPoAIHost_MintBeforeEpochEndRefused(t *testing.T) {
 }
 
 // GenesisClaim at its genesis address, against the real precompile: fund() pulls the whole
-// cap through claimReplay once the A-chain anchor names the one-leaf claims root.
-//
-//go:embed testdata/genesisclaim.hex
-var genesisClaimHex string
+// cap through claimReplay once the A-chain anchor names the one-leaf claims root. One run per
+// chain's genesis state file (36962, 36963, 36964).
+var (
+	//go:embed testdata/genesisclaim-36962.hex
+	genesisClaim36962 string
+	//go:embed testdata/genesisclaim-36963.hex
+	genesisClaim36963 string
+	//go:embed testdata/genesisclaim-36964.hex
+	genesisClaim36964 string
+)
 
 func TestPoAIHost_GenesisClaimFund(t *testing.T) {
+	for id, codeHex := range map[uint64]string{36962: genesisClaim36962, 36963: genesisClaim36963, 36964: genesisClaim36964} {
+		t.Run(fmt.Sprint(id), func(t *testing.T) {
+			saved := poaiChain
+			poaiChain = id
+			t.Cleanup(func() { poaiChain = saved })
+			genesisClaimFund(t, codeHex)
+		})
+	}
+}
+
+func genesisClaimFund(t *testing.T, codeHex string) {
 	const (
 		claimRoot = "0x388a77f71d914121d2179aa9890f741f9d137a4852ac08f41301ded6c14c89f4"
 		cumulHex  = "81314000000000000000000"
@@ -534,7 +552,7 @@ func TestPoAIHost_GenesisClaimFund(t *testing.T) {
 
 	sender, _ := headPinFixtures()
 	gspec := poaiGenesis(t, aiBody(t, "native", 0), sender)
-	code, err := hex.DecodeString(strings.TrimSpace(genesisClaimHex))
+	code, err := hex.DecodeString(strings.TrimSpace(codeHex))
 	require.NoError(t, err)
 	gspec.Alloc[gc] = types.Account{Code: code, Nonce: 1, Balance: new(big.Int)}
 
@@ -555,6 +573,9 @@ func TestPoAIHost_GenesisClaimFund(t *testing.T) {
 	for i, w := range want {
 		require.Equal(t, w, receipts[i][0].Status == types.ReceiptStatusSuccessful, "tx %d", i)
 	}
+	// 5M gas supplied: the contract forwards at most FUND_GAS (300k) to the precompile, so the
+	// refused call before the anchor costs about that, not the whole supply.
+	require.Less(t, receipts[0][0].GasUsed, uint64(400_000), "fund() before the anchor burns at most ~FUND_GAS")
 	require.Len(t, receipts[2][0].Logs, 2, "ReplayCredited from the precompile, Funded from the contract")
 	require.Less(t, receipts[3][0].GasUsed, uint64(100_000), "the second fund() reverts in the contract, before the precompile")
 
