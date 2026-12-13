@@ -18,7 +18,7 @@
       }
     },
     {
-      "cggmp21Verify": {
+      "cggmp21Config": {
         "blockTimestamp": 1766708400
       }
     },
@@ -52,7 +52,7 @@
       }
     },
     {
-      "frostVerify": {
+      "frostConfig": {
         "blockTimestamp": 1766708400
       }
     },
@@ -67,7 +67,7 @@
       }
     },
     {
-      "mldsaVerify": {
+      "mldsaConfig": {
         "blockTimestamp": 1766708400
       }
     },
@@ -82,7 +82,7 @@
       }
     },
     {
-      "slhdsaVerify": {
+      "slhdsaConfig": {
         "blockTimestamp": 1766708400
       }
     },
@@ -147,27 +147,27 @@
       }
     },
     {
-      "pulsarVerify": {
+      "pulsarConfig": {
         "blockTimestamp": 1766708400
       }
     },
     {
-      "magnetarVerify": {
+      "magnetarConfig": {
         "blockTimestamp": 1766708400
       }
     },
     {
-      "p3qVerify": {
+      "p3qConfig": {
         "blockTimestamp": 1766708400
       }
     },
     {
-      "coronaThreshold": {
+      "coronaConfig": {
         "blockTimestamp": 1766708400
       }
     },
     {
-      "hqcEncapsulate": {
+      "hqcConfig": {
         "blockTimestamp": 1766708400
       }
     },
@@ -182,7 +182,7 @@
       }
     },
     {
-      "sr25519Verify": {
+      "sr25519Config": {
         "blockTimestamp": 1766708400
       }
     },
@@ -255,6 +255,51 @@
         "initialRewardConfig": {
           "rewardAddress": "0xF66B025b46844AFA5d6df54cf0C00E1583cE1abA"
         }
+      }
+    },
+    {
+      "aiInferenceConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "aivmBridgeConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "ed25519Config": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "kzg4844Config": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "modelRegistryConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "secp256r1Config": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "starkfriConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "swapConfig": {
+        "blockTimestamp": 1766708400
+      }
+    },
+    {
+      "v3Config": {
+        "blockTimestamp": 1766708400
       }
     }
   ],

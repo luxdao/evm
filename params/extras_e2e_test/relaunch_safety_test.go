@@ -63,19 +63,19 @@ var mainnetLiveAtBlockZero = map[string]bool{}
 var testnetLiveAtBlockZero = map[string]bool{
 	"aiMiningConfig": true,
 	"blake3Config":   true,
-	"cggmp21Verify":  true,
+	"cggmp21Config":  true,
 	"deadZeroConfig": true,
 	"deadConfig":     true,
 	"deadFullConfig": true,
 	"routerConfig":   true,
 	"fheConfig":      true,
-	"frostVerify":    true,
+	"frostConfig":    true,
 	"graphConfig":    true,
 	"hpkeConfig":     true,
-	"mldsaVerify":    true,
+	"mldsaConfig":    true,
 	"mlkemConfig":    true,
 	"ringConfig":     true,
-	"slhdsaVerify":   true,
+	"slhdsaConfig":   true,
 	"zkConfig":       true,
 }
 

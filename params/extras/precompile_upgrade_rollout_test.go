@@ -51,19 +51,19 @@ const luxMainnetLiveUpgradeJSON = `{
   "precompileUpgrades": [
     {"aiMiningConfig":   {"blockTimestamp": 1766708400}},
     {"blake3Config":     {"blockTimestamp": 1766708400}},
-    {"cggmp21Verify":    {"blockTimestamp": 1766708400}},
+    {"cggmp21Config":    {"blockTimestamp": 1766708400}},
     {"deadZeroConfig":   {"blockTimestamp": 1766708400}},
     {"deadConfig":       {"blockTimestamp": 1766708400}},
     {"deadFullConfig":   {"blockTimestamp": 1766708400}},
     {"routerConfig":     {"blockTimestamp": 1766708400}},
     {"fheConfig":        {"blockTimestamp": 1766708400}},
-    {"frostVerify":      {"blockTimestamp": 1766708400}},
+    {"frostConfig":      {"blockTimestamp": 1766708400}},
     {"graphConfig":      {"blockTimestamp": 1766708400}},
     {"hpkeConfig":       {"blockTimestamp": 1766708400}},
-    {"mldsaVerify":      {"blockTimestamp": 1766708400}},
+    {"mldsaConfig":      {"blockTimestamp": 1766708400}},
     {"mlkemConfig":      {"blockTimestamp": 1766708400}},
     {"ringConfig":       {"blockTimestamp": 1766708400}},
-    {"slhdsaVerify":     {"blockTimestamp": 1766708400}},
+    {"slhdsaConfig":     {"blockTimestamp": 1766708400}},
     {"zkConfig":         {"blockTimestamp": 1766708400}}
   ]
 }`
