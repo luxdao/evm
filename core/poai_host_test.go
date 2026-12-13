@@ -87,6 +87,11 @@ func aiBody(t *testing.T, asset string, ts uint64) string {
 }
 
 func poaiGenesis(t *testing.T, aiInGenesis string, sender common.Address) *Genesis {
+	return poaiGenesisWith(t, aiInGenesis, "", sender)
+}
+
+// poaiGenesisWith adds raw extra config members (e.g. `"mldsaConfig":{"blockTimestamp":0}`).
+func poaiGenesisWith(t *testing.T, aiInGenesis, extra string, sender common.Address) *Genesis {
 	cfg := fmt.Sprintf(`"berlinBlock":0,"byzantiumBlock":0,"chainId":%d,"constantinopleBlock":0,
     "durangoTimestamp":0,"quasarTimestamp":0,"eip150Block":0,"eip155Block":0,"eip158Block":0,"evmTimestamp":0,
     "homesteadBlock":0,"istanbulBlock":0,"londonBlock":0,"muirGlacierBlock":0,"petersburgBlock":0,
@@ -95,6 +100,9 @@ func poaiGenesis(t *testing.T, aiInGenesis string, sender common.Address) *Genes
       "maxBlockGasCost":1000000,"minBaseFee":25000000000,"minBlockGasCost":0,"targetBlockRate":2,"targetGas":15000000}`, poaiChain)
 	if aiInGenesis != "" {
 		cfg += `,"aiMiningConfig":` + aiInGenesis
+	}
+	if extra != "" {
+		cfg += "," + extra
 	}
 	// The erc20-mode token is a deployed contract (code): an account holding only storage
 	// is an empty account and is removed on finalise.
