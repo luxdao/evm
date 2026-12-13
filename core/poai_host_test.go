@@ -577,6 +577,13 @@ var (
 	//go:embed testdata/genesisclaim-36964.hex
 	genesisClaim36964 string
 
+	// Storage of the v1.16.4 GenesisClaim (pendingDelay, dailyLimit, signer) for 36962 and 36964;
+	// 36963 still carries the earlier layout (signer in slot 2) until its state file lands.
+	//go:embed testdata/genesisclaim-storage-36962.json
+	genesisClaimStorage36962 string
+	//go:embed testdata/genesisclaim-storage-36964.json
+	genesisClaimStorage36964 string
+
 	//go:embed testdata/governor-36962.hex
 	governor36962 string
 	//go:embed testdata/governor-36963.hex
@@ -588,11 +595,11 @@ var (
 var governorAddr = common.HexToAddress("0x97a6462572afbe1EfB95E1Ba45475b7417301621")
 
 func TestPoAIHost_GenesisClaimFund(t *testing.T) {
-	// The third value is the IAM signer the state file pins in slot 2.
+	// The third value is the contract's storage as a JSON map, or the legacy IAM signer for slot 2.
 	for id, codes := range map[uint64][3]string{
-		36962: {genesisClaim36962, governor36962, "0xe5f77c900d3f119c7e4accd92c43a3656638d220"},
-		36963: {genesisClaim36963, governor36963, "0x56a1d77b94e75c58872503ccc355c7c78bdd5e6e"},
-		36964: {genesisClaim36964, governor36964, "0xc1f3062694fbc2580e86315519262d5d577e6828"},
+		36962: {genesisClaim36962, governor36962, genesisClaimStorage36962},
+		36963: {genesisClaim36963, governor36963, `{"0x0000000000000000000000000000000000000000000000000000000000000002":"0x00000000000000000000000056a1d77b94e75c58872503ccc355c7c78bdd5e6e"}`},
+		36964: {genesisClaim36964, governor36964, genesisClaimStorage36964},
 	} {
 		t.Run(fmt.Sprint(id), func(t *testing.T) {
 			saved := poaiChain
@@ -603,7 +610,7 @@ func TestPoAIHost_GenesisClaimFund(t *testing.T) {
 	}
 }
 
-func genesisClaimFund(t *testing.T, codeHex, governorHex, signer string) {
+func genesisClaimFund(t *testing.T, codeHex, governorHex, storageJSON string) {
 	const (
 		claimRoot = "0x388a77f71d914121d2179aa9890f741f9d137a4852ac08f41301ded6c14c89f4"
 		cumulHex  = "81314000000000000000000"
@@ -623,8 +630,9 @@ func genesisClaimFund(t *testing.T, codeHex, governorHex, signer string) {
 	gspec := poaiGenesis(t, aiBody(t, "native", 0), sender)
 	code, err := hex.DecodeString(strings.TrimSpace(codeHex))
 	require.NoError(t, err)
-	gspec.Alloc[gc] = types.Account{Code: code, Nonce: 1, Balance: new(big.Int),
-		Storage: map[common.Hash]common.Hash{common.BigToHash(big.NewInt(2)): common.HexToHash(signer)}}
+	var storage map[common.Hash]common.Hash
+	require.NoError(t, json.Unmarshal([]byte(storageJSON), &storage))
+	gspec.Alloc[gc] = types.Account{Code: code, Nonce: 1, Balance: new(big.Int), Storage: storage}
 	gov, err := hex.DecodeString(strings.TrimSpace(governorHex))
 	require.NoError(t, err)
 	gspec.Alloc[governorAddr] = types.Account{Code: gov, Nonce: 1, Balance: new(big.Int)}

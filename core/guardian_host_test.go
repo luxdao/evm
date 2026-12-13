@@ -20,16 +20,17 @@ import (
 	"github.com/luxfi/geth/common"
 	"github.com/luxfi/geth/core/rawdb"
 	"github.com/luxfi/geth/core/types"
+	"github.com/luxfi/geth/core/vm"
 	"github.com/stretchr/testify/require"
 )
 
-// Guardian (luxfi/standard v1.16.2, 3865489) on the real host: a 3-of-5 ML-DSA-65 multisig
+// Guardian (luxfi/standard v1.16.4, 9a6e5dd) on the real host: a 3-of-5 ML-DSA-65 multisig
 // that verifies through the mldsa precompile at 0x…012202. Its creation code is the forge
 // artifact (solc 0.8.31, via_ir, optimizer 200, cancun). Signers sign the 32-byte digest
 // with the FIPS 204 context "lux-evm-precompile-mldsa-v1"; keys are 1952 bytes and
 // signatures 3309 bytes, as the precompile expects.
 
-//go:embed testdata/guardian-v1.16.2.hex
+//go:embed testdata/guardian-v1.16.4.hex
 var guardianCreationHex string
 
 const guardianCtx = "lux-evm-precompile-mldsa-v1"
@@ -176,4 +177,63 @@ func TestGuardianHost_ThresholdNonceChain(t *testing.T) {
 	sdb, err := bc.StateAt(bc.CurrentHeader().Root)
 	require.NoError(t, err)
 	require.Equal(t, common.BigToHash(big.NewInt(2)), sdb.GetState(guardian, common.Hash{}), "two actions authorized: nonce is 2")
+}
+
+// poaiStaticCall is a read-only eth_call against the head state of bc.
+func poaiStaticCall(t *testing.T, bc *BlockChain, from, to common.Address, data []byte) []byte {
+	t.Helper()
+	head := bc.CurrentHeader()
+	sdb, err := bc.StateAt(head.Root)
+	require.NoError(t, err)
+	evm := vm.NewEVM(NewEVMBlockContext(head, bc, nil), sdb, bc.Config(), vm.Config{})
+	ret, _, err := evm.StaticCall(from, to, data, 10_000_000)
+	require.NoError(t, err)
+	return ret
+}
+
+// selfTest() verifies a built-in ML-DSA-65 vector through the precompile: true when the
+// chain config enables mldsaConfig, false when it is absent (every verify would be invalid).
+func TestGuardianHost_SelfTest(t *testing.T) {
+	creation, err := hex.DecodeString(strings.TrimSpace(guardianCreationHex))
+	require.NoError(t, err)
+	var hashes [5][32]byte
+	for i := range hashes {
+		hashes[i] = [32]byte(crypto.Keccak256([]byte{byte(i + 1)}))
+	}
+	b32x5, _ := abi.NewType("bytes32[5]", "", nil)
+	ctorArgs, err := abi.Arguments{{Type: b32x5}}.Pack(hashes)
+	require.NoError(t, err)
+	sender, _ := headPinFixtures()
+	key, _ := crypto.HexToECDSA(senderHexKey)
+	guardian := common.Address(crypto.CreateAddress(cryptocommon.Address(sender), 0))
+	selfTest := crypto.Keccak256([]byte("selfTest()"))[:4]
+
+	for name, tc := range map[string]struct {
+		extra string
+		want  byte
+	}{
+		"mldsaConfig enabled": {`"mldsaConfig":{"blockTimestamp":0}`, 1},
+		"mldsaConfig absent":  {``, 0},
+	} {
+		t.Run(name, func(t *testing.T) {
+			gspec := poaiGenesisWith(t, "", tc.extra, sender)
+			signer := types.NewLondonSigner(new(big.Int).SetUint64(poaiChain))
+			_, chain, _, err := GenerateChainWithGenesis(gspec, dummy.NewCoinbaseFaker(), 1, 10, func(i int, gen *BlockGen) {
+				tx, err := types.SignTx(types.NewContractCreation(gen.TxNonce(sender), big.NewInt(0), 6_000_000, big.NewInt(poaiGasPx),
+					append(append([]byte{}, creation...), ctorArgs...)), signer, key)
+				require.NoError(t, err)
+				gen.AddTx(tx)
+			})
+			require.NoError(t, err)
+			bc, err := createBlockChain(rawdb.NewMemoryDatabase(), headPinConfig(), gspec, common.Hash{})
+			require.NoError(t, err)
+			defer bc.Stop()
+			for _, b := range chain {
+				require.NoError(t, insertAccept(t, bc, b))
+			}
+			out := poaiStaticCall(t, bc, sender, guardian, selfTest)
+			require.Len(t, out, 32)
+			require.Equal(t, tc.want, out[31], "selfTest() return value")
+		})
+	}
 }
