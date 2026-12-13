@@ -150,6 +150,7 @@ func poaiRecord(p poai.Params) poai.Record {
 		ParamsEpoch: p.Epoch, Seq: 1, Issued: poaiT0 - 1_000, Expiry: poaiT0 + 4_000}
 	r.EpochBudget = poai.EpochBudget(0, p.EraEpochs)
 	r.Gross = poai.Payout(&r.EpochBudget, &p.Ceiling, 1, r.Work, r.EpochWork)
+	r.Fee = r.Gross // Record v2: the A-chain burned at least what the claim emits
 	r.CumulativeAfter = r.Gross
 	return r
 }
@@ -701,4 +702,43 @@ func TestPoAIHost_FrontRunFundRefused(t *testing.T) {
 	sdb, err := bc.StateAt(bc.CurrentHeader().Root)
 	require.NoError(t, err)
 	require.Equal(t, uint256.MustFromBig(capWei), sdb.GetBalance(gc), "GenesisClaim holds CAP")
+}
+
+// Record v2 carries the fee the A-chain burned. A claim mints only if Fee >= Gross:
+// one wei short is refused, the exact fee mints, and an overpaid fee mints.
+func TestPoAIHost_MintFee(t *testing.T) {
+	sender, _ := headPinFixtures()
+	gspec := poaiGenesis(t, aiBody(t, "native", 0), sender)
+	p := poai.Default(poaiEra0)
+	short := poaiRecord(p)
+	require.Len(t, short.Marshal(), 274)
+	short.Fee.SubUint64(&short.Gross, 1)
+	exact := poaiRecord(p)
+	over := poaiRecord(p)
+	over.ClaimID, over.Seq, over.User = [32]byte{3}, 2, [20]byte{0xAA, 3}
+	over.Fee.AddUint64(&over.Gross, 5)
+	over.CumulativeAfter.Add(&exact.Gross, &over.Gross)
+
+	att := poai.AnchorAttestation{ChainID: poaiChain, Generation: 1, AnchorDigest: [32]byte{0xD1}, SeqFloor: 1}
+	mint := func(r poai.Record) []byte { return poaiCall(poaiMintSel, poaiEnvelope(t, r.Marshal(), 3)) }
+	receipts, chain := poaiSeq(t, gspec, [][]byte{
+		poaiCall(poaiAnchSel, poaiEnvelope(t, att.Marshal(), 3)),
+		mint(short), mint(exact), mint(over),
+	})
+	for i, w := range []bool{true, false, true, true} {
+		require.Equal(t, w, receipts[i][0].Status == types.ReceiptStatusSuccessful, "tx %d", i)
+	}
+	db := rawdb.NewMemoryDatabase()
+	bc, err := createBlockChain(db, headPinConfig(), gspec, common.Hash{})
+	require.NoError(t, err)
+	defer bc.Stop()
+	for _, b := range chain {
+		require.NoError(t, insertAccept(t, bc, b))
+	}
+	sdb, err := bc.StateAt(bc.CurrentHeader().Root)
+	require.NoError(t, err)
+	u1, _ := poai.Split(&exact.Gross, &p)
+	u3, _ := poai.Split(&over.Gross, &p)
+	require.Equal(t, u1, *sdb.GetBalance(common.Address(exact.User)))
+	require.Equal(t, u3, *sdb.GetBalance(common.Address(over.User)))
 }
