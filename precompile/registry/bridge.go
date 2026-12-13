@@ -503,6 +503,16 @@ type extChainConfigBridge struct {
 	internal precompileconfig.ChainConfig
 }
 
+// PQParams forwards the binding precompile's capability when the host provides it.
+func (c *extChainConfigBridge) PQParams() (*big.Int, *uint64, *uint64) {
+	if p, ok := c.internal.(interface {
+		PQParams() (*big.Int, *uint64, *uint64)
+	}); ok {
+		return p.PQParams()
+	}
+	return nil, nil, nil
+}
+
 func (c *extChainConfigBridge) IsDurango(time uint64) bool {
 	return c.internal.IsDurango(time)
 }

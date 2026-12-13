@@ -145,6 +145,19 @@ type UpgradeConfig struct {
 
 	// Config for enabling and disabling precompiles as network upgrades.
 	PrecompileUpgrades []PrecompileUpgrade `json:"precompileUpgrades,omitempty"`
+
+	// PQAccount schedules the ML-DSA account migration. Every field is optional;
+	// an unset field leaves its rule off.
+	PQAccount *PQAccount `json:"pqAccount,omitempty"`
+}
+
+// PQAccount carries the migration switches that the geth chain config reads.
+// Times are block timestamps; timelocks are block counts.
+type PQAccount struct {
+	AccountTime      *uint64 `json:"accountTime,omitempty"`      // 0x43 txs + bound accounts must use ML-DSA
+	LegacyCutoffTime *uint64 `json:"legacyCutoffTime,omitempty"` // unbound classical accounts restricted
+	BindTimelock     *uint64 `json:"bindTimelock,omitempty"`     // blocks before a binding is enforced
+	RecoveryTimelock *uint64 `json:"recoveryTimelock,omitempty"` // blocks before a recovery takes effect
 }
 
 // LuxContext provides Lux specific context directly into the EVM.

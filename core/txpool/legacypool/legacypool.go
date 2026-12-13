@@ -314,7 +314,7 @@ func New(config Config, chain BlockChain) *LegacyPool {
 // pool, specifically, whether it is a Legacy, AccessList or Dynamic transaction.
 func (pool *LegacyPool) Filter(tx *types.Transaction) bool {
 	switch tx.Type() {
-	case types.LegacyTxType, types.AccessListTxType, types.DynamicFeeTxType:
+	case types.LegacyTxType, types.AccessListTxType, types.DynamicFeeTxType, types.PQAccountTxType:
 		return true
 	default:
 		return false
@@ -724,7 +724,9 @@ func (pool *LegacyPool) validateTxBasics(tx *types.Transaction, local bool) erro
 func (pool *LegacyPool) validateTx(tx *types.Transaction, local bool) error {
 	head := pool.currentHead.Load()
 	opts := &txpool.ValidationOptionsWithState{
-		State: pool.currentState,
+		State:  pool.currentState,
+		Config: pool.chainconfig,
+		Head:   head,
 		// Use RulesAt to properly set up the RulesExtra context for precompile checks
 		Rules:      params.RulesAt(pool.chainconfig, head.Number, params.IsMergeTODO, head.Time),
 		MinimumFee: pool.minimumFee,

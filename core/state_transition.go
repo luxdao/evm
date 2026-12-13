@@ -39,6 +39,7 @@ import (
 	"github.com/luxfi/evm/precompile/contracts/txallowlist"
 	"github.com/luxfi/evm/utils"
 	"github.com/luxfi/geth/common"
+	"github.com/luxfi/geth/core/pqbind"
 	"github.com/luxfi/geth/core/tracing"
 	"github.com/luxfi/geth/core/types"
 	"github.com/luxfi/geth/core/vm"
@@ -208,6 +209,11 @@ type Message struct {
 	// account nonce in state. It also disables checking that the sender is an EOA.
 	// This field will be set to true for operations like RPC eth_call.
 	SkipAccountChecks bool
+
+	// PQKeyHash is the sha256 of the ML-DSA key of a PQAccountTx (zero = classical)
+	// and Authorities the EIP-7702 authorities; both feed pqbind.Check.
+	PQKeyHash   common.Hash
+	Authorities []common.Address
 }
 
 // TransactionToMessage converts a transaction into a Message.
@@ -225,6 +231,8 @@ func TransactionToMessage(tx *types.Transaction, s types.Signer, baseFee *big.In
 		SkipAccountChecks: false,
 		BlobHashes:        tx.BlobHashes(),
 		BlobGasFeeCap:     tx.BlobGasFeeCap(),
+		PQKeyHash:         tx.PQKeyHash(),
+		Authorities:       tx.SetCodeAuthorities(),
 	}
 	// If baseFee provided, set gasPrice to effectiveGasPrice.
 	if baseFee != nil {
@@ -371,6 +379,18 @@ func (st *StateTransition) preCheck() error {
 				msg.From.Hex(), codeHash)
 		}
 
+		// Bound accounts transact only with their ML-DSA key.
+		cfg := st.evm.ChainConfig()
+		if err := pqbind.Check(st.state, pqbind.Rules{
+			PQAccount:    cfg.IsPQAccount(st.evm.Context.Time),
+			LegacyCutoff: cfg.IsPQLegacyCutoff(st.evm.Context.Time),
+		}, st.evm.Context.BlockNumber.Uint64(), pqbind.Tx{
+			From: msg.From, PQKeyHash: msg.PQKeyHash, To: msg.To, Value: msg.Value,
+			DataLen: len(msg.Data), Authorities: msg.Authorities,
+		}); err != nil {
+			return fmt.Errorf("%w: address %v", err, msg.From.Hex())
+		}
+
 		// Check that the sender is on the tx allow list if enabled
 		if params.GetExtra(st.evm.ChainConfig()).IsPrecompileEnabled(txallowlist.ContractAddress, st.evm.Context.Time) {
 			txAllowListRole := txallowlist.GetTxAllowListStatus(st.state, msg.From)
@@ -498,6 +518,9 @@ func (st *StateTransition) TransitionDb() (*ExecutionResult, error) {
 	gas, err := IntrinsicGas(msg.Data, msg.AccessList, contractCreation, rules)
 	if err != nil {
 		return nil, err
+	}
+	if msg.PQKeyHash != (common.Hash{}) {
+		gas += pqbind.TxGas
 	}
 	if st.gasRemaining < gas {
 		return nil, fmt.Errorf("%w: have %d, want %d", ErrIntrinsicGas, st.gasRemaining, gas)

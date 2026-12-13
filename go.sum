@@ -294,6 +294,8 @@ github.com/luxfi/formatting v1.1.1 h1:MJhVXIPh1dbysvYEjtaEA/Z0FUTiI7n0DwOF54FS08
 github.com/luxfi/formatting v1.1.1/go.mod h1:zhBWp6fLZduhpiAdPgVDdPVOyhw4FvwRUksF6+xKQCE=
 github.com/luxfi/geth v1.20.3 h1:EvDQxTm5QnfYhaX7y9d7/WU99Qz4t6UfMmk0TB/npok=
 github.com/luxfi/geth v1.20.3/go.mod h1:5vJMlOrSvz4ORC+fe16k+i0CUqTadmiFi9ldAHb5TE4=
+github.com/luxfi/geth v1.20.4-0.20261213021730-45f25af4ef11 h1:8U7JAKCYFTBp5I1o7HpVyEPLBEebwnO4uBlj9bBWYfg=
+github.com/luxfi/geth v1.20.4-0.20261213021730-45f25af4ef11/go.mod h1:4gMkI7VYoLxMaRN5cWdcbh6GDsPMw09PwUQkqchF7ww=
 github.com/luxfi/go-bip39 v1.2.0 h1:fx3pFuSGawCG4In6pA4OLLStqbgIqD1j8EygFskoHzY=
 github.com/luxfi/go-bip39 v1.2.0/go.mod h1:if+2OVbG4k4jKIuBt/Rse1KV1kgWQM5j5xFbUtwbNtc=
 github.com/luxfi/gpu v1.1.2 h1:xQupCMqb8L18WoBaMcTzVGP8856Nkhc+CkmqKzMw9nI=
@@ -332,6 +334,8 @@ github.com/luxfi/pq v1.1.2 h1:2lFZEO6dmkiOcx/MTZoE/p/tK10gexupX7pq32cFW7c=
 github.com/luxfi/pq v1.1.2/go.mod h1:EJbhitori580YRxxYxS06zAJefQm5BaXO6L+hJddiXg=
 github.com/luxfi/precompile v0.19.31 h1:de8vxleMDJ6Ob2zzlf31VPuohTS1ppNJMBhgGJtyPzM=
 github.com/luxfi/precompile v0.19.31/go.mod h1:nHfuuOcQdqfJwzfAr9Z+Hx6OECalyoIVF/L/x2kLg4A=
+github.com/luxfi/precompile v0.19.34-0.20261213024249-05261d3c31c0 h1:Wi015afm3LqWP2sy9JEozIuA356wQoh5YFBzLSi357U=
+github.com/luxfi/precompile v0.19.34-0.20261213024249-05261d3c31c0/go.mod h1:jp6z6JTpr+LWUpEOZhZ5In0hUcfKvEsiVSQZ0cGdbfk=
 github.com/luxfi/proto v1.4.2 h1:dEGTE7xOWVPTXRZNDBJfwh2Q19vE7MQBhyXXmWenw+8=
 github.com/luxfi/proto v1.4.2/go.mod h1:vwVkrC9ghhuCL8bluA59+G5jaD6WuqiDyd1iKh7yzOE=
 github.com/luxfi/resource v0.1.1 h1:k11s5xLGX85UWq/iLZyWLhnqeLTlp3FHEt8u/8AHdkY=

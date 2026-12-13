@@ -398,6 +398,11 @@ func (c *chainConfigAdapter) AllowedFeeRecipients() bool {
 	return extra.AllowFeeRecipients
 }
 
+// PQParams hands the binding precompile its chain id and timelocks.
+func (c *chainConfigAdapter) PQParams() (*big.Int, *uint64, *uint64) {
+	return c.config.ChainID, c.config.PQBindTimelock, c.config.PQRecoveryTimelock
+}
+
 func (c *chainConfigAdapter) IsDurango(time uint64) bool {
 	extra := params.GetExtra(c.config)
 	return extra.IsDurango(time)

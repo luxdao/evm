@@ -1006,6 +1006,12 @@ func parseGenesis(ctx context.Context, genesisBytes []byte, upgradeBytes []byte,
 			}
 		}
 		configExtra.UpgradeConfig = upgradeConfig
+		if pq := upgradeConfig.PQAccount; pq != nil {
+			g.Config.PQAccountTime = pq.AccountTime
+			g.Config.PQLegacyCutoffTime = pq.LegacyCutoffTime
+			g.Config.PQBindTimelock = pq.BindTimelock
+			g.Config.PQRecoveryTimelock = pq.RecoveryTimelock
+		}
 	}
 
 	if configExtra.NetworkUpgradeOverrides != nil {
