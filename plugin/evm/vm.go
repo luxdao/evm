@@ -1012,8 +1012,13 @@ func parseGenesis(ctx context.Context, genesisBytes []byte, upgradeBytes []byte,
 			g.Config.PQEcrecoverTime = pq.EcrecoverTime
 			g.Config.PQBindTimelock = pq.BindTimelock
 			g.Config.PQRecoveryTimelock = pq.RecoveryTimelock
-			g.Config.PQInstance = g.ToBlock().Hash()
 		}
+	}
+	// Whether the schedule came from upgrade.json or the genesis config, the binding
+	// signatures are salted with the genesis hash and the timelocks freeze with it.
+	if freeze := configExtra.PQTimelockFreeze(); freeze != nil || g.Config.PQAccountTime != nil || g.Config.PQBindTimelock != nil {
+		g.Config.PQTimelockTime = freeze
+		g.Config.PQInstance = g.ToBlock().Hash()
 	}
 
 	if configExtra.NetworkUpgradeOverrides != nil {

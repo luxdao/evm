@@ -171,14 +171,21 @@ const pqbindKey = "pqbindConfig"
 // the ecrecover switch no earlier than the account fork, and the binding
 // precompile active by the time the first of them fires.
 func (p *PQAccount) Verify(c *ChainConfig) error {
-	if p == nil || (p.AccountTime == nil && p.LegacyCutoffTime == nil && p.EcrecoverTime == nil) {
+	if p == nil {
+		return nil
+	}
+	anyTimelock := p.BindTimelock != nil || p.RecoveryTimelock != nil
+	if p.AccountTime == nil && p.LegacyCutoffTime == nil && p.EcrecoverTime == nil && !anyTimelock {
 		return nil
 	}
 	if !p.timelocksValid() {
-		return fmt.Errorf("pqAccount: bindTimelock and recoveryTimelock must be set and at least %d seconds", pqbind.MinTimelock)
+		return fmt.Errorf("pqAccount: bindTimelock and recoveryTimelock must both be set, between %d and %d seconds", pqbind.MinTimelock, pqbind.MaxTimelock)
 	}
 	if p.AccountTime == nil {
-		return errors.New("pqAccount: legacyCutoffTime and ecrecoverTime need accountTime")
+		if p.LegacyCutoffTime != nil || p.EcrecoverTime != nil {
+			return errors.New("pqAccount: legacyCutoffTime and ecrecoverTime need accountTime")
+		}
+		return nil // timelocks only: valid, and frozen from the first pqbindConfig activation
 	}
 	for name, t := range map[string]*uint64{"legacyCutoffTime": p.LegacyCutoffTime, "ecrecoverTime": p.EcrecoverTime} {
 		if t != nil && *t < *p.AccountTime {
@@ -196,8 +203,18 @@ func (p *PQAccount) Verify(c *ChainConfig) error {
 }
 
 func (p *PQAccount) timelocksValid() bool {
-	ok := func(t *uint64) bool { return t != nil && *t >= pqbind.MinTimelock }
+	ok := func(t *uint64) bool { return t != nil && *t >= pqbind.MinTimelock && *t <= pqbind.MaxTimelock }
 	return ok(p.BindTimelock) && ok(p.RecoveryTimelock)
+}
+
+// PQTimelockFreeze is when the timelocks stop being changeable: the earlier of the
+// first pqbindConfig activation and accountTime. nil when neither is scheduled.
+func (c *ChainConfig) PQTimelockFreeze() *uint64 {
+	first := c.pqbindActiveFrom()
+	if p := c.UpgradeConfig.PQAccount; p != nil && p.AccountTime != nil && (first == nil || *p.AccountTime < *first) {
+		first = p.AccountTime
+	}
+	return first
 }
 
 // PQAccount returns the migration schedule, or nil when none is set.

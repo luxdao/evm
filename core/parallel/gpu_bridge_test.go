@@ -8,6 +8,9 @@ package parallel
 import (
 	"math/big"
 	"testing"
+
+	"github.com/luxfi/geth/common"
+	"github.com/luxfi/geth/core/types"
 )
 
 // TestRecoverV_LegacyValid verifies valid legacy V values (27, 28).
@@ -149,5 +152,18 @@ func TestSecp256k1HalfN_IsPositive(t *testing.T) {
 	}
 	if secp256k1halfN.BitLen() < 200 {
 		t.Fatalf("secp256k1halfN seems too small: %d bits", secp256k1halfN.BitLen())
+	}
+}
+
+// An ML-DSA transaction is never fed to the secp256k1 batch: its sender is the
+// declared From, verified on the CPU path.
+func TestBatchEcrecoverSkipsPQAccountTx(t *testing.T) {
+	tx := types.NewTx(&types.PQAccountTx{ChainID: big.NewInt(1), From: common.Address{1}})
+	addrs, err := (&gpuBridge{}).BatchEcrecover([]*types.Transaction{tx})
+	if err != nil {
+		t.Skipf("no GPU batch backend: %v", err)
+	}
+	if len(addrs) != 0 {
+		t.Fatalf("clause: a 0x43 tx must not be recovered as secp256k1, got %v", addrs)
 	}
 }

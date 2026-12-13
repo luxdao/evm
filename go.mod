@@ -25,7 +25,7 @@ require (
 	github.com/luxfi/dex v1.14.2
 	github.com/luxfi/filesystem v0.0.1
 	github.com/luxfi/formatting v1.1.1
-	github.com/luxfi/geth v1.20.4-0.20261213030416-c0d592b160f7
+	github.com/luxfi/geth v1.20.4-0.20261213033653-80645c272c3f
 	github.com/luxfi/go-bip39 v1.2.0
 	github.com/luxfi/gpu v1.1.2
 	github.com/luxfi/ids v1.3.2
@@ -35,7 +35,7 @@ require (
 	github.com/luxfi/math/safe v0.0.1
 	github.com/luxfi/metric v1.8.1
 	github.com/luxfi/p2p v1.22.1
-	github.com/luxfi/precompile v0.19.34-0.20261213031137-4da597cca0a2
+	github.com/luxfi/precompile v0.19.34-0.20261213033954-9414bbd0232e
 	github.com/luxfi/runtime v1.3.1
 	github.com/luxfi/sys v0.1.0
 	github.com/luxfi/timer v1.1.1

@@ -137,4 +137,7 @@ func TestPoolEvictsClassicalTxWhenBindingActivates(t *testing.T) {
 	if p.Has(tx.Hash()) {
 		t.Fatal("clause: a pooled classical tx must be evicted once its sender's binding is active")
 	}
+	if len(p.pending) != 0 || len(p.queue) != 0 || p.all.Slots() != 0 {
+		t.Fatalf("clause: eviction must go through pool accounting: pending=%d queue=%d slots=%d", len(p.pending), len(p.queue), p.all.Slots())
+	}
 }

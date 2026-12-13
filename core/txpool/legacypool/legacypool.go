@@ -2167,11 +2167,18 @@ func (pool *LegacyPool) evictPQRefused() {
 			DataLen: len(tx.Data()), Authorities: tx.SetCodeAuthorities(),
 		}) != nil
 	}
+	var drop []common.Hash
 	for _, set := range []map[common.Address]*list{pool.pending, pool.queue} {
 		for _, l := range set {
-			for _, tx := range l.txs.Filter(refused) {
-				pool.all.Remove(tx.Hash())
+			for _, tx := range l.txs.Flatten() {
+				if refused(tx) {
+					drop = append(drop, tx.Hash())
+				}
 			}
 		}
+	}
+	// removeTx keeps the lookup, price heap, cost totals and gauges consistent.
+	for _, h := range drop {
+		pool.removeTx(h, true, true)
 	}
 }
