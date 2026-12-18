@@ -13,7 +13,7 @@ package core
 import (
 	"testing"
 
-	"github.com/luxfi/geth/core/vm"
+	"lux.network/geth/core/vm"
 )
 
 // precompile_env_call_test.go pins the PRODUCER side of the ERC-20 settlement env

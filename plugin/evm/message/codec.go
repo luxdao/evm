@@ -7,9 +7,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/constants"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/util/wrappers"
+	"lux.network/constants"
+	"lux.network/geth/common"
+	"lux.network/util/wrappers"
 )
 
 // Wire format

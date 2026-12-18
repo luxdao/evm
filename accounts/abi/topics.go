@@ -34,9 +34,9 @@ import (
 	"math/big"
 	"reflect"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/geth/common"
-	math "github.com/luxfi/math/big"
+	"lux.network/geth/crypto"
+	"lux.network/geth/common"
+	math "lux.network/geth/common/math"
 )
 
 // packTopic packs rule into the corresponding hash value for a log's topic

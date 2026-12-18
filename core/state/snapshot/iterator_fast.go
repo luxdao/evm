@@ -32,7 +32,7 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 	"golang.org/x/exp/slices"
 )
 

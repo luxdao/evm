@@ -6,11 +6,11 @@ package core
 import (
 	"fmt"
 
-	"github.com/luxfi/evm/plugin/evm/customrawdb"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	log "github.com/luxfi/log"
+	"lux.network/evm/plugin/evm/customrawdb"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	log "lux.network/log"
 )
 
 // FinalizeRewind persists and cleans up an accepted-tip rewind AFTER the chain

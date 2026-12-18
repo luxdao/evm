@@ -7,8 +7,8 @@ import (
 	"math/big"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/evm/params/extras"
-	"github.com/luxfi/geth/common"
+	"lux.network/evm/params/extras"
+	"lux.network/geth/common"
 )
 
 // Configure applies the state upgrade to the state.

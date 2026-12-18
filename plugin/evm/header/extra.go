@@ -8,9 +8,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/evm/params/extras"
-	"github.com/luxfi/evm/plugin/evm/upgrade/feewindow"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/evm/params/extras"
+	"lux.network/evm/plugin/evm/upgrade/feewindow"
+	"lux.network/geth/core/types"
 )
 
 const (

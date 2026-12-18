@@ -6,8 +6,8 @@ package modules
 import (
 	"bytes"
 
-	"github.com/luxfi/evm/precompile/contract"
-	"github.com/luxfi/geth/common"
+	"lux.network/evm/precompile/contract"
+	"lux.network/geth/common"
 )
 
 type Module struct {

@@ -4,11 +4,11 @@
 package statesync
 
 import (
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/ethdb"
-	"github.com/luxfi/geth/trie"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	"lux.network/geth/ethdb"
+	"lux.network/geth/trie"
 )
 
 // writeAccountSnapshot stores the account represented by [acc] to the snapshot at [accHash], using

@@ -6,9 +6,9 @@ package validators
 import (
 	"context"
 
-	"github.com/luxfi/ids"
-	consensuscontext "github.com/luxfi/runtime"
-	validators "github.com/luxfi/validators"
+	"lux.network/ids"
+	consensuscontext "lux.network/runtime"
+	validators "lux.network/validators"
 )
 
 // ConsensusStateWrapper wraps consensuscontext.ValidatorState to implement validators.State

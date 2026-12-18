@@ -34,14 +34,14 @@ import (
 	"math"
 	"math/big"
 
-	"github.com/luxfi/evm/core"
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/core/vm"
-	ethparams "github.com/luxfi/geth/params"
-	log "github.com/luxfi/log"
+	"lux.network/evm/core"
+	"lux.network/evm/core/state"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/core/vm"
+	ethparams "lux.network/geth/params"
+	log "lux.network/log"
 )
 
 // Options are the contextual parameters to execute the requested call.

@@ -6,8 +6,8 @@ package customrawdb
 import (
 	"testing"
 
-	"github.com/luxfi/geth/common"
-	ethrawdb "github.com/luxfi/geth/core/rawdb"
+	"lux.network/geth/common"
+	ethrawdb "lux.network/geth/core/rawdb"
 	"github.com/stretchr/testify/require"
 )
 

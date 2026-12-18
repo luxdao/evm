@@ -6,10 +6,10 @@ package evm
 import (
 	"testing"
 
-	"github.com/luxfi/evm/core"
-	gethcommon "github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/ethdb"
+	"lux.network/evm/core"
+	gethcommon "lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/ethdb"
 	"github.com/stretchr/testify/require"
 )
 

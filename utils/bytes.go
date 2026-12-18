@@ -3,7 +3,7 @@
 
 package utils
 
-import "github.com/luxfi/geth/common"
+import "lux.network/geth/common"
 
 // IncrOne increments bytes value by one
 func IncrOne(bytes []byte) {

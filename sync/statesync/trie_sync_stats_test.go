@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/geth/metrics"
+	"lux.network/geth/metrics"
 	"github.com/stretchr/testify/require"
 )
 

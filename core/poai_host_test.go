@@ -17,22 +17,22 @@ import (
 
 	"github.com/cloudflare/circl/sign/mldsa/mldsa65"
 	"github.com/holiman/uint256"
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/consensus/dummy"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/params/extras"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/core/vm"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/precompile/ai"
-	"github.com/luxfi/precompile/poai"
-	"github.com/luxfi/warp"
+	"lux.network/geth/crypto"
+	"lux.network/evm/consensus/dummy"
+	"lux.network/evm/params"
+	"lux.network/evm/params/extras"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	"lux.network/geth/core/vm"
+	"lux.network/ids"
+	"lux.network/precompile/ai"
+	"lux.network/precompile/poai"
+	"lux.network/warp"
 	"github.com/stretchr/testify/require"
 
 	// The one import that makes every Lux chain able to load the PoAI module.
-	_ "github.com/luxfi/evm/precompile/registry"
+	_ "lux.network/evm/precompile/registry"
 )
 
 // A genesis that carries aiMiningConfig activates the Proof-of-AI precompile at

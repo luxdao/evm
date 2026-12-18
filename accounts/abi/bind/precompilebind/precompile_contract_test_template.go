@@ -17,11 +17,11 @@ import (
 	"math/big"
 
 	{{- if .Contract.AllowList}}
-	"github.com/luxfi/evm/precompile/allowlist/allowlisttest"
+	"lux.network/evm/precompile/allowlist/allowlisttest"
 	{{- end}}
-	"github.com/luxfi/evm/precompile/precompiletest"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/vm"
+	"lux.network/evm/precompile/precompiletest"
+	"lux.network/geth/common"
+	"lux.network/geth/core/vm"
 	"github.com/stretchr/testify/require"
 )
 

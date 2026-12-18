@@ -7,7 +7,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/luxfi/util"
+	"lux.network/util"
 	"github.com/stretchr/testify/require"
 )
 

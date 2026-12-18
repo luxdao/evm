@@ -35,8 +35,8 @@ import (
 	"math"
 	"strings"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/common/hexutil"
+	"lux.network/geth/common"
+	"lux.network/geth/common/hexutil"
 )
 
 // API describes the set of methods offered over the RPC interface

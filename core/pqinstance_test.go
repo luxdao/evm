@@ -2,20 +2,20 @@ package core
 
 import (
 	"encoding/json"
-	"github.com/luxfi/evm/params/extras"
-	_ "github.com/luxfi/evm/precompile/registry"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/runtime"
+	"lux.network/evm/params/extras"
+	_ "lux.network/evm/precompile/registry"
+	"lux.network/ids"
+	"lux.network/runtime"
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	ethparams "github.com/luxfi/geth/params"
-	"github.com/luxfi/geth/trie"
-	"github.com/luxfi/geth/triedb"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	ethparams "lux.network/geth/params"
+	"lux.network/geth/trie"
+	"lux.network/geth/triedb"
 	"github.com/stretchr/testify/require"
 )
 

@@ -8,16 +8,16 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/geth/common/hexutil"
-	"github.com/luxfi/ids"
-	log "github.com/luxfi/log"
-	"github.com/luxfi/runtime"
-	"github.com/luxfi/validators"
-	"github.com/luxfi/warp"
-	"github.com/luxfi/warp/payload"
+	"lux.network/crypto/bls"
+	"lux.network/geth/common/hexutil"
+	"lux.network/ids"
+	log "lux.network/log"
+	"lux.network/runtime"
+	"lux.network/validators"
+	"lux.network/warp"
+	"lux.network/warp/payload"
 
-	warpvalidators "github.com/luxfi/evm/warp/validators"
+	warpvalidators "lux.network/evm/warp/validators"
 )
 
 var errNoValidators = errors.New("cannot aggregate signatures from network with no validators")

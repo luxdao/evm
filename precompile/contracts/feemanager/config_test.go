@@ -7,12 +7,12 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/evm/commontype"
-	"github.com/luxfi/evm/precompile/allowlist/allowlisttest"
-	"github.com/luxfi/evm/precompile/precompileconfig"
-	"github.com/luxfi/evm/precompile/precompiletest"
-	"github.com/luxfi/evm/utils"
-	"github.com/luxfi/geth/common"
+	"lux.network/evm/commontype"
+	"lux.network/evm/precompile/allowlist/allowlisttest"
+	"lux.network/evm/precompile/precompileconfig"
+	"lux.network/evm/precompile/precompiletest"
+	"lux.network/evm/utils"
+	"lux.network/geth/common"
 	"go.uber.org/mock/gomock"
 )
 

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 // TestWriteSentinel_AtomicAndRoundtrip exercises the persistence helper that

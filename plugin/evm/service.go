@@ -8,9 +8,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/luxfi/evm/plugin/evm/client"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/math/set"
+	"lux.network/evm/plugin/evm/client"
+	"lux.network/ids"
+	"lux.network/math/set"
 )
 
 type ValidatorsAPI struct {

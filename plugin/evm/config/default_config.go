@@ -6,7 +6,7 @@ package config
 import (
 	"time"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 const (

@@ -4,9 +4,9 @@
 package contract
 
 import (
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/vm/chains/atomic"
+	"lux.network/geth/common"
+	"lux.network/ids"
+	"lux.network/vm/chains/atomic"
 )
 
 // AtomicState is the OPTIONAL host capability the EVM's AccessibleState

@@ -14,13 +14,13 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/consensus/dummy"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/params/extras"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/geth/crypto"
+	"lux.network/evm/consensus/dummy"
+	"lux.network/evm/params"
+	"lux.network/evm/params/extras"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
 )
 
 // Mainnet's upgrade.json activates aiMiningConfig with a timestamp and nothing else. The chain must boot

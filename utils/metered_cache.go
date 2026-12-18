@@ -8,8 +8,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/luxfi/cache/bytecache"
-	"github.com/luxfi/metric"
+	"lux.network/cache/bytecache"
+	"lux.network/metric"
 )
 
 // MeteredCache wraps *bytecache.Cache and periodically pulls stats from it.

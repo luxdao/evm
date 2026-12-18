@@ -35,7 +35,7 @@ import (
 	"math/big"
 	"reflect"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 var (

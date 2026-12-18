@@ -6,9 +6,9 @@ package consensus
 import (
 	"context"
 
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/ids"
-	consensuscontext "github.com/luxfi/runtime"
+	"lux.network/crypto/bls"
+	"lux.network/ids"
+	consensuscontext "lux.network/runtime"
 )
 
 // Context keys for consensus-related values

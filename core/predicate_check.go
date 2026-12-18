@@ -7,14 +7,14 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/params/extras"
-	"github.com/luxfi/evm/precompile/precompileconfig"
-	"github.com/luxfi/evm/predicate"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	log "github.com/luxfi/log"
-	"github.com/luxfi/math/set"
+	"lux.network/evm/params"
+	"lux.network/evm/params/extras"
+	"lux.network/evm/precompile/precompileconfig"
+	"lux.network/evm/predicate"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	log "lux.network/log"
+	"lux.network/math/set"
 )
 
 var ErrMissingPredicateContext = errors.New("missing predicate context")

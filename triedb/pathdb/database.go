@@ -32,15 +32,15 @@ import (
 	"io"
 	"sync"
 
-	"github.com/luxfi/evm/core/stateconf"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/ethdb"
-	"github.com/luxfi/geth/trie/trienode"
-	"github.com/luxfi/geth/trie/triestate"
-	log "github.com/luxfi/log"
+	"lux.network/evm/core/stateconf"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	"lux.network/geth/ethdb"
+	"lux.network/geth/trie/trienode"
+	"lux.network/geth/trie/triestate"
+	log "lux.network/log"
 )
 
 const (

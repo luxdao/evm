@@ -15,9 +15,9 @@ import (
 	reflect "reflect"
 
 	uint256 "github.com/holiman/uint256"
-	precompileconfig "github.com/luxfi/evm/precompile/precompileconfig"
-	common "github.com/luxfi/geth/common"
-	types "github.com/luxfi/geth/core/types"
+	precompileconfig "lux.network/evm/precompile/precompileconfig"
+	common "lux.network/geth/common"
+	types "lux.network/geth/core/types"
 	gomock "go.uber.org/mock/gomock"
 )
 

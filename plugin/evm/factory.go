@@ -4,9 +4,9 @@
 package evm
 
 import (
-	"github.com/luxfi/ids"
-	log "github.com/luxfi/log"
-	"github.com/luxfi/vm"
+	"lux.network/ids"
+	log "lux.network/log"
+	"lux.network/vm"
 )
 
 var (

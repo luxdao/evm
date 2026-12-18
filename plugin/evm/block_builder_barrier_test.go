@@ -7,7 +7,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 // The builder must not build while the transaction pool is still catching up to the

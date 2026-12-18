@@ -5,13 +5,13 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/crypto/mldsa"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/pqbind"
-	"github.com/luxfi/geth/core/tracing"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/geth/crypto"
+	"lux.network/crypto/mldsa"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/geth/core/pqbind"
+	"lux.network/geth/core/tracing"
+	"lux.network/geth/core/types"
 )
 
 func pqPool(t *testing.T, bound bool) (*LegacyPool, common.Address, *mldsa.PrivateKey, func(uint64) *types.Transaction) {

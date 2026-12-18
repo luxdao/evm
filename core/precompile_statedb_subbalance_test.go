@@ -14,8 +14,8 @@ import (
 	"testing"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/tracing"
+	"lux.network/geth/common"
+	"lux.network/geth/core/tracing"
 )
 
 // precompile_statedb_subbalance_test.go pins the fix for a LATENT bug: the

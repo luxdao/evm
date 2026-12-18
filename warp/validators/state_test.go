@@ -7,9 +7,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/luxfi/constants"
-	"github.com/luxfi/ids"
-	validators "github.com/luxfi/validators"
+	"lux.network/constants"
+	"lux.network/ids"
+	validators "lux.network/validators"
 	"github.com/stretchr/testify/require"
 )
 

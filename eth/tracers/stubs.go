@@ -4,7 +4,7 @@
 package tracers
 
 import (
-	"github.com/luxfi/evm/rpc"
+	"lux.network/evm/rpc"
 )
 
 // StateReleaseFunc is a function that releases the state after tracing.

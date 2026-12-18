@@ -8,9 +8,9 @@ import (
 	"reflect"
 	"time"
 
-	"github.com/luxfi/evm/utils"
-	ethparams "github.com/luxfi/geth/params"
-	"github.com/luxfi/upgrade"
+	"lux.network/evm/utils"
+	ethparams "lux.network/geth/params"
+	"lux.network/upgrade"
 )
 
 var errCannotBeNil = fmt.Errorf("timestamp cannot be nil")

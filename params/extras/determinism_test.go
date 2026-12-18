@@ -7,8 +7,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/luxfi/evm/precompile/modules"
-	"github.com/luxfi/geth/common"
+	"lux.network/evm/precompile/modules"
+	"lux.network/geth/common"
 	"github.com/stretchr/testify/require"
 )
 

@@ -34,7 +34,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 const testSectionSize = 4096

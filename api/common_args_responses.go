@@ -6,10 +6,10 @@ package api // Copied from luxfi/node to remove dependency
 import (
 	"encoding/json"
 
-	"github.com/luxfi/formatting"
-	"github.com/luxfi/ids"
+	"lux.network/formatting"
+	"lux.network/ids"
 
-	avajson "github.com/luxfi/evm/utils/json"
+	avajson "lux.network/evm/utils/json"
 )
 
 // This file contains structs used in arguments and responses in services

@@ -7,10 +7,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/math/set"
-	"github.com/luxfi/timer/mockable"
-	"github.com/luxfi/validators/uptime"
+	"lux.network/ids"
+	"lux.network/math/set"
+	"lux.network/timer/mockable"
+	"lux.network/validators/uptime"
 )
 
 // nodeUptime tracks uptime information for a single node

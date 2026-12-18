@@ -8,16 +8,16 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/trie/trienode"
-	"github.com/luxfi/geth/triedb"
+	"lux.network/geth/crypto"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	"lux.network/geth/trie/trienode"
+	"lux.network/geth/triedb"
 
-	// "github.com/luxfi/evm/triedb/firewood"
+	// "lux.network/evm/triedb/firewood"
 	"github.com/holiman/uint256"
-	"github.com/luxfi/geth/triedb/hashdb"
+	"lux.network/geth/triedb/hashdb"
 	"github.com/stretchr/testify/require"
 )
 

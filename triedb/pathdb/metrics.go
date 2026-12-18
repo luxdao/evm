@@ -28,10 +28,10 @@
 package pathdb
 
 import (
-	"github.com/luxfi/geth/metrics"
+	"lux.network/geth/metrics"
 
 	// Force geth metrics of the same name to be registered first.
-	_ "github.com/luxfi/geth/triedb/pathdb"
+	_ "lux.network/geth/triedb/pathdb"
 )
 
 // ====== If resolving merge conflicts ======

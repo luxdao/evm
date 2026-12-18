@@ -39,7 +39,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/luxfi/math"
+	"lux.network/geth/common/math"
 	"github.com/urfave/cli/v2"
 )
 

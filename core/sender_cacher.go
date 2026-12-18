@@ -30,8 +30,8 @@ package core
 import (
 	"sync"
 
-	"github.com/luxfi/evm/core/parallel"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/evm/core/parallel"
+	"lux.network/geth/core/types"
 )
 
 // txSenderCacherRequest is a request for recovering transaction senders with a

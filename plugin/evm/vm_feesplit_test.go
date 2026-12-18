@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/ids"
+	"lux.network/evm/params"
+	"lux.network/ids"
 	"github.com/stretchr/testify/require"
 )
 

@@ -6,7 +6,7 @@ package stats
 import (
 	"time"
 
-	"github.com/luxfi/geth/metrics"
+	"lux.network/geth/metrics"
 )
 
 // HandlerStats reports metrics for the state sync handlers.

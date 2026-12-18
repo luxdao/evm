@@ -7,9 +7,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/luxfi/evm/rpc"
-	"github.com/luxfi/geth/common/hexutil"
-	"github.com/luxfi/ids"
+	"lux.network/evm/rpc"
+	"lux.network/geth/common/hexutil"
+	"lux.network/ids"
 )
 
 var _ Client = (*client)(nil)

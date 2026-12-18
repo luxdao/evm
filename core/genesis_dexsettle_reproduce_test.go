@@ -19,16 +19,16 @@ import (
 	"testing"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/evm/precompile/registry"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/tracing"
-	gethtypes "github.com/luxfi/geth/core/types"
+	"lux.network/evm/core/state"
+	"lux.network/evm/precompile/registry"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/tracing"
+	gethtypes "lux.network/geth/core/types"
 	"github.com/stretchr/testify/require"
 
 	// Register the full precompile set (incl. the AlwaysOn DEX settlement module at
 	// 0x9999), exactly as the production node does.
-	_ "github.com/luxfi/evm/precompile/registry"
+	_ "lux.network/evm/precompile/registry"
 )
 
 // This file is the ship-gate regression for the DEX settlement precompile (0x9999)

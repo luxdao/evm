@@ -9,11 +9,11 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/evm/core/state/snapshot"
-	syncclient "github.com/luxfi/evm/sync/client"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/ethdb"
-	"github.com/luxfi/geth/triedb"
+	"lux.network/evm/core/state/snapshot"
+	syncclient "lux.network/evm/sync/client"
+	"lux.network/geth/common"
+	"lux.network/geth/ethdb"
+	"lux.network/geth/triedb"
 	"golang.org/x/sync/errgroup"
 )
 

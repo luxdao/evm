@@ -33,8 +33,8 @@ import (
 	"math"
 	"time"
 
-	"github.com/luxfi/geth/common"
-	log "github.com/luxfi/log"
+	"lux.network/geth/common"
+	log "lux.network/log"
 )
 
 // generatorStats is a collection of statistics gathered by the snapshot generator

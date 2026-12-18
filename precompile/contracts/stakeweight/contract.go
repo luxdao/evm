@@ -10,11 +10,11 @@ import (
 	"math"
 	"math/big"
 
-	"github.com/luxfi/evm/accounts/abi"
-	"github.com/luxfi/evm/precompile/contract"
-	"github.com/luxfi/evm/predicate"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/math/set"
+	"lux.network/evm/accounts/abi"
+	"lux.network/evm/precompile/contract"
+	"lux.network/evm/predicate"
+	"lux.network/geth/common"
+	"lux.network/math/set"
 )
 
 // GetVerifiedStakeWeightGasCost prices the state read Run() performs. The

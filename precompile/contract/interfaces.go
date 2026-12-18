@@ -9,9 +9,9 @@ import (
 	"math/big"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/evm/precompile/precompileconfig"
-	"github.com/luxfi/geth/common"
-	ethtypes "github.com/luxfi/geth/core/types"
+	"lux.network/evm/precompile/precompileconfig"
+	"lux.network/geth/common"
+	ethtypes "lux.network/geth/core/types"
 )
 
 // StatefulPrecompiledContract is the interface for executing a precompiled contract

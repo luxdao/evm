@@ -11,22 +11,22 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/luxfi/geth/rlp"
-	log "github.com/luxfi/log"
+	"lux.network/geth/rlp"
+	log "lux.network/log"
 
-	"github.com/luxfi/evm/core"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/params/extras"
-	"github.com/luxfi/evm/plugin/evm/customtypes"
-	"github.com/luxfi/evm/plugin/evm/header"
-	"github.com/luxfi/evm/precompile/precompileconfig"
-	"github.com/luxfi/evm/predicate"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/evm/core"
+	"lux.network/evm/params"
+	"lux.network/evm/params/extras"
+	"lux.network/evm/plugin/evm/customtypes"
+	"lux.network/evm/plugin/evm/header"
+	"lux.network/evm/precompile/precompileconfig"
+	"lux.network/evm/predicate"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
 
-	"github.com/luxfi/consensus/core/choices"
-	"github.com/luxfi/ids"
-	block "github.com/luxfi/vm/chain"
+	"lux.network/consensus/core/choices"
+	"lux.network/ids"
+	block "lux.network/vm/chain"
 )
 
 var (

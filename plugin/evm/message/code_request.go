@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/ids"
+	"lux.network/geth/common"
+	"lux.network/ids"
 )
 
 var _ Request = CodeRequest{}

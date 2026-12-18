@@ -18,11 +18,11 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/evm/params/extras"
+	"lux.network/evm/params/extras"
 	// Side-effect import already brought in by upgrade_unmarshal_test.go,
 	// but we re-declare it here to make the file self-contained for
 	// readers who diff this file in isolation.
-	_ "github.com/luxfi/evm/precompile/registry"
+	_ "lux.network/evm/precompile/registry"
 )
 
 // canonicalTestnetUpgrade is the byte-for-byte vendored copy of

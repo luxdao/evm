@@ -3,14 +3,14 @@ package evm
 import (
 	"context"
 	"encoding/json"
-	"github.com/luxfi/evm/params/extras"
-	_ "github.com/luxfi/evm/precompile/registry"
+	"lux.network/evm/params/extras"
+	_ "lux.network/evm/precompile/registry"
 	"testing"
 
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/runtime"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/ids"
+	"lux.network/runtime"
 	"github.com/stretchr/testify/require"
 )
 

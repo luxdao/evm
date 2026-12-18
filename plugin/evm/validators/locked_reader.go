@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/luxfi/evm/plugin/evm/validators/interfaces"
-	stateinterfaces "github.com/luxfi/evm/plugin/evm/validators/state/interfaces"
-	"github.com/luxfi/ids"
+	"lux.network/evm/plugin/evm/validators/interfaces"
+	stateinterfaces "lux.network/evm/plugin/evm/validators/state/interfaces"
+	"lux.network/ids"
 )
 
 type RLocker interface {

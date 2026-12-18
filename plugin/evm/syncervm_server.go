@@ -7,12 +7,12 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/luxfi/database"
-	block "github.com/luxfi/vm/chain"
+	"lux.network/database"
+	block "lux.network/vm/chain"
 
-	"github.com/luxfi/evm/core"
-	"github.com/luxfi/evm/plugin/evm/message"
-	log "github.com/luxfi/log"
+	"lux.network/evm/core"
+	"lux.network/evm/plugin/evm/message"
+	log "lux.network/log"
 )
 
 type stateSyncServerConfig struct {

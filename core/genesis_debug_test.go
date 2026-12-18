@@ -4,11 +4,11 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/evm/consensus/dummy"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/vm"
-	"github.com/luxfi/geth/triedb"
+	"lux.network/evm/consensus/dummy"
+	"lux.network/evm/params"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/vm"
+	"lux.network/geth/triedb"
 	"github.com/stretchr/testify/require"
 )
 

@@ -12,8 +12,8 @@ package precompileconfig
 import (
 	reflect "reflect"
 
-	commontype "github.com/luxfi/evm/commontype"
-	common "github.com/luxfi/geth/common"
+	commontype "lux.network/evm/commontype"
+	common "lux.network/geth/common"
 	gomock "go.uber.org/mock/gomock"
 )
 

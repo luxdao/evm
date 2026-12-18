@@ -8,7 +8,7 @@ import (
 
 	"go.opentelemetry.io/otel/attribute"
 
-	"github.com/luxfi/trace"
+	"lux.network/trace"
 
 	oteltrace "go.opentelemetry.io/otel/trace"
 )

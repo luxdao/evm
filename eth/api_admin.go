@@ -36,9 +36,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	log "github.com/luxfi/log"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	log "lux.network/log"
 )
 
 // AdminAPI is the collection of Ethereum full node related APIs for node

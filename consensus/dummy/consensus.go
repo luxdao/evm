@@ -9,19 +9,19 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/luxfi/evm/consensus"
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/params/extras"
-	"github.com/luxfi/evm/plugin/evm/customtypes"
-	"github.com/luxfi/evm/plugin/evm/vmerrors"
-	"github.com/luxfi/evm/utils"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/trie"
-	"github.com/luxfi/timer/mockable"
+	"lux.network/evm/consensus"
+	"lux.network/evm/core/state"
+	"lux.network/evm/params"
+	"lux.network/evm/params/extras"
+	"lux.network/evm/plugin/evm/customtypes"
+	"lux.network/evm/plugin/evm/vmerrors"
+	"lux.network/evm/utils"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/trie"
+	"lux.network/timer/mockable"
 
-	customheader "github.com/luxfi/evm/plugin/evm/header"
+	customheader "lux.network/evm/plugin/evm/header"
 )
 
 var (

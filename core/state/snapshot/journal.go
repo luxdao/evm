@@ -33,13 +33,13 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/luxfi/evm/plugin/evm/customrawdb"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/ethdb"
-	"github.com/luxfi/geth/rlp"
-	"github.com/luxfi/geth/triedb"
-	log "github.com/luxfi/log"
+	"lux.network/evm/plugin/evm/customrawdb"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/ethdb"
+	"lux.network/geth/rlp"
+	"lux.network/geth/triedb"
+	log "lux.network/log"
 )
 
 // journalGenerator is a disk layer entry containing the generator progress marker.

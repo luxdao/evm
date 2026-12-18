@@ -11,8 +11,8 @@ import (
 	"net/http"
 	"os"
 
-	log "github.com/luxfi/log"
-	"github.com/luxfi/metric"
+	log "lux.network/log"
+	"lux.network/metric"
 )
 
 type Metrics struct {

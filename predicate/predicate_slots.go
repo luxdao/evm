@@ -4,9 +4,9 @@
 package predicate
 
 import (
-	"github.com/luxfi/evm/utils"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/evm/utils"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
 )
 
 type PredicaterExistChecker interface {

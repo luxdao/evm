@@ -31,9 +31,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/ethdb"
-	log "github.com/luxfi/log"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/ethdb"
+	log "lux.network/log"
 )
 
 // TxIndexProgress is the struct describing the progress for transaction indexing.

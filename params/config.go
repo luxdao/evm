@@ -32,9 +32,9 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/luxfi/evm/params/extras"
-	"github.com/luxfi/evm/utils"
-	ethparams "github.com/luxfi/geth/params"
+	"lux.network/evm/params/extras"
+	"lux.network/evm/utils"
+	ethparams "lux.network/geth/params"
 )
 
 // Guarantees extras initialisation before a call to [params.ChainConfig.Rules].

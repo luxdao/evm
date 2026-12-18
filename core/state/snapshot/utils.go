@@ -32,10 +32,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/ethdb"
-	log "github.com/luxfi/log"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/ethdb"
+	log "lux.network/log"
 )
 
 // CheckDanglingStorage iterates the snap storage data, and verifies that all

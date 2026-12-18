@@ -4,9 +4,9 @@
 package syncutils
 
 import (
-	"github.com/luxfi/evm/core/state/snapshot"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/ethdb"
+	"lux.network/evm/core/state/snapshot"
+	"lux.network/geth/core/types"
+	"lux.network/geth/ethdb"
 )
 
 var (

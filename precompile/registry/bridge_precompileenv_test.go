@@ -8,13 +8,13 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/evm/precompile/contract"
-	"github.com/luxfi/evm/precompile/precompileconfig"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	gethvm "github.com/luxfi/geth/core/vm"
-	"github.com/luxfi/geth/params"
-	"github.com/luxfi/precompile/dex"
+	"lux.network/evm/precompile/contract"
+	"lux.network/evm/precompile/precompileconfig"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	gethvm "lux.network/geth/core/vm"
+	"lux.network/geth/params"
+	"lux.network/precompile/dex"
 )
 
 // settleSelf is the 0x9999 DEX settlement address — the canonical self the bridge

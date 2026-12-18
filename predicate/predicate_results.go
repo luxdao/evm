@@ -11,9 +11,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/luxfi/constants"
-	"github.com/luxfi/evm/plugin/evm/upgrade/feewindow"
-	"github.com/luxfi/geth/common"
+	"lux.network/constants"
+	"lux.network/evm/plugin/evm/upgrade/feewindow"
+	"lux.network/geth/common"
 )
 
 const (

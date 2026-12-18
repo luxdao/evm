@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/luxfi/evm/core"
+	"lux.network/evm/core"
 )
 
 func hashOf(path string) (out string) {

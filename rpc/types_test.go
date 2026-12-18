@@ -33,7 +33,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 func TestBlockNumberJSONUnmarshal(t *testing.T) {

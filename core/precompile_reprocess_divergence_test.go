@@ -8,10 +8,10 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/core/vm"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/runtime"
+	"lux.network/geth/core/types"
+	"lux.network/geth/core/vm"
+	"lux.network/ids"
+	"lux.network/runtime"
 	"github.com/stretchr/testify/require"
 )
 

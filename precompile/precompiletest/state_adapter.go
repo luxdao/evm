@@ -5,10 +5,10 @@ package precompiletest
 
 import (
 	"github.com/holiman/uint256"
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/evm/precompile/contract"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/tracing"
+	"lux.network/evm/core/state"
+	"lux.network/evm/precompile/contract"
+	"lux.network/geth/common"
+	"lux.network/geth/core/tracing"
 )
 
 // StateDBAdapter wraps *state.StateDB to implement contract.StateDB

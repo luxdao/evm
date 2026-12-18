@@ -7,13 +7,13 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/evm/consensus/dummy"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/plugin/evm/upgrade/legacy"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/vm"
-	"github.com/luxfi/runtime"
+	"lux.network/evm/consensus/dummy"
+	"lux.network/evm/params"
+	"lux.network/evm/plugin/evm/upgrade/legacy"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/vm"
+	"lux.network/runtime"
 	"github.com/stretchr/testify/require"
 )
 

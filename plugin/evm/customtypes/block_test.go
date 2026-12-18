@@ -33,18 +33,18 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/evm/internal/blocktest"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/rlp"
-	"github.com/luxfi/math"
+	"lux.network/geth/crypto"
+	"lux.network/evm/internal/blocktest"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/rlp"
+	"lux.network/geth/common/math"
 
 	// This test file has to be in package types_test to avoid a circular
 	// dependency when importing `params`. We dot-import the package to mimic
 	// regular same-package behaviour.
-	. "github.com/luxfi/evm/plugin/evm/customtypes"
+	. "lux.network/evm/plugin/evm/customtypes"
 )
 
 func TestBlockEncoding(t *testing.T) {

@@ -31,10 +31,10 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/trie/trienode"
-	"github.com/luxfi/geth/trie/triestate"
-	log "github.com/luxfi/log"
+	"lux.network/geth/common"
+	"lux.network/geth/trie/trienode"
+	"lux.network/geth/trie/triestate"
+	log "lux.network/log"
 )
 
 // diffLayer represents a collection of modifications made to the in-memory tries

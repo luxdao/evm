@@ -6,7 +6,7 @@ package contract
 import (
 	"fmt"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 // PackOrderedHashesWithSelector packs the function selector and ordered list of hashes into [dst]

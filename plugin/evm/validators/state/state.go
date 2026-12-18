@@ -7,11 +7,11 @@ import (
 	"fmt"
 	"time"
 
-	luxdb "github.com/luxfi/database"
-	"github.com/luxfi/evm/plugin/evm/validators/state/interfaces"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/math/set"
-	"github.com/luxfi/validators/uptime"
+	luxdb "lux.network/database"
+	"lux.network/evm/plugin/evm/validators/state/interfaces"
+	"lux.network/ids"
+	"lux.network/math/set"
+	"lux.network/validators/uptime"
 )
 
 var _ uptime.State = (*state)(nil)

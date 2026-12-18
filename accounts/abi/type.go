@@ -37,7 +37,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 // Type enumerator

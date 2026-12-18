@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/evm/plugin/evm/validators/uptime/interfaces"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/timer/mockable"
-	"github.com/luxfi/validators/uptime"
+	"lux.network/evm/plugin/evm/validators/uptime/interfaces"
+	"lux.network/ids"
+	"lux.network/timer/mockable"
+	"lux.network/validators/uptime"
 	"github.com/stretchr/testify/require"
 )
 

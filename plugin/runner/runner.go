@@ -8,11 +8,11 @@ import (
 	"fmt"
 	"os"
 
-	log "github.com/luxfi/log"
-	"github.com/luxfi/sys/ulimit"
-	"github.com/luxfi/vm/rpc"
+	log "lux.network/log"
+	"lux.network/sys/ulimit"
+	"lux.network/vm/rpc"
 
-	"github.com/luxfi/evm/plugin/evm"
+	"lux.network/evm/plugin/evm"
 )
 
 func Run(versionStr string) {

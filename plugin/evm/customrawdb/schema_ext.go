@@ -4,8 +4,8 @@
 package customrawdb
 
 import (
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/util/wrappers"
+	"lux.network/geth/common"
+	"lux.network/util/wrappers"
 )
 
 var (

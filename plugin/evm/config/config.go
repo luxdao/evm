@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/common/hexutil"
+	"lux.network/geth/common"
+	"lux.network/geth/common/hexutil"
 	"github.com/spf13/cast"
 )
 

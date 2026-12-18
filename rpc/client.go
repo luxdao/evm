@@ -38,7 +38,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	log "github.com/luxfi/log"
+	log "lux.network/log"
 )
 
 var (

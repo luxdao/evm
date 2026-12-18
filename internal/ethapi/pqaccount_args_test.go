@@ -4,9 +4,9 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/evm/core"
-	"github.com/luxfi/geth/common/hexutil"
-	"github.com/luxfi/geth/core/pqbind"
+	"lux.network/evm/core"
+	"lux.network/geth/common/hexutil"
+	"lux.network/geth/core/pqbind"
 )
 
 func TestToMessageCarriesPQKeyHash(t *testing.T) {

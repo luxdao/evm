@@ -29,7 +29,7 @@
 package tracers
 
 import (
-	ethtracers "github.com/luxfi/geth/eth/tracers"
+	ethtracers "lux.network/geth/eth/tracers"
 )
 
 // Context contains some contextual infos for a transaction execution that is not

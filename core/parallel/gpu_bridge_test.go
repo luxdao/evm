@@ -9,8 +9,8 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
 )
 
 // TestRecoverV_LegacyValid verifies valid legacy V values (27, 28).

@@ -8,9 +8,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/ids"
+	"lux.network/crypto/bls"
+	"lux.network/geth/common"
+	"lux.network/ids"
 )
 
 // SigningDomain separates a stake-weight authorization from every other BLS

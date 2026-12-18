@@ -6,9 +6,9 @@ package snapshot
 import (
 	"time"
 
-	"github.com/luxfi/evm/utils"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/ethdb"
+	"lux.network/evm/utils"
+	"lux.network/geth/common"
+	"lux.network/geth/ethdb"
 )
 
 func (t *Tree) DiskAccountIterator(seek common.Hash) AccountIterator {

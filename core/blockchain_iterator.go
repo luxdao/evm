@@ -34,7 +34,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/geth/core/types"
+	"lux.network/geth/core/types"
 )
 
 type blockAndState struct {

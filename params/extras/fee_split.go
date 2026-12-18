@@ -6,7 +6,7 @@ package extras
 import (
 	"fmt"
 
-	"github.com/luxfi/evm/precompile/modules"
+	"lux.network/evm/precompile/modules"
 )
 
 // RewardManagerConfigKey names the precompile that owns the fee destination.

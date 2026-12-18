@@ -7,7 +7,7 @@ import (
 	"math/big"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/common"
 )
 
 // StateDB is the interface for accessing EVM state in state upgrades

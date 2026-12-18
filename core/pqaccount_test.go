@@ -7,17 +7,17 @@ import (
 	"testing"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/crypto/mldsa"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/common/hexutil"
-	"github.com/luxfi/geth/core/pqbind"
-	"github.com/luxfi/geth/core/state"
-	"github.com/luxfi/geth/core/tracing"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/core/vm"
-	gethparams "github.com/luxfi/geth/params"
+	"lux.network/geth/crypto"
+	"lux.network/crypto/mldsa"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/geth/common/hexutil"
+	"lux.network/geth/core/pqbind"
+	"lux.network/geth/core/state"
+	"lux.network/geth/core/tracing"
+	"lux.network/geth/core/types"
+	"lux.network/geth/core/vm"
+	gethparams "lux.network/geth/params"
 )
 
 func u64p(v uint64) *uint64 { return &v }

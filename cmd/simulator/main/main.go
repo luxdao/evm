@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/luxfi/evm/cmd/simulator/config"
-	"github.com/luxfi/evm/cmd/simulator/load"
+	"lux.network/evm/cmd/simulator/config"
+	"lux.network/evm/cmd/simulator/load"
 	"github.com/spf13/pflag"
 )
 

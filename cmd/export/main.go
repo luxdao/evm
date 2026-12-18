@@ -11,10 +11,10 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/luxfi/database"
-	"github.com/luxfi/database/manager"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/rlp"
+	"lux.network/database"
+	"lux.network/database/manager"
+	"lux.network/geth/core/types"
+	"lux.network/geth/rlp"
 )
 
 // EVM namespace for Zoo mainnet

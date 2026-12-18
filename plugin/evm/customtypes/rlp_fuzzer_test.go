@@ -34,11 +34,11 @@ import (
 	"testing"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/geth/rlp"
+	"lux.network/geth/rlp"
 
 	// package so assume the presence of identifiers. A dot-import reduces PR
 	// noise during the refactoring.
-	. "github.com/luxfi/geth/core/types"
+	. "lux.network/geth/core/types"
 )
 
 func decodeEncode(input []byte, val interface{}) error {

@@ -2,7 +2,7 @@
 // See the file LICENSE for licensing terms.
 package gatherer
 
-import "github.com/luxfi/geth/metrics"
+import "lux.network/geth/metrics"
 
 var _ Registry = metrics.Registry(nil)
 

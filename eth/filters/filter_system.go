@@ -35,16 +35,16 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/evm/core"
-	"github.com/luxfi/evm/core/bloombits"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/rpc"
-	ethereum "github.com/luxfi/geth"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/ethdb"
-	"github.com/luxfi/geth/event"
-	log "github.com/luxfi/log"
+	"lux.network/evm/core"
+	"lux.network/evm/core/bloombits"
+	"lux.network/evm/params"
+	"lux.network/evm/rpc"
+	ethereum "lux.network/geth"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/ethdb"
+	"lux.network/geth/event"
+	log "lux.network/log"
 )
 
 // Config represents the configuration of the filter system.

@@ -7,11 +7,11 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/evm/commontype"
-	"github.com/luxfi/evm/params/extras"
-	"github.com/luxfi/geth/core/types"
-	ethparams "github.com/luxfi/geth/params"
-	"github.com/luxfi/math"
+	"lux.network/evm/commontype"
+	"lux.network/evm/params/extras"
+	"lux.network/geth/core/types"
+	ethparams "lux.network/geth/params"
+	"lux.network/math"
 )
 
 var (

@@ -10,8 +10,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/luxfi/database"
-	"github.com/luxfi/database/manager"
+	"lux.network/database"
+	"lux.network/database/manager"
 )
 
 func main() {

@@ -15,10 +15,10 @@ package parallel
 import (
 	"math/big"
 
-	"github.com/luxfi/crypto/secp256k1"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	luxgpu "github.com/luxfi/gpu"
+	"lux.network/crypto/secp256k1"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	luxgpu "lux.network/gpu"
 )
 
 // secp256k1halfN is the half-order of secp256k1 for EIP-2 low-S enforcement.

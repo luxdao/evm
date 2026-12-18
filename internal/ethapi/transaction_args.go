@@ -37,16 +37,16 @@ import (
 	"math/big"
 
 	"github.com/holiman/uint256"
-	"github.com/luxfi/crypto/kzg4844"
-	"github.com/luxfi/evm/core"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/rpc"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/common/hexutil"
-	"github.com/luxfi/geth/consensus/misc/eip4844"
-	"github.com/luxfi/geth/core/types"
-	ethparams "github.com/luxfi/geth/params"
-	log "github.com/luxfi/log"
+	"lux.network/geth/crypto/kzg4844"
+	"lux.network/evm/core"
+	"lux.network/evm/params"
+	"lux.network/evm/rpc"
+	"lux.network/geth/common"
+	"lux.network/geth/common/hexutil"
+	"lux.network/geth/consensus/misc/eip4844"
+	"lux.network/geth/core/types"
+	ethparams "lux.network/geth/params"
+	log "lux.network/log"
 )
 
 var (

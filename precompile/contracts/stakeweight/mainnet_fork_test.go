@@ -7,13 +7,13 @@ import (
 	"encoding/hex"
 	"testing"
 
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/crypto/bls/signer/localsigner"
-	"github.com/luxfi/evm/precompile/precompileconfig"
-	"github.com/luxfi/evm/utils"
-	"github.com/luxfi/ids"
-	validators "github.com/luxfi/validators"
-	"github.com/luxfi/vm/chain"
+	"lux.network/crypto/bls"
+	"lux.network/crypto/bls/signer/localsigner"
+	"lux.network/evm/precompile/precompileconfig"
+	"lux.network/evm/utils"
+	"lux.network/ids"
+	validators "lux.network/validators"
+	"lux.network/vm/chain"
 	"github.com/stretchr/testify/require"
 )
 

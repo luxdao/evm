@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/evm/precompile/precompileconfig"
+	"lux.network/evm/precompile/precompileconfig"
 	"github.com/stretchr/testify/require"
 )
 

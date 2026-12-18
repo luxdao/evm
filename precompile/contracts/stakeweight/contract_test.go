@@ -7,11 +7,11 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/evm/precompile/contract"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/vm"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/math/set"
+	"lux.network/evm/precompile/contract"
+	"lux.network/geth/common"
+	"lux.network/geth/core/vm"
+	"lux.network/ids"
+	"lux.network/math/set"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/mock/gomock"
 )

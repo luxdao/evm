@@ -13,13 +13,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/crypto"
-	cryptocommon "github.com/luxfi/crypto/common"
-	"github.com/luxfi/evm/consensus/dummy"
-	"github.com/luxfi/geth/accounts/abi"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/geth/crypto"
+	cryptocommon "lux.network/crypto/common"
+	"lux.network/evm/consensus/dummy"
+	"lux.network/geth/accounts/abi"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
 	"github.com/stretchr/testify/require"
 )
 

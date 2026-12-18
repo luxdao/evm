@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/ethdb"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/ethdb"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

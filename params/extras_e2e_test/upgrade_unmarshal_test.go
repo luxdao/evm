@@ -40,12 +40,12 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/evm/params/extras"
+	"lux.network/evm/params/extras"
 	// Side-effect import: every precompile module's init() registers
 	// its ConfigKey + factory with modules.RegisteredModules. Without
 	// this import the lookup in PrecompileUpgrade.UnmarshalJSON would
 	// fail for every key.
-	_ "github.com/luxfi/evm/precompile/registry"
+	_ "lux.network/evm/precompile/registry"
 )
 
 // canonicalMainnetUpgrade is the byte-for-byte vendored copy of

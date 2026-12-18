@@ -11,14 +11,14 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/luxfi/evm/commontype"
-	"github.com/luxfi/evm/precompile/modules"
-	"github.com/luxfi/evm/precompile/precompileconfig"
-	"github.com/luxfi/evm/utils"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/pqbind"
-	ethparams "github.com/luxfi/geth/params"
-	"github.com/luxfi/upgrade"
+	"lux.network/evm/commontype"
+	"lux.network/evm/precompile/modules"
+	"lux.network/evm/precompile/precompileconfig"
+	"lux.network/evm/utils"
+	"lux.network/geth/common"
+	"lux.network/geth/core/pqbind"
+	ethparams "lux.network/geth/params"
+	"lux.network/upgrade"
 )
 
 var (

@@ -7,8 +7,8 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/constants"
-	"github.com/luxfi/geth/common"
+	"lux.network/constants"
+	"lux.network/geth/common"
 	"github.com/stretchr/testify/require"
 )
 

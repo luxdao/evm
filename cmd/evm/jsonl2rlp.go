@@ -14,8 +14,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/rlp"
+	"lux.network/geth/core/types"
+	"lux.network/geth/rlp"
 )
 
 type BlockExport struct {

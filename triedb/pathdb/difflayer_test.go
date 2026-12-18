@@ -31,9 +31,9 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/trie/trienode"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/trie/trienode"
 )
 
 func emptyLayer() *diskLayer {

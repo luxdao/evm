@@ -30,13 +30,13 @@ package ethconfig
 import (
 	"time"
 
-	"github.com/luxfi/evm/core"
-	"github.com/luxfi/evm/core/txpool/blobpool"
-	"github.com/luxfi/evm/core/txpool/legacypool"
-	"github.com/luxfi/evm/eth/gasprice"
-	"github.com/luxfi/evm/miner"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
+	"lux.network/evm/core"
+	"lux.network/evm/core/txpool/blobpool"
+	"lux.network/evm/core/txpool/legacypool"
+	"lux.network/evm/eth/gasprice"
+	"lux.network/evm/miner"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
 )
 
 // DefaultFullGPOConfig contains default gasprice oracle settings for full node.

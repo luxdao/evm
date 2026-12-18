@@ -33,10 +33,10 @@ import (
 	"io/fs"
 	"os"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/rlp"
-	log "github.com/luxfi/log"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/rlp"
+	log "lux.network/log"
 )
 
 // errNoActiveJournal is returned if a transaction is attempted to be inserted

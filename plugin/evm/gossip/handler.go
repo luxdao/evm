@@ -7,11 +7,11 @@ import (
 	"context"
 	"time"
 
-	"github.com/luxfi/ids"
-	log "github.com/luxfi/log"
-	"github.com/luxfi/metric"
-	"github.com/luxfi/p2p"
-	"github.com/luxfi/p2p/gossip"
+	"lux.network/ids"
+	log "lux.network/log"
+	"lux.network/metric"
+	"lux.network/p2p"
+	"lux.network/p2p/gossip"
 )
 
 var _ p2p.Handler = (*txGossipHandler)(nil)

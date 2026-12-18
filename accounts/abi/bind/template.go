@@ -27,7 +27,7 @@
 
 package bind
 
-import "github.com/luxfi/evm/accounts/abi"
+import "lux.network/evm/accounts/abi"
 
 // tmplData is the data structure required to fill the binding template.
 type tmplData struct {
@@ -102,12 +102,12 @@ import (
 	"strings"
 	"errors"
 
-	"github.com/luxfi/evm/accounts/abi"
-	"github.com/luxfi/evm/accounts/abi/bind"
-	"github.com/luxfi/geth/core/types"
-	ethereum "github.com/luxfi/geth"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/event"
+	"lux.network/evm/accounts/abi"
+	"lux.network/evm/accounts/abi/bind"
+	"lux.network/geth/core/types"
+	ethereum "lux.network/geth"
+	"lux.network/geth/common"
+	"lux.network/geth/event"
 )
 
 // Reference imports to suppress errors if they are not otherwise used.

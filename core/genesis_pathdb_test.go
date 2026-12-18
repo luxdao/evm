@@ -7,12 +7,12 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/triedb"
-	gethpathdb "github.com/luxfi/geth/triedb/pathdb"
+	"lux.network/evm/params"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	"lux.network/geth/triedb"
+	gethpathdb "lux.network/geth/triedb/pathdb"
 )
 
 // TestGenesisCommit_PathDB_FreshDB documents the contract that pathdb must

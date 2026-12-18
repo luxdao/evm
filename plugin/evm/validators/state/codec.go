@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/luxfi/util/wrappers"
+	"lux.network/util/wrappers"
 )
 
 const (

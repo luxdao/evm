@@ -7,9 +7,9 @@ import (
 	"encoding/binary"
 	"testing"
 
-	"github.com/luxfi/database"
-	"github.com/luxfi/database/memdb"
-	"github.com/luxfi/evm/eth"
+	"lux.network/database"
+	"lux.network/database/memdb"
+	"lux.network/evm/eth"
 	"github.com/stretchr/testify/require"
 )
 

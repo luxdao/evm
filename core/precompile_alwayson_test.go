@@ -15,13 +15,13 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/luxfi/evm/core/state"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/params/extras"
-	"github.com/luxfi/evm/precompile/modules"
-	"github.com/luxfi/evm/precompile/registry"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
+	"lux.network/evm/core/state"
+	"lux.network/evm/params"
+	"lux.network/evm/params/extras"
+	"lux.network/evm/precompile/modules"
+	"lux.network/evm/precompile/registry"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
 	"github.com/stretchr/testify/require"
 )
 

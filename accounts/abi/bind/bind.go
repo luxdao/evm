@@ -40,8 +40,8 @@ import (
 	"text/template"
 	"unicode"
 
-	"github.com/luxfi/evm/accounts/abi"
-	log "github.com/luxfi/log"
+	"lux.network/evm/accounts/abi"
+	log "lux.network/log"
 )
 
 // Lang is a target programming language selector to generate bindings for.

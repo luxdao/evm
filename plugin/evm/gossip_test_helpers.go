@@ -7,15 +7,15 @@ import (
 	"context"
 	"testing"
 
-	"github.com/luxfi/ids"
-	log "github.com/luxfi/log"
-	"github.com/luxfi/metric"
-	"github.com/luxfi/p2p"
-	"github.com/luxfi/p2p/gossip"
+	"lux.network/ids"
+	log "lux.network/log"
+	"lux.network/metric"
+	"lux.network/p2p"
+	"lux.network/p2p/gossip"
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/evm/plugin/evm/config"
-	gossipHandler "github.com/luxfi/evm/plugin/evm/gossip"
+	"lux.network/evm/plugin/evm/config"
+	gossipHandler "lux.network/evm/plugin/evm/gossip"
 )
 
 // mockValidatorSet implements p2p.ValidatorSet for testing

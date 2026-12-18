@@ -20,10 +20,10 @@ import (
 	"os"
 	"time"
 
-	evmcore "github.com/luxfi/evm/core"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/rlp"
+	evmcore "lux.network/evm/core"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/rlp"
 )
 
 func main() {

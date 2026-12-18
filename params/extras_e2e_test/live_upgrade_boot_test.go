@@ -11,10 +11,10 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/evm/commontype"
-	"github.com/luxfi/evm/params/extras"
-	_ "github.com/luxfi/evm/precompile/registry"
-	"github.com/luxfi/upgrade"
+	"lux.network/evm/commontype"
+	"lux.network/evm/params/extras"
+	_ "lux.network/evm/precompile/registry"
+	"lux.network/upgrade"
 )
 
 // The upgrade.json files luxfi/genesis ships for each live network, decoded exactly as the C-chain VM

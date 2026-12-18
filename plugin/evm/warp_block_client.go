@@ -6,10 +6,10 @@ package evm
 import (
 	"context"
 
-	"github.com/luxfi/database"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/ids"
-	nodeblock "github.com/luxfi/vm/chain"
+	"lux.network/database"
+	"lux.network/geth/common"
+	"lux.network/ids"
+	nodeblock "lux.network/vm/chain"
 )
 
 // warpBlockClient wraps VM to provide the warp.BlockClient interface

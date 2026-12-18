@@ -13,29 +13,29 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/luxfi/geth/core/pqbind"
+	"lux.network/geth/core/pqbind"
 	"math/big"
 
 	"github.com/holiman/uint256"
 
 	// Internal (EVM) types
-	"github.com/luxfi/evm/precompile/contract"
-	"github.com/luxfi/evm/precompile/modules"
-	"github.com/luxfi/evm/precompile/precompileconfig"
+	"lux.network/evm/precompile/contract"
+	"lux.network/evm/precompile/modules"
+	"lux.network/evm/precompile/precompileconfig"
 
 	// External precompile types
-	extcontract "github.com/luxfi/precompile/contract"
-	"github.com/luxfi/precompile/dex"
-	extmodules "github.com/luxfi/precompile/modules"
-	extconfig "github.com/luxfi/precompile/precompileconfig"
+	extcontract "lux.network/precompile/contract"
+	"lux.network/precompile/dex"
+	extmodules "lux.network/precompile/modules"
+	extconfig "lux.network/precompile/precompileconfig"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/tracing"
-	ethtypes "github.com/luxfi/geth/core/types"
-	gethvm "github.com/luxfi/geth/core/vm"
-	"github.com/luxfi/geth/log"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/vm/chains/atomic"
+	"lux.network/geth/common"
+	"lux.network/geth/core/tracing"
+	ethtypes "lux.network/geth/core/types"
+	gethvm "lux.network/geth/core/vm"
+	"lux.network/geth/log"
+	"lux.network/ids"
+	"lux.network/vm/chains/atomic"
 )
 
 // DexSettleActivationTime is the Lux-protocol timestamp at which the AlwaysOn DEX

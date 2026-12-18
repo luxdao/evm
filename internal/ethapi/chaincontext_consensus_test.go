@@ -7,12 +7,12 @@ import (
 	"context"
 	"testing"
 
-	"github.com/luxfi/evm/consensus"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/rpc"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/runtime"
+	"lux.network/evm/consensus"
+	"lux.network/evm/params"
+	"lux.network/evm/rpc"
+	"lux.network/geth/core/types"
+	"lux.network/ids"
+	"lux.network/runtime"
 	"github.com/stretchr/testify/require"
 )
 

@@ -7,9 +7,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/math/set"
-	"github.com/luxfi/p2p"
+	"lux.network/ids"
+	"lux.network/math/set"
+	"lux.network/p2p"
 )
 
 // TestSender is a test implementation of the p2p.Sender interface

@@ -32,10 +32,10 @@ import (
 	"math/rand"
 	"time"
 
-	"github.com/luxfi/evm/plugin/evm/customrawdb"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/ethdb"
+	"lux.network/evm/plugin/evm/customrawdb"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
+	"lux.network/geth/ethdb"
 )
 
 func init() {

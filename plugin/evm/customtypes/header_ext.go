@@ -8,11 +8,11 @@ import (
 	"math/big"
 	"sync"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/common/hexutil"
-	ethtypes "github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/rlp"
+	"lux.network/geth/crypto"
+	"lux.network/geth/common"
+	"lux.network/geth/common/hexutil"
+	ethtypes "lux.network/geth/core/types"
+	"lux.network/geth/rlp"
 )
 
 // Hash-based storage for header extras to survive RLP encoding/decoding.

@@ -30,12 +30,12 @@ package backends
 import (
 	"context"
 
-	"github.com/luxfi/evm/accounts/abi/bind"
-	"github.com/luxfi/evm/ethclient/simulated"
-	"github.com/luxfi/evm/interfaces"
-	ethereum "github.com/luxfi/geth"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/types"
+	"lux.network/evm/accounts/abi/bind"
+	"lux.network/evm/ethclient/simulated"
+	"lux.network/evm/interfaces"
+	ethereum "lux.network/geth"
+	"lux.network/geth/common"
+	"lux.network/geth/core/types"
 )
 
 // Verify that SimulatedBackend implements required interfaces

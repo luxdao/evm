@@ -32,8 +32,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/geth/common"
+	"lux.network/geth/crypto"
+	"lux.network/geth/common"
 )
 
 type Error struct {

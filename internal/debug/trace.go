@@ -32,7 +32,7 @@ import (
 	"os"
 	"runtime/trace"
 
-	log "github.com/luxfi/log"
+	log "lux.network/log"
 )
 
 // StartGoTrace turns on tracing, writing to the given file.

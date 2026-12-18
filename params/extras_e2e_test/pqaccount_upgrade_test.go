@@ -7,8 +7,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/evm/params/extras"
-	_ "github.com/luxfi/evm/precompile/registry"
+	"lux.network/evm/params/extras"
+	_ "lux.network/evm/precompile/registry"
 )
 
 // The flat upgrade.json form activates the binding precompile and schedules the

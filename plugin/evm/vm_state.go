@@ -3,7 +3,7 @@
 
 package evm
 
-import "github.com/luxfi/vm"
+import "lux.network/vm"
 
 // VMState is the canonical VM lifecycle state from github.com/luxfi/vm.
 type VMState = vm.State

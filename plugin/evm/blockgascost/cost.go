@@ -7,8 +7,8 @@ package blockgascost
 import (
 	"math"
 
-	"github.com/luxfi/evm/commontype"
-	safemath "github.com/luxfi/math"
+	"lux.network/evm/commontype"
+	safemath "lux.network/math"
 )
 
 // BlockGasCost calculates the required block gas cost.

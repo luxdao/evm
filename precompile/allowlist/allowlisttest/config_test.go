@@ -6,8 +6,8 @@ package allowlisttest
 import (
 	"testing"
 
-	"github.com/luxfi/evm/precompile/allowlist"
-	"github.com/luxfi/evm/precompile/modules"
+	"lux.network/evm/precompile/allowlist"
+	"lux.network/evm/precompile/modules"
 )
 
 var testModule = modules.Module{

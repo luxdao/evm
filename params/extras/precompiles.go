@@ -8,8 +8,8 @@ import (
 	"encoding/json"
 	"sort"
 
-	"github.com/luxfi/evm/precompile/modules"
-	"github.com/luxfi/evm/precompile/precompileconfig"
+	"lux.network/evm/precompile/modules"
+	"lux.network/evm/precompile/precompileconfig"
 )
 
 type Precompiles map[string]precompileconfig.Config

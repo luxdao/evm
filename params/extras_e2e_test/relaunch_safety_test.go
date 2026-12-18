@@ -35,7 +35,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/luxfi/evm/params/extras"
+	"lux.network/evm/params/extras"
 )
 
 // cChainGenesisTime is the C-Chain (chainId 96369 mainnet / 96368 testnet)

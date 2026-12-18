@@ -31,10 +31,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/luxfi/geth/metrics"
+	"lux.network/geth/metrics"
 
 	// Force geth metrics of the same name to be registered first.
-	_ "github.com/luxfi/geth/rpc"
+	_ "lux.network/geth/rpc"
 )
 
 // ====== If resolving merge conflicts ======

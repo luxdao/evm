@@ -11,20 +11,20 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/crypto"
-	"github.com/luxfi/crypto/mldsa"
-	"github.com/luxfi/crypto/slhdsa"
-	"github.com/luxfi/evm/consensus/dummy"
-	"github.com/luxfi/evm/params"
-	"github.com/luxfi/evm/params/extras"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/pqbind"
-	"github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/core/types"
-	pqpre "github.com/luxfi/precompile/pqbind"
+	"lux.network/geth/crypto"
+	"lux.network/crypto/mldsa"
+	"lux.network/crypto/slhdsa"
+	"lux.network/evm/consensus/dummy"
+	"lux.network/evm/params"
+	"lux.network/evm/params/extras"
+	"lux.network/geth/common"
+	"lux.network/geth/core/pqbind"
+	"lux.network/geth/core/rawdb"
+	"lux.network/geth/core/types"
+	pqpre "lux.network/precompile/pqbind"
 	"github.com/stretchr/testify/require"
 
-	_ "github.com/luxfi/evm/precompile/registry"
+	_ "lux.network/evm/precompile/registry"
 )
 
 // The whole path on a real chain: the binding precompile (module active from

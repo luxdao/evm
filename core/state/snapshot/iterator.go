@@ -32,10 +32,10 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/rawdb"
-	ethsnapshot "github.com/luxfi/geth/core/state/snapshot"
-	"github.com/luxfi/geth/ethdb"
+	"lux.network/geth/common"
+	"lux.network/geth/core/rawdb"
+	ethsnapshot "lux.network/geth/core/state/snapshot"
+	"lux.network/geth/ethdb"
 )
 
 // Iterator is an iterator to step over all the accounts or the specific

@@ -4,10 +4,10 @@
 package customrawdb
 
 import (
-	"github.com/luxfi/geth/common"
-	ethrawdb "github.com/luxfi/geth/core/rawdb"
-	"github.com/luxfi/geth/ethdb"
-	log "github.com/luxfi/log"
+	"lux.network/geth/common"
+	ethrawdb "lux.network/geth/core/rawdb"
+	"lux.network/geth/ethdb"
+	log "lux.network/log"
 )
 
 // ReadSnapshotBlockHash retrieves the hash of the block whose state is contained in

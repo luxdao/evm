@@ -37,9 +37,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/luxfi/evm/accounts/abi"
-	"github.com/luxfi/evm/accounts/abi/bind"
-	"github.com/luxfi/evm/precompile/allowlist"
+	"lux.network/evm/accounts/abi"
+	"lux.network/evm/accounts/abi/bind"
+	"lux.network/evm/precompile/allowlist"
 )
 
 var errNoAnonymousEvent = errors.New("event type must not be anonymous")

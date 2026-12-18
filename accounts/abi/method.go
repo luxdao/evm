@@ -31,7 +31,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/luxfi/crypto"
+	"lux.network/geth/crypto"
 )
 
 // FunctionType represents different types of functions a contract might have.

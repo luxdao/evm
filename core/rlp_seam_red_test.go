@@ -31,8 +31,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/rlp"
+	"lux.network/geth/core/types"
+	"lux.network/geth/rlp"
 	"github.com/stretchr/testify/require"
 )
 

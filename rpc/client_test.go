@@ -44,7 +44,7 @@ import (
 	"time"
 
 	"github.com/davecgh/go-spew/spew"
-	log "github.com/luxfi/log"
+	log "lux.network/log"
 )
 
 func TestClientRequest(t *testing.T) {
